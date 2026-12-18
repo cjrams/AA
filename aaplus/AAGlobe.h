@@ -3,7 +3,7 @@ Module : AAGlobe.h
 Purpose: Implementation for the algorithms for the Earth's Globe
 Created: PJN / 29-12-2003
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -13,12 +13,12 @@ You are allowed to include the source code in any product (commercial, shareware
 when your product is released in binary form. You are allowed to modify the source code in any way you want 
 except you cannot modify the copyright details at the top of each module. If you want to distribute source 
 code with your application, then you are only allowed to distribute versions released by the author. This is 
-to maintain a single distribution point for the source code. 
+to maintain a single distribution point for the source code.
 
 */
 
 
-/////////////////////// Macros / Defines //////////////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
@@ -32,17 +32,17 @@ to maintain a single distribution point for the source code.
 #endif //#ifndef AAPLUS_EXT_CLASS
 
 
-/////////////////////// Classes ///////////////////////////////////////////////
+//////////////////// Classes //////////////////////////////////////////////////
 
 class AAPLUS_EXT_CLASS CAAGlobe
 {
 public:
 //Static methods
-	static double RhoSinThetaPrime(double GeographicalLatitude, double Height) noexcept;
-	static double RhoCosThetaPrime(double GeographicalLatitude, double Height) noexcept;
-	static double RadiusOfParallelOfLatitude(double GeographicalLatitude) noexcept;
-	static double RadiusOfCurvature(double GeographicalLatitude) noexcept;
-	static double DistanceBetweenPoints(double GeographicalLatitude1, double GeographicalLongitude1, double GeographicalLatitude2, double GeographicalLongitude2) noexcept;
+  [[nodiscard]] static double RhoSinThetaPrime(double GeographicalLatitude, double Height) noexcept;
+  [[nodiscard]] static double RhoCosThetaPrime(double GeographicalLatitude, double Height) noexcept;
+  [[nodiscard]] static double RadiusOfParallelOfLatitude(double GeographicalLatitude) noexcept;
+  [[nodiscard]] static double RadiusOfCurvature(double GeographicalLatitude) noexcept;
+  [[nodiscard]] static double DistanceBetweenPoints(double GeographicalLatitude1, double GeographicalLongitude1, double GeographicalLatitude2, double GeographicalLongitude2) noexcept;
 };
 
 

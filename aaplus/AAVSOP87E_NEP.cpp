@@ -5,7 +5,7 @@ Created: PJN / 13-09-2015
 History: PJN / 13-09-2015 1. Initial public release.
          PJN / 22-04-2020 1. Reworked C arrays to use std::array.
 
-Copyright (c) 2015 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2015 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -20,23 +20,21 @@ to maintain a single distribution point for the source code.
 */
 
 
-/////////////////////////////// Includes //////////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include "stdafx.h"
 #include "AAVSOP87.h"
 #include "AAVSOP87E_NEP.h"
-#include <cmath>
 #include <array>
-using namespace std;
 
 
-////////////////////////////// Macros / Defines ///////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #ifdef _MSC_VER
 #pragma warning(disable : 26485)
 #endif //#ifdef _MSC_VER
 
-constexpr array<VSOP87Coefficient, 720> g_VSOP87E_X0_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 720> g_VSOP87E_X0_NEPTUNE
 { {
   {       30.05734568801,        5.31211340030,       38.13303563780 },
   {        0.27050789973,        3.14159265359,        0.00000000000 },
@@ -760,7 +758,7 @@ constexpr array<VSOP87Coefficient, 720> g_VSOP87E_X0_NEPTUNE
   {        0.00000002471,        3.93681150847,      658.18966002270 }
 } };
 
-constexpr array<VSOP87Coefficient, 291> g_VSOP87E_X1_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 291> g_VSOP87E_X1_NEPTUNE
 { {
   {        0.00255827017,        2.01935687782,       36.64856292950 },
   {        0.00243112812,        5.46214905602,       39.61750834610 },
@@ -1055,7 +1053,7 @@ constexpr array<VSOP87Coefficient, 291> g_VSOP87E_X1_NEPTUNE
   {        0.00000002510,        3.00871814837,      411.14725659700 }
 } };
 
-constexpr array<VSOP87Coefficient, 83> g_VSOP87E_X2_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 83> g_VSOP87E_X2_NEPTUNE
 { {
   {        0.00005415923,        0.00000000000,        0.00000000000 },
   {        0.00004536283,        5.02700751836,       36.64856292950 },
@@ -1142,7 +1140,7 @@ constexpr array<VSOP87Coefficient, 83> g_VSOP87E_X2_NEPTUNE
   {        0.00000002790,        1.90430778774,      487.36514376280 }
 } };
 
-constexpr array<VSOP87Coefficient, 27> g_VSOP87E_X3_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 27> g_VSOP87E_X3_NEPTUNE
 { {
   {        0.00000192703,        0.83849647680,       36.64856292950 },
   {        0.00000182218,        0.36067577276,       39.61750834610 },
@@ -1173,7 +1171,7 @@ constexpr array<VSOP87Coefficient, 27> g_VSOP87E_X3_NEPTUNE
   {        0.00000002147,        2.63610173419,      175.16605980020 }
 } };
 
-constexpr array<VSOP87Coefficient, 5> g_VSOP87E_X4_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 5> g_VSOP87E_X4_NEPTUNE
 { {
   {        0.00000004229,        1.43244844928,      515.46387109300 },
   {        0.00000004334,        5.41647101628,      433.71173787680 },
@@ -1182,7 +1180,7 @@ constexpr array<VSOP87Coefficient, 5> g_VSOP87E_X4_NEPTUNE
   {        0.00000002587,        0.06465867421,      227.52618943960 }
 } };
 
-constexpr array<VSOP87Coefficient, 693> g_VSOP87E_Y0_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 693> g_VSOP87E_Y0_NEPTUNE
 { {
   {       30.05900907352,        3.74086294715,       38.13303563780 },
   {        0.30171988148,        3.14159265359,        0.00000000000 },
@@ -1879,7 +1877,7 @@ constexpr array<VSOP87Coefficient, 693> g_VSOP87E_Y0_NEPTUNE
   {        0.00000002232,        3.99247109324,      158.37366516480 }
 } };
 
-constexpr array<VSOP87Coefficient, 287> g_VSOP87E_Y1_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 287> g_VSOP87E_Y1_NEPTUNE
 { {
   {        0.00352941377,        3.14159265359,        0.00000000000 },
   {        0.00256112241,        0.44757496381,       36.64856292950 },
@@ -2170,7 +2168,7 @@ constexpr array<VSOP87Coefficient, 287> g_VSOP87E_Y1_NEPTUNE
   {        0.00000002643,        4.92601181391,       14.22709400160 }
 } };
 
-constexpr array<VSOP87Coefficient, 79> g_VSOP87E_Y2_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 79> g_VSOP87E_Y2_NEPTUNE
 { {
   {        0.00004539421,        3.45613207922,       36.64856292950 },
   {        0.00004347956,        0.88317230351,       39.61750834610 },
@@ -2253,7 +2251,7 @@ constexpr array<VSOP87Coefficient, 79> g_VSOP87E_Y2_NEPTUNE
   {        0.00000002911,        1.43497141751,      312.19908396260 }
 } };
 
-constexpr array<VSOP87Coefficient, 28> g_VSOP87E_Y3_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 28> g_VSOP87E_Y3_NEPTUNE
 { {
   {        0.00000192703,        5.55088601013,       36.64856292950 },
   {        0.00000182218,        5.07306416874,       39.61750834610 },
@@ -2285,7 +2283,7 @@ constexpr array<VSOP87Coefficient, 28> g_VSOP87E_Y3_NEPTUNE
   {        0.00000002147,        1.06532572636,      175.16605980020 }
 } };
 
-constexpr array<VSOP87Coefficient, 5> g_VSOP87E_Y4_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 5> g_VSOP87E_Y4_NEPTUNE
 { {
   {        0.00000004229,        6.14485774863,      515.46387109300 },
   {        0.00000004334,        3.84569500845,      433.71173787680 },
@@ -2294,7 +2292,7 @@ constexpr array<VSOP87Coefficient, 5> g_VSOP87E_Y4_NEPTUNE
   {        0.00000002586,        4.77727956483,      227.52618943960 }
 } };
 
-constexpr array<VSOP87Coefficient, 126> g_VSOP87E_Z0_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 126> g_VSOP87E_Z0_NEPTUNE
 { {
   {        0.92861252357,        1.44103930199,       38.13303563780 },
   {        0.01244825806,        0.00000000000,        0.00000000000 },
@@ -2424,7 +2422,7 @@ constexpr array<VSOP87Coefficient, 126> g_VSOP87E_Z0_NEPTUNE
   {        0.00000002750,        3.06858398648,    10213.28554621100 }
 } };
 
-constexpr array<VSOP87Coefficient, 33> g_VSOP87E_Z1_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 33> g_VSOP87E_Z1_NEPTUNE
 { {
   {        0.00154877961,        2.14239038882,       38.13303563780 },
   {        0.00007783708,        4.40146905905,       36.64856292950 },
@@ -2461,7 +2459,7 @@ constexpr array<VSOP87Coefficient, 33> g_VSOP87E_Z1_NEPTUNE
   {        0.00000002586,        3.01944725018,      639.89728631400 }
 } };
 
-constexpr array<VSOP87Coefficient, 10> g_VSOP87E_Z2_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 10> g_VSOP87E_Z2_NEPTUNE
 { {
   {        0.00001264840,        1.91401498992,       38.13303563780 },
   {        0.00000130346,        1.12728833394,       36.64856292950 },
@@ -2475,13 +2473,13 @@ constexpr array<VSOP87Coefficient, 10> g_VSOP87E_Z2_NEPTUNE
   {        0.00000002969,        6.27419756063,      536.80451209540 }
 } };
 
-constexpr array<VSOP87Coefficient, 2> g_VSOP87E_Z3_NEPTUNE
+constexpr std::array<VSOP87Coefficient, 2> g_VSOP87E_Z3_NEPTUNE
 { {
   {        0.00000124222,        3.06928911462,       38.13303563780 },
   {        0.00000004438,        3.98008913039,       36.64856292950 }
 } };
 
-constexpr array<VSOP87Coefficient2, 5> g_VSOP87E_X_NEPTUNE
+constexpr std::array<VSOP87Coefficient2, 5> g_VSOP87E_X_NEPTUNE
 { {
   { g_VSOP87E_X0_NEPTUNE.data(), g_VSOP87E_X0_NEPTUNE.size() },
   { g_VSOP87E_X1_NEPTUNE.data(), g_VSOP87E_X1_NEPTUNE.size() },
@@ -2490,7 +2488,7 @@ constexpr array<VSOP87Coefficient2, 5> g_VSOP87E_X_NEPTUNE
   { g_VSOP87E_X4_NEPTUNE.data(), g_VSOP87E_X4_NEPTUNE.size() }
 } };
 
-constexpr array<VSOP87Coefficient2, 5> g_VSOP87E_Y_NEPTUNE
+constexpr std::array<VSOP87Coefficient2, 5> g_VSOP87E_Y_NEPTUNE
 { {
   { g_VSOP87E_Y0_NEPTUNE.data(), g_VSOP87E_Y0_NEPTUNE.size() },
   { g_VSOP87E_Y1_NEPTUNE.data(), g_VSOP87E_Y1_NEPTUNE.size() },
@@ -2499,7 +2497,7 @@ constexpr array<VSOP87Coefficient2, 5> g_VSOP87E_Y_NEPTUNE
   { g_VSOP87E_Y4_NEPTUNE.data(), g_VSOP87E_Y4_NEPTUNE.size() }
 } };
 
-constexpr array<VSOP87Coefficient2, 4> g_VSOP87E_Z_NEPTUNE
+constexpr std::array<VSOP87Coefficient2, 4> g_VSOP87E_Z_NEPTUNE
 { {
   { g_VSOP87E_Z0_NEPTUNE.data(), g_VSOP87E_Z0_NEPTUNE.size() },
   { g_VSOP87E_Z1_NEPTUNE.data(), g_VSOP87E_Z1_NEPTUNE.size() },
@@ -2508,34 +2506,34 @@ constexpr array<VSOP87Coefficient2, 4> g_VSOP87E_Z_NEPTUNE
 } };
 
 
-////////////////////////////// Implementation /////////////////////////////////
+//////////////////// Implementation ///////////////////////////////////////////
 
 double CAAVSOP87E_Neptune::X(double JD) noexcept
 {
-  return CVSOP87::Calculate(JD, g_VSOP87E_X_NEPTUNE.data(), g_VSOP87E_X_NEPTUNE.size(), false);
+  return CAAVSOP87::Calculate(JD, g_VSOP87E_X_NEPTUNE.data(), g_VSOP87E_X_NEPTUNE.size(), false);
 }
 
 double CAAVSOP87E_Neptune::X_DASH(double JD) noexcept
 {
-  return CVSOP87::Calculate_Dash(JD, g_VSOP87E_X_NEPTUNE.data(), g_VSOP87E_X_NEPTUNE.size());
+  return CAAVSOP87::Calculate_Dash(JD, g_VSOP87E_X_NEPTUNE.data(), g_VSOP87E_X_NEPTUNE.size());
 }
 
 double CAAVSOP87E_Neptune::Y(double JD) noexcept
 {
-  return CVSOP87::Calculate(JD, g_VSOP87E_Y_NEPTUNE.data(), g_VSOP87E_Y_NEPTUNE.size(), false);
+  return CAAVSOP87::Calculate(JD, g_VSOP87E_Y_NEPTUNE.data(), g_VSOP87E_Y_NEPTUNE.size(), false);
 }
 
 double CAAVSOP87E_Neptune::Y_DASH(double JD) noexcept
 {
-  return CVSOP87::Calculate_Dash(JD, g_VSOP87E_Y_NEPTUNE.data(), g_VSOP87E_Y_NEPTUNE.size());
+  return CAAVSOP87::Calculate_Dash(JD, g_VSOP87E_Y_NEPTUNE.data(), g_VSOP87E_Y_NEPTUNE.size());
 }
 
 double CAAVSOP87E_Neptune::Z(double JD) noexcept
 {
-  return CVSOP87::Calculate(JD, g_VSOP87E_Z_NEPTUNE.data(), g_VSOP87E_Z_NEPTUNE.size(), false);
+  return CAAVSOP87::Calculate(JD, g_VSOP87E_Z_NEPTUNE.data(), g_VSOP87E_Z_NEPTUNE.size(), false);
 }
 
 double CAAVSOP87E_Neptune::Z_DASH(double JD) noexcept
 {
-  return CVSOP87::Calculate_Dash(JD, g_VSOP87E_Z_NEPTUNE.data(), g_VSOP87E_Z_NEPTUNE.size());
+  return CAAVSOP87::Calculate_Dash(JD, g_VSOP87E_Z_NEPTUNE.data(), g_VSOP87E_Z_NEPTUNE.size());
 }

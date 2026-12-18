@@ -3,7 +3,7 @@ Module : AAMoonPhases2.h
 Purpose: Implementation for the algorithms which obtain the dates for the phases of the Moon (revised version)
 Created: PJN / 01-01-2020
 
-Copyright (c) 2020 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2020 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -18,7 +18,7 @@ to maintain a single distribution point for the source code.
 */
 
 
-/////////////////////// Macros / Defines //////////////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
@@ -32,12 +32,12 @@ to maintain a single distribution point for the source code.
 #endif //#ifndef AAPLUS_EXT_CLASS
 
 
-/////////////////////// Includes //////////////////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include <vector>
 
 
-/////////////////////// Classes ///////////////////////////////////////////////
+//////////////////// Classes //////////////////////////////////////////////////
 
 class AAPLUS_EXT_CLASS CAAMoonPhasesDetails2
 {
@@ -52,22 +52,9 @@ public:
     LastQuarter = 4
   };
 
-//Constructors / Destructors
-  CAAMoonPhasesDetails2() noexcept : type(Type::NotDefined),
-                                     JD(0)
-  {
-  };
-  CAAMoonPhasesDetails2(const CAAMoonPhasesDetails2&) = default;
-  CAAMoonPhasesDetails2(CAAMoonPhasesDetails2&&) = default;
-  ~CAAMoonPhasesDetails2() = default;
-
-//Methods
-  CAAMoonPhasesDetails2& operator=(const CAAMoonPhasesDetails2&) = default;
-  CAAMoonPhasesDetails2& operator=(CAAMoonPhasesDetails2&&) = default;
-
 //Member variables
-  Type type; //The type of the event which has occurred
-  double JD; //When the event occurred in TT
+  Type type{Type::NotDefined}; //The type of the event which has occurred
+  double JD{0}; //When the event occurred in TT
 };
 
 class AAPLUS_EXT_CLASS CAAMoonPhases2
@@ -77,21 +64,21 @@ public:
   enum class Algorithm
   {
     MeeusTruncated = 0
-#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#ifndef AAPLUS_NO_ELP2000
     ,
     ELP2000 = 1
-#endif //#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
-#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#endif //#ifndef AAPLUS_NO_ELP2000
+#ifndef AAPLUS_NO_ELPMPP02
     ,
     ELPMPP02Nominal = 2,
     ELPMPP02LLR = 3,
     ELPMPP02DE405 = 4,
     ELPMPP02DE406 = 5
-#endif //#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#endif //#ifndef AAPLUS_NO_ELPMPP02
   };
 
 //Static methods
-  static std::vector<CAAMoonPhasesDetails2> Calculate(double StartJD, double EndJD, double StepInterval = 0.007, Algorithm algorithm = Algorithm::MeeusTruncated);
+  [[nodiscard]] static std::vector<CAAMoonPhasesDetails2> Calculate(double StartJD, double EndJD, double StepInterval = 0.007, Algorithm algorithm = Algorithm::MeeusTruncated);
 };
 
 

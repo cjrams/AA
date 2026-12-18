@@ -3,8 +3,15 @@ Module : AAMoonMaxDeclinations2.cpp
 Purpose: Implementation for the algorithms to calculate the dates and values for Lunar Apogee and Perigee (revised version)
 Created: PJN / 02-11-2009
 History: PJN / 02-11-2019 1. Initial implementation
+         PJN / 28-06-2022 1. Updated all the code in AAMoonPerigeeApogee2.cpp to use C++ uniform initialization for all
+                          variable declarations.
+         PJN / 24-07-2024 1. Fixed an edge case bug in the Calculate function of CAAMoonPerigeeApogee2 where the main loop
+                          iterates from StartJD by StepInterval until JD < EndJD. That means that events happening closer than
+                          StepInterval to EndJD get lost because the step where we can catch it is outside of StartJD...EndJD
+                          interval. Now the code iterates from StartJD by StepInterval until JD < 
+                          (EndJD+StepInterval+StepInterval). Thanks to Alexander Vasenin for reporting this issue.
 
-Copyright (c) 2019 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2019 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -14,40 +21,40 @@ You are allowed to include the source code in any product (commercial, shareware
 when your product is released in binary form. You are allowed to modify the source code in any way you want 
 except you cannot modify the copyright details at the top of each module. If you want to distribute source 
 code with your application, then you are only allowed to distribute versions released by the author. This is 
-to maintain a single distribution point for the source code. 
+to maintain a single distribution point for the source code.
 
 */
 
 
-///////////////////////////// Includes ////////////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include "stdafx.h"
 #include "AAMoonPerigeeApogee2.h"
 #include "AAMoon.h"
-#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#ifndef AAPLUS_NO_ELP2000
 #include "AAELP2000.h"
-#endif //#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#endif //#ifndef AAPLUS_NO_ELP2000
 #ifndef AAPLUS_NO_ELPMPP02
 #include "AAELPMPP02.h"
 #endif //#ifndef AAPLUS_NO_ELPMPP02
 #include "AAInterpolate.h"
 #include <cassert>
-using namespace std;
 
 
-///////////////////////////// Implementation //////////////////////////////////
+//////////////////// Implementation ///////////////////////////////////////////
 
-vector<CAAMoonPerigeeApogeeDetails2> CAAMoonPerigeeApogee2::Calculate(double StartJD, double EndJD, double StepInterval, Algorithm algorithm)
+std::vector<CAAMoonPerigeeApogeeDetails2> CAAMoonPerigeeApogee2::Calculate(double StartJD, double EndJD, double StepInterval, Algorithm algorithm)
 {
   //What will be the return value
-  vector<CAAMoonPerigeeApogeeDetails2> events;
+  std::vector<CAAMoonPerigeeApogeeDetails2> events;
 
-  double JD = StartJD;
-  double LastDistance0 = 0;
-  double LastDistance1 = 0;
-  while (JD < EndJD)
+  double JD{StartJD};
+  double LastDistance0{0};
+  double LastDistance1{0};
+  const double localEndJD{EndJD + StepInterval + StepInterval}; //Make sure we do not miss any possible events near to EndJD
+  while (JD < localEndJD)
   {
-    double MoonDistance = 0;
+    double MoonDistance{0};
     switch (algorithm)
     {
       case Algorithm::MeeusTruncated:
@@ -55,13 +62,13 @@ vector<CAAMoonPerigeeApogeeDetails2> CAAMoonPerigeeApogee2::Calculate(double Sta
         MoonDistance = CAAMoon::RadiusVector(JD);
         break;
       }
-#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#ifndef AAPLUS_NO_ELP2000
       case Algorithm::ELP2000:
       {
         MoonDistance = CAAELP2000::RadiusVector(JD);
         break;
       }
-#endif //#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#endif //#ifndef AAPLUS_NO_ELP2000
 #ifndef AAPLUS_NO_ELPMPP02
       case Algorithm::ELPMPP02Nominal:
       {
@@ -97,19 +104,21 @@ vector<CAAMoonPerigeeApogeeDetails2> CAAMoonPerigeeApogee2::Calculate(double Sta
       {
         CAAMoonPerigeeApogeeDetails2 event;
         event.type = CAAMoonPerigeeApogeeDetails2::Type::Apogee;
-        double fraction = 0;
+        double fraction{0};
         event.Value = CAAInterpolate::Extremum(LastDistance1, LastDistance0, MoonDistance, fraction);
-        event.JD = JD - StepInterval + (fraction * StepInterval);
-        events.push_back(event);
+        event.JD = JD - StepInterval + (fraction*StepInterval);
+        if (event.JD < EndJD)
+          events.push_back(event);
       }
       else if ((LastDistance0 < MoonDistance) && (LastDistance0 < LastDistance1))
       {
         CAAMoonPerigeeApogeeDetails2 event;
         event.type = CAAMoonPerigeeApogeeDetails2::Type::Perigee;
-        double fraction = 0;
+        double fraction{0};
         event.Value = CAAInterpolate::Extremum(LastDistance1, LastDistance0, MoonDistance, fraction);
-        event.JD = JD - StepInterval + (fraction * StepInterval);
-        events.push_back(event);
+        event.JD = JD - StepInterval + (fraction*StepInterval);
+        if (event.JD < EndJD)
+          events.push_back(event);
       }
     }
 

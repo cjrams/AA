@@ -3,7 +3,7 @@ Module : AABinaryStar.h
 Purpose: Implementation for the algorithms for a binary star system
 Created: PJN / 29-12-2003
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -18,7 +18,7 @@ to maintain a single distribution point for the source code.
 */
 
 
-/////////////////////// Macros / Defines //////////////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
@@ -32,37 +32,25 @@ to maintain a single distribution point for the source code.
 #endif //#ifndef AAPLUS_EXT_CLASS
 
 
-/////////////////////// Classes ///////////////////////////////////////////////
+//////////////////// Classes //////////////////////////////////////////////////
 
 class AAPLUS_EXT_CLASS CAABinaryStarDetails
 {
 public:
-//Constructors / Destructors
-  CAABinaryStarDetails() noexcept : r(0),
-                                    Theta(0),
-                                    Rho(0)
-  {
-  };
-  CAABinaryStarDetails(const CAABinaryStarDetails&) = default;
-  CAABinaryStarDetails(CAABinaryStarDetails&&) = default;
-  ~CAABinaryStarDetails() = default;
-
-//Methods
-  CAABinaryStarDetails& operator=(const CAABinaryStarDetails&) = default;
-  CAABinaryStarDetails& operator=(CAABinaryStarDetails&&) = default;
-
 //Member variables
-  double r;
-  double Theta;
-  double Rho;
+  double r{0};
+  double Theta{0};
+  double Rho{0};
+  double x{0};
+  double y{0};
 };
 
 class AAPLUS_EXT_CLASS CAABinaryStar
 {
 public:
 //Static methods
-  static CAABinaryStarDetails Calculate(double t, double P, double T, double e, double a, double i, double omega, double w) noexcept;
-  static double ApparentEccentricity(double e, double i, double w) noexcept;
+  [[nodiscard]] static CAABinaryStarDetails Calculate(double t, double P, double T, double e, double a, double i, double omega, double w, double epsilon = 5E-5) noexcept;
+  [[nodiscard]] static double ApparentEccentricity(double e, double i, double w) noexcept;
 };
 
 

@@ -25,8 +25,12 @@ History: PJN / 07-02-2009 1. Optimized the layout of the MoonCoefficient1 struct
          PJN / 01-08-2017 1. Fixed up alignment of lookup tables in AAMoon.cpp module
          PJN / 18-08-2019 1. Fixed some further compiler warnings when using VC 2019 Preview v16.3.0 Preview 2.0
          PJN / 18-04-2020 1. Reworked C arrays to use std::array
+         PJN / 06-11-2021 1. Fix a minor layout problem in the g_MoonCoefficients3 lookup table. Thanks to Jud McCranie
+                          for reporting this issue.
+         PJN / 27-06-2022 1. Updated all the code in AAMoon.cpp to use C++ uniform initialization for all
+                          variable declarations.
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -36,12 +40,12 @@ You are allowed to include the source code in any product (commercial, shareware
 when your product is released in binary form. You are allowed to modify the source code in any way you want 
 except you cannot modify the copyright details at the top of each module. If you want to distribute source 
 code with your application, then you are only allowed to distribute versions released by the author. This is 
-to maintain a single distribution point for the source code. 
+to maintain a single distribution point for the source code.
 
 */
 
 
-//////////////////////////////// Includes /////////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include "stdafx.h"
 #include "AAMoon.h"
@@ -50,12 +54,10 @@ to maintain a single distribution point for the source code.
 #include "AANutation.h"
 #include <cmath>
 #include <cassert>
-#include <cstddef>
 #include <array>
-using namespace std;
 
 
-//////////////////////////////// Macros / Defines /////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #ifdef _MSC_VER
 #pragma warning(disable : 26446 26482 26485)
@@ -75,7 +77,7 @@ struct MoonCoefficient2
   double B;
 };
 
-constexpr array<MoonCoefficient1, 60> g_MoonCoefficients1
+constexpr std::array<MoonCoefficient1, 60> g_MoonCoefficients1
 { {
   { 0,  0,  1,  0 },
   { 2,  0, -1,  0 },
@@ -139,7 +141,7 @@ constexpr array<MoonCoefficient1, 60> g_MoonCoefficients1
   { 2,  0, -1, -2 }
 } };
 
-constexpr array<MoonCoefficient2, 60> g_MoonCoefficients2
+constexpr std::array<MoonCoefficient2, 60> g_MoonCoefficients2
 { {
   {  6288774, -20905355 },
   {  1274027, -3699111  },
@@ -203,7 +205,7 @@ constexpr array<MoonCoefficient2, 60> g_MoonCoefficients2
   {  0,        8752     }
 } };
 
-constexpr array<MoonCoefficient1, 60> g_MoonCoefficients3
+constexpr std::array<MoonCoefficient1, 60> g_MoonCoefficients3
 { {
   { 0,  0,  0,  1 },
   { 0,  0,  1,  1 },
@@ -228,13 +230,13 @@ constexpr array<MoonCoefficient1, 60> g_MoonCoefficients3
   { 0,  0,  0,  3 },
   { 0,  1, -1,  1 },
   { 1,  0,  0,  1 },
-  { 0,  1,  1,  1,},
+  { 0,  1,  1,  1 },
   { 0,  1,  1, -1 },
   { 0,  1,  0, -1 },
   { 1,  0,  0, -1 },
   { 0,  0,  3,  1 },
   { 4,  0,  0, -1 },
-  { 4,  0, -1,  1,},
+  { 4,  0, -1,  1 },
   { 0,  0,  1, -3 },
   { 4,  0, -2,  1 },
   { 2,  0,  0, -3 },
@@ -267,7 +269,7 @@ constexpr array<MoonCoefficient1, 60> g_MoonCoefficients3
   { 2, -2,  0,  1 }
 } };
 
-constexpr array<double, 60> g_MoonCoefficients4
+constexpr std::array<double, 60> g_MoonCoefficients4
 { {
   5128122,
   280602,
@@ -332,74 +334,74 @@ constexpr array<double, 60> g_MoonCoefficients4
 } };
 
 
-/////////////////////////////// Implementation ////////////////////////////////
+//////////////////// Implementation ///////////////////////////////////////////
 
 double CAAMoon::MeanLongitude(double JD) noexcept
 {
-  const double T = (JD - 2451545) / 36525;
-  const double Tsquared = T*T;
-  const double Tcubed = Tsquared*T;
-  const double T4 = Tcubed*T;
-  return CAACoordinateTransformation::MapTo0To360Range(218.3164477 + 481267.88123421*T - 0.0015786*Tsquared + Tcubed/538841 - T4/65194000);
+  const double T{(JD - 2451545)/36525};
+  const double Tsquared{T*T};
+  const double Tcubed{Tsquared*T};
+  const double T4{Tcubed*T};
+  return CAACoordinateTransformation::MapTo0To360Range(218.3164477 + (481267.88123421*T) - (0.0015786*Tsquared) + (Tcubed/538841) - (T4/65194000));
 }
 
 double CAAMoon::MeanElongation(double JD) noexcept
 {
-  const double T = (JD - 2451545) / 36525;
-  const double Tsquared = T*T;
-  const double Tcubed = Tsquared*T;
-  const double T4 = Tcubed*T;
-  return CAACoordinateTransformation::MapTo0To360Range(297.8501921 + 445267.1114034*T - 0.0018819*Tsquared + Tcubed/545868 - T4/113065000);
+  const double T{(JD - 2451545)/36525};
+  const double Tsquared{T*T};
+  const double Tcubed{Tsquared*T};
+  const double T4{Tcubed*T};
+  return CAACoordinateTransformation::MapTo0To360Range(297.8501921 + (445267.1114034*T) - (0.0018819*Tsquared) + (Tcubed/545868) - (T4/113065000));
 }
 
 double CAAMoon::MeanAnomaly(double JD) noexcept
 {
-  const double T = (JD - 2451545) / 36525;
-  const double Tsquared = T*T;
-  const double Tcubed = Tsquared*T;
-  const double T4 = Tcubed*T;
-  return CAACoordinateTransformation::MapTo0To360Range(134.9633964 + 477198.8675055*T + 0.0087414*Tsquared + Tcubed/69699 - T4/14712000); 
+  const double T{(JD - 2451545)/36525};
+  const double Tsquared{T*T};
+  const double Tcubed{Tsquared*T};
+  const double T4{Tcubed*T};
+  return CAACoordinateTransformation::MapTo0To360Range(134.9633964 + (477198.8675055*T) + (0.0087414*Tsquared) + (Tcubed/69699) - (T4/14712000));
 }
 
 double CAAMoon::ArgumentOfLatitude(double JD) noexcept
 {
-  const double T = (JD - 2451545) / 36525;
-  const double Tsquared = T*T;
-  const double Tcubed = Tsquared*T;
-  const double T4 = Tcubed*T;
-  return CAACoordinateTransformation::MapTo0To360Range(93.2720950 + 483202.0175233*T - 0.0036539*Tsquared - Tcubed/3526000 + T4/863310000);
+  const double T{(JD - 2451545)/36525};
+  const double Tsquared{T*T};
+  const double Tcubed{Tsquared*T};
+  const double T4{Tcubed*T};
+  return CAACoordinateTransformation::MapTo0To360Range(93.2720950 + (483202.0175233*T) - (0.0036539*Tsquared) - (Tcubed/3526000) + (T4/863310000));
 }
 
 double CAAMoon::EclipticLongitude(double JD) noexcept
 {
-  double Ldash = MeanLongitude(JD);
-  const double LdashDegrees = Ldash;
+  double Ldash{MeanLongitude(JD)};
+  const double LdashDegrees{Ldash};
   Ldash = CAACoordinateTransformation::DegreesToRadians(Ldash);
-  double D = MeanElongation(JD);
+  double D{MeanElongation(JD)};
   D = CAACoordinateTransformation::DegreesToRadians(D);
-  double M = CAAEarth::SunMeanAnomaly(JD);
+  double M{CAAEarth::SunMeanAnomaly(JD)};
   M = CAACoordinateTransformation::DegreesToRadians(M);
-  double Mdash = MeanAnomaly(JD);
+  double Mdash{MeanAnomaly(JD)};
   Mdash = CAACoordinateTransformation::DegreesToRadians(Mdash);
-  double F = ArgumentOfLatitude(JD);
+  double F{ArgumentOfLatitude(JD)};
   F = CAACoordinateTransformation::DegreesToRadians(F);
 
-  const double E = CAAEarth::Eccentricity(JD);
-  const double Esquared = E*E;
-  const double T = (JD - 2451545) / 36525;
+  const double E{CAAEarth::Eccentricity(JD)};
+  const double Esquared{E*E};
+  const double T{(JD - 2451545)/36525};
 
-  double A1 = CAACoordinateTransformation::MapTo0To360Range(119.75 + 131.849*T);
+  double A1{CAACoordinateTransformation::MapTo0To360Range(119.75 + (131.849*T))};
   A1 = CAACoordinateTransformation::DegreesToRadians(A1);
-  double A2 = CAACoordinateTransformation::MapTo0To360Range(53.09 + 479264.290*T);
+  double A2{CAACoordinateTransformation::MapTo0To360Range(53.09 + (479264.290*T))};
   A2 = CAACoordinateTransformation::DegreesToRadians(A2);
 
-  constexpr size_t nLCoefficients = g_MoonCoefficients1.size();
+  constexpr size_t nLCoefficients{g_MoonCoefficients1.size()};
   assert(nLCoefficients == g_MoonCoefficients2.size());
-  double SigmaL = 0;
-  for (size_t i=0; i<nLCoefficients; i++)
+  double SigmaL{0};
+  for (size_t i{0}; i<nLCoefficients; i++)
   {
-    double ThisSigma = g_MoonCoefficients2[i].A * sin((g_MoonCoefficients1[i].D*D) + (g_MoonCoefficients1[i].M*M) +
-                                                      (g_MoonCoefficients1[i].Mdash*Mdash) + (g_MoonCoefficients1[i].F*F));
+    double ThisSigma{g_MoonCoefficients2[i].A*sin((g_MoonCoefficients1[i].D*D) + (g_MoonCoefficients1[i].M*M) +
+                                                  (g_MoonCoefficients1[i].Mdash*Mdash) + (g_MoonCoefficients1[i].F*F))};
 
     if ((g_MoonCoefficients1[i].M == 1) || (g_MoonCoefficients1[i].M == -1))
       ThisSigma *= E;
@@ -415,31 +417,31 @@ double CAAMoon::EclipticLongitude(double JD) noexcept
   SigmaL += 318*sin(A2);
 
   //And finally apply the nutation in longitude
-  const double NutationInLong = CAANutation::NutationInLongitude(JD);
+  const double NutationInLong{CAANutation::NutationInLongitude(JD)};
 
-  return CAACoordinateTransformation::MapTo0To360Range(LdashDegrees + SigmaL/1000000 + NutationInLong/3600);
+  return CAACoordinateTransformation::MapTo0To360Range(LdashDegrees + (SigmaL/1000000) + (NutationInLong/3600));
 }
 
 double CAAMoon::RadiusVector(double JD) noexcept
 {
-  double D = MeanElongation(JD);
+  double D{MeanElongation(JD)};
   D = CAACoordinateTransformation::DegreesToRadians(D);
-  double M = CAAEarth::SunMeanAnomaly(JD);
+  double M{CAAEarth::SunMeanAnomaly(JD)};
   M = CAACoordinateTransformation::DegreesToRadians(M);
-  double Mdash = MeanAnomaly(JD);
+  double Mdash{MeanAnomaly(JD)};
   Mdash = CAACoordinateTransformation::DegreesToRadians(Mdash);
-  double F = ArgumentOfLatitude(JD);
+  double F{ArgumentOfLatitude(JD)};
   F = CAACoordinateTransformation::DegreesToRadians(F);
-  const double E = CAAEarth::Eccentricity(JD);
-  const double Esquared = E*E;
+  const double E{CAAEarth::Eccentricity(JD)};
+  const double Esquared{E*E};
 
-  constexpr size_t nRCoefficients = g_MoonCoefficients1.size();
+  constexpr size_t nRCoefficients{g_MoonCoefficients1.size()};
   assert(nRCoefficients == g_MoonCoefficients2.size());
-  double SigmaR = 0;
-  for (size_t i=0; i<nRCoefficients; i++)
+  double SigmaR{0};
+  for (size_t i{0}; i<nRCoefficients; i++)
   {
-    double ThisSigma = g_MoonCoefficients2[i].B * cos((g_MoonCoefficients1[i].D*D) + (g_MoonCoefficients1[i].M*M) +
-                                                      (g_MoonCoefficients1[i].Mdash*Mdash) + (g_MoonCoefficients1[i].F*F));
+    double ThisSigma{g_MoonCoefficients2[i].B*cos((g_MoonCoefficients1[i].D*D) + (g_MoonCoefficients1[i].M*M) +
+                                                  (g_MoonCoefficients1[i].Mdash*Mdash) + (g_MoonCoefficients1[i].F*F))};
     if ((g_MoonCoefficients1[i].M == 1) || (g_MoonCoefficients1[i].M == -1))
       ThisSigma *= E;
     else if ((g_MoonCoefficients1[i].M == 2) || (g_MoonCoefficients1[i].M == -2))
@@ -448,38 +450,38 @@ double CAAMoon::RadiusVector(double JD) noexcept
     SigmaR += ThisSigma;
   }
 
-  return 385000.56 + SigmaR/1000;
+  return 385000.56 + (SigmaR/1000);
 }
 
 double CAAMoon::EclipticLatitude(double JD) noexcept
 {
-  double Ldash = MeanLongitude(JD);
+  double Ldash{MeanLongitude(JD)};
   Ldash = CAACoordinateTransformation::DegreesToRadians(Ldash);
-  double D = MeanElongation(JD);
+  double D{MeanElongation(JD)};
   D = CAACoordinateTransformation::DegreesToRadians(D);
-  double M = CAAEarth::SunMeanAnomaly(JD);
+  double M{CAAEarth::SunMeanAnomaly(JD)};
   M = CAACoordinateTransformation::DegreesToRadians(M);
-  double Mdash = MeanAnomaly(JD);
+  double Mdash{MeanAnomaly(JD)};
   Mdash = CAACoordinateTransformation::DegreesToRadians(Mdash);
-  double F = ArgumentOfLatitude(JD);
+  double F{ArgumentOfLatitude(JD)};
   F = CAACoordinateTransformation::DegreesToRadians(F);
 
-  const double E = CAAEarth::Eccentricity(JD);
-  const double Esquared = E*E;
-  const double T = (JD - 2451545) / 36525;
+  const double E{CAAEarth::Eccentricity(JD)};
+  const double Esquared{E*E};
+  const double T{(JD - 2451545)/36525};
 
-  double A1 = CAACoordinateTransformation::MapTo0To360Range(119.75 + 131.849*T);
+  double A1{CAACoordinateTransformation::MapTo0To360Range(119.75 + (131.849*T))};
   A1 = CAACoordinateTransformation::DegreesToRadians(A1);
-  double A3 = CAACoordinateTransformation::MapTo0To360Range(313.45 + 481266.484*T);
+  double A3{CAACoordinateTransformation::MapTo0To360Range(313.45 + (481266.484*T))};
   A3 = CAACoordinateTransformation::DegreesToRadians(A3);
 
-  constexpr size_t nBCoefficients = g_MoonCoefficients3.size();
+  constexpr size_t nBCoefficients{g_MoonCoefficients3.size()};
   assert(nBCoefficients == g_MoonCoefficients4.size());
-  double SigmaB = 0;
-  for (size_t i=0; i<nBCoefficients; i++)
+  double SigmaB{0};
+  for (size_t i{0}; i<nBCoefficients; i++)
   {
-    double ThisSigma = g_MoonCoefficients4[i] * sin((g_MoonCoefficients3[i].D*D) + (g_MoonCoefficients3[i].M*M) + 
-                                                    (g_MoonCoefficients3[i].Mdash*Mdash) + (g_MoonCoefficients3[i].F*F));
+    double ThisSigma{g_MoonCoefficients4[i]*sin((g_MoonCoefficients3[i].D*D) + (g_MoonCoefficients3[i].M*M) + 
+                                                (g_MoonCoefficients3[i].Mdash*Mdash) + (g_MoonCoefficients3[i].F*F))};
 
     if ((g_MoonCoefficients3[i].M == 1) || (g_MoonCoefficients3[i].M == -1))
       ThisSigma *= E;
@@ -502,43 +504,43 @@ double CAAMoon::EclipticLatitude(double JD) noexcept
 
 double CAAMoon::RadiusVectorToHorizontalParallax(double RadiusVector) noexcept
 {
-  return CAACoordinateTransformation::RadiansToDegrees(asin(6378.14 / RadiusVector));
+  return CAACoordinateTransformation::RadiansToDegrees(asin(6378.14/RadiusVector));
 }
 
 double CAAMoon::HorizontalParallaxToRadiusVector(double Parallax) noexcept
 {
-  return 6378.14 / sin(CAACoordinateTransformation::DegreesToRadians(Parallax));
+  return 6378.14/sin(CAACoordinateTransformation::DegreesToRadians(Parallax));
 }
 
 double CAAMoon::MeanLongitudeAscendingNode(double JD) noexcept
 {
-  const double T = (JD - 2451545) / 36525;
-  const double Tsquared = T*T;
-  const double Tcubed = Tsquared*T;
-  const double T4 = Tcubed*T;
-  return CAACoordinateTransformation::MapTo0To360Range(125.0445479 - 1934.1362891*T + 0.0020754*Tsquared + Tcubed/467441 - T4/60616000);
+  const double T{(JD - 2451545)/36525};
+  const double Tsquared{T*T};
+  const double Tcubed{Tsquared*T};
+  const double T4{Tcubed*T};
+  return CAACoordinateTransformation::MapTo0To360Range(125.0445479 - (1934.1362891*T) + (0.0020754*Tsquared) + (Tcubed/467441) - (T4/60616000));
 }
 
 double CAAMoon::MeanLongitudePerigee(double JD) noexcept
 {
-  const double T = (JD - 2451545) / 36525;
-  const double Tsquared = T*T;
-  const double Tcubed = Tsquared*T;
-  const double T4 = Tcubed*T;
-  return CAACoordinateTransformation::MapTo0To360Range(83.3532465 + 4069.0137287*T - 0.0103200*Tsquared - Tcubed/80053 + T4/18999000);
+  const double T{(JD - 2451545)/36525};
+  const double Tsquared{T*T};
+  const double Tcubed{Tsquared*T};
+  const double T4{Tcubed*T};
+  return CAACoordinateTransformation::MapTo0To360Range(83.3532465 + (4069.0137287*T) - (0.0103200*Tsquared) - (Tcubed/80053) + (T4/18999000));
 }
 
 double CAAMoon::TrueLongitudeAscendingNode(double JD) noexcept
 {
-  double TrueAscendingNode = MeanLongitudeAscendingNode(JD);
+  double TrueAscendingNode{MeanLongitudeAscendingNode(JD)};
 
-  double D = MeanElongation(JD);
+  double D{MeanElongation(JD)};
   D = CAACoordinateTransformation::DegreesToRadians(D);
-  double M = CAAEarth::SunMeanAnomaly(JD);
+  double M{CAAEarth::SunMeanAnomaly(JD)};
   M = CAACoordinateTransformation::DegreesToRadians(M);
-  double Mdash = MeanAnomaly(JD);
+  double Mdash{MeanAnomaly(JD)};
   Mdash = CAACoordinateTransformation::DegreesToRadians(Mdash);
-  double F = ArgumentOfLatitude(JD);
+  double F{ArgumentOfLatitude(JD)};
   F = CAACoordinateTransformation::DegreesToRadians(F);
 
   //Add the principal additive terms

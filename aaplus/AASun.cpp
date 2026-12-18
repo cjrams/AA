@@ -23,8 +23,13 @@ History: PJN / 17-01-2007 1. Changed name of CAASun::ApparentEclipticLongtitude 
                           a couple of hundreds of arc seconds. The results now are exactly in sync with the 
                           results as reported in the book. Thanks to "Pavel" for reporting this issue.
          PJN / 18-08-2019 1. Fixed some further compiler warnings when using VC 2019 Preview v16.3.0 Preview 2.0
+         PJN / 12-07-2022 1. Updated all the code in AASun.cpp to use C++ uniform initialization for all
+                          variable declarations.
+         PJN / 28-11-2024 1. Updated CAASun::GeometricFK5EclipticLongitude to return value in range 0 to 360
+                          2. Updated CAASun::GeometricFK5EclipticLatitude to return value in range -90 to 90
+                          3. Updated CAASun::ApparentEclipticLongitude to return value in range 0 to 360
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -34,12 +39,12 @@ You are allowed to include the source code in any product (commercial, shareware
 when your product is released in binary form. You are allowed to modify the source code in any way you want 
 except you cannot modify the copyright details at the top of each module. If you want to distribute source 
 code with your application, then you are only allowed to distribute versions released by the author. This is 
-to maintain a single distribution point for the source code. 
+to maintain a single distribution point for the source code.
 
 */
 
 
-//////////////////////////// Includes /////////////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include "stdafx.h"
 #include "AASun.h"
@@ -48,10 +53,9 @@ to maintain a single distribution point for the source code.
 #include "AAFK5.h"
 #include "AANutation.h"
 #include <cmath>
-using namespace std;
 
 
-//////////////////////////// Implementation ///////////////////////////////////
+//////////////////// Implementation ///////////////////////////////////////////
 
 double CAASun::GeometricEclipticLongitude(double JD, bool bHighPrecision) noexcept
 {
@@ -75,40 +79,40 @@ double CAASun::GeometricEclipticLatitudeJ2000(double JD, bool bHighPrecision) no
 
 double CAASun::GeometricFK5EclipticLongitude(double JD, bool bHighPrecision) noexcept
 {
-  //Convert to the FK5 stystem
-  double Longitude = GeometricEclipticLongitude(JD, bHighPrecision);
-  const double Latitude = GeometricEclipticLatitude(JD, bHighPrecision);
+  //Convert to the FK5 system
+  double Longitude{GeometricEclipticLongitude(JD, bHighPrecision)};
+  const double Latitude{GeometricEclipticLatitude(JD, bHighPrecision)};
   Longitude += CAAFK5::CorrectionInLongitude(Longitude, Latitude, JD);
 
-  return Longitude;
+  return CAACoordinateTransformation::MapTo0To360Range(Longitude);
 }
 
 double CAASun::GeometricFK5EclipticLatitude(double JD, bool bHighPrecision) noexcept
 {
-  //Convert to the FK5 stystem
-  const double Longitude = GeometricEclipticLongitude(JD, bHighPrecision);
-  double Latitude = GeometricEclipticLatitude(JD, bHighPrecision);
-  const double SunLatCorrection = CAAFK5::CorrectionInLatitude(Longitude, JD);
+  //Convert to the FK5 system
+  const double Longitude{GeometricEclipticLongitude(JD, bHighPrecision)};
+  double Latitude{GeometricEclipticLatitude(JD, bHighPrecision)};
+  const double SunLatCorrection{CAAFK5::CorrectionInLatitude(Longitude, JD)};
   Latitude += SunLatCorrection;
 
-  return Latitude;
+  return CAACoordinateTransformation::MapToMinus90To90Range(Latitude);
 }
 
 double CAASun::ApparentEclipticLongitude(double JD, bool bHighPrecision) noexcept
 {
-  double Longitude = GeometricFK5EclipticLongitude(JD, bHighPrecision);
+  double Longitude{GeometricFK5EclipticLongitude(JD, bHighPrecision)};
 
   //Apply the correction in longitude due to nutation
   Longitude += CAACoordinateTransformation::DMSToDegrees(0, 0, CAANutation::NutationInLongitude(JD));
 
   //Apply the correction in longitude due to aberration
-  const double R = CAAEarth::RadiusVector(JD, bHighPrecision);
+  const double R{CAAEarth::RadiusVector(JD, bHighPrecision)};
   if (bHighPrecision)
-    Longitude -= (0.005775518 * R * CAACoordinateTransformation::DMSToDegrees(0, 0, VariationGeometricEclipticLongitude(JD)));
+    Longitude -= (0.005775518*R*CAACoordinateTransformation::DMSToDegrees(0, 0, VariationGeometricEclipticLongitude(JD)));
   else
-    Longitude -= CAACoordinateTransformation::DMSToDegrees(0, 0, 20.4898 / R);
+    Longitude -= CAACoordinateTransformation::DMSToDegrees(0, 0, 20.4898/R);
 
-  return Longitude;
+  return CAACoordinateTransformation::MapTo0To360Range(Longitude);
 }
 
 double CAASun::ApparentEclipticLatitude(double JD, bool bHighPrecision) noexcept
@@ -118,90 +122,89 @@ double CAASun::ApparentEclipticLatitude(double JD, bool bHighPrecision) noexcept
 
 CAA3DCoordinate CAASun::EquatorialRectangularCoordinatesMeanEquinox(double JD, bool bHighPrecision) noexcept
 {
-  const double Longitude = CAACoordinateTransformation::DegreesToRadians(GeometricFK5EclipticLongitude(JD, bHighPrecision));
-  const double Latitude = CAACoordinateTransformation::DegreesToRadians(GeometricFK5EclipticLatitude(JD, bHighPrecision));
-  const double R = CAAEarth::RadiusVector(JD, bHighPrecision);
-  const double epsilon = CAACoordinateTransformation::DegreesToRadians(CAANutation::MeanObliquityOfEcliptic(JD));
+  const double Longitude{CAACoordinateTransformation::DegreesToRadians(GeometricFK5EclipticLongitude(JD, bHighPrecision))};
+  const double sinLongitude{sin(Longitude)};
+  const double Latitude{CAACoordinateTransformation::DegreesToRadians(GeometricFK5EclipticLatitude(JD, bHighPrecision))};
+  const double cosLatitude{cos(Latitude)};
+  const double sinLatitude{sin(Latitude)};
+  const double R{CAAEarth::RadiusVector(JD, bHighPrecision)};
+  const double epsilon{CAACoordinateTransformation::DegreesToRadians(CAANutation::MeanObliquityOfEcliptic(JD))};
+  const double cosepsilon{cos(epsilon)};
+  const double sinepsilon{sin(epsilon)};
 
   CAA3DCoordinate value;
-  value.X = R * cos(Latitude) * cos(Longitude);
-  value.Y = R * (cos(Latitude) * sin(Longitude) * cos(epsilon) - sin(Latitude) * sin(epsilon));
-  value.Z = R * (cos(Latitude) * sin(Longitude) * sin(epsilon) + sin(Latitude) * cos(epsilon));
-
+  value.X = R*cosLatitude*cos(Longitude);
+  value.Y = R*((cosLatitude*sinLongitude*cosepsilon) - (sinLatitude*sinepsilon));
+  value.Z = R*((cosLatitude*sinLongitude*sinepsilon) + (sinLatitude*cosepsilon));
   return value;
 }
 
 CAA3DCoordinate CAASun::EclipticRectangularCoordinatesJ2000(double JD, bool bHighPrecision) noexcept
 {
-  double Longitude = GeometricEclipticLongitudeJ2000(JD, bHighPrecision);
+  double Longitude{GeometricEclipticLongitudeJ2000(JD, bHighPrecision)};
   Longitude = CAACoordinateTransformation::DegreesToRadians(Longitude);
-  double Latitude = GeometricEclipticLatitudeJ2000(JD, bHighPrecision);
+  double Latitude{GeometricEclipticLatitudeJ2000(JD, bHighPrecision)};
   Latitude = CAACoordinateTransformation::DegreesToRadians(Latitude);
-  const double R = CAAEarth::RadiusVector(JD, bHighPrecision);
+  const double coslatitude{cos(Latitude)};
+  const double R{CAAEarth::RadiusVector(JD, bHighPrecision)};
 
   CAA3DCoordinate value;
-  const double coslatitude = cos(Latitude);
-  value.X = R * coslatitude * cos(Longitude);
-  value.Y = R * coslatitude * sin(Longitude);
-  value.Z = R * sin(Latitude);
-
+  value.X = R*coslatitude*cos(Longitude);
+  value.Y = R*coslatitude*sin(Longitude);
+  value.Z = R*sin(Latitude);
   return value;
 }
 
 CAA3DCoordinate CAASun::EquatorialRectangularCoordinatesJ2000(double JD, bool bHighPrecision) noexcept
 {
-  CAA3DCoordinate value = EclipticRectangularCoordinatesJ2000(JD, bHighPrecision);
+  CAA3DCoordinate value{EclipticRectangularCoordinatesJ2000(JD, bHighPrecision)};
   value = CAAFK5::ConvertVSOPToFK5J2000(value);
-
   return value;
 }
 
 CAA3DCoordinate CAASun::EquatorialRectangularCoordinatesB1950(double JD, bool bHighPrecision) noexcept
 {
-  CAA3DCoordinate value = EclipticRectangularCoordinatesJ2000(JD, bHighPrecision);
+  CAA3DCoordinate value{EclipticRectangularCoordinatesJ2000(JD, bHighPrecision)};
   value = CAAFK5::ConvertVSOPToFK5B1950(value);
-
   return value;
 }
 
 CAA3DCoordinate CAASun::EquatorialRectangularCoordinatesAnyEquinox(double JD, double JDEquinox, bool bHighPrecision) noexcept
 {
-  CAA3DCoordinate value = EquatorialRectangularCoordinatesJ2000(JD, bHighPrecision);
+  CAA3DCoordinate value{EquatorialRectangularCoordinatesJ2000(JD, bHighPrecision)};
   value = CAAFK5::ConvertVSOPToFK5AnyEquinox(value, JDEquinox);
-
   return value;
 }
 
 double CAASun::VariationGeometricEclipticLongitude(double JD) noexcept
 {
   //D is the number of days since the epoch
-  const double D = JD - 2451545.00;
-  const double tau = (D / 365250);
-  const double tau2 = tau * tau;
-  const double tau3 = tau2 * tau;
+  const double D{JD - 2451545};
+  const double tau{D/365250};
+  const double tau2{tau*tau};
+  const double tau3{tau2*tau};
 
-  const double deltaLambda = 3548.193
-                             + 118.568 * sin(CAACoordinateTransformation::DegreesToRadians(87.5287 + 359993.7286 * tau))
-                             + 2.476 * sin(CAACoordinateTransformation::DegreesToRadians(85.0561 + 719987.4571 * tau))
-                             + 1.376 * sin(CAACoordinateTransformation::DegreesToRadians(27.8502 + 4452671.1152 * tau))
-                             + 0.119 * sin(CAACoordinateTransformation::DegreesToRadians(73.1375 + 450368.8564 * tau))
-                             + 0.114 * sin(CAACoordinateTransformation::DegreesToRadians(337.2264 + 329644.6718 * tau))
-                             + 0.086 * sin(CAACoordinateTransformation::DegreesToRadians(222.5400 + 659289.3436 * tau))
-                             + 0.078 * sin(CAACoordinateTransformation::DegreesToRadians(162.8136 + 9224659.7915 * tau))
-                             + 0.054 * sin(CAACoordinateTransformation::DegreesToRadians(82.5823 + 1079981.1857 * tau))
-                             + 0.052 * sin(CAACoordinateTransformation::DegreesToRadians(171.5189 + 225184.4282 * tau))
-                             + 0.034 * sin(CAACoordinateTransformation::DegreesToRadians(30.3214 + 4092677.3866 * tau))
-                             + 0.033 * sin(CAACoordinateTransformation::DegreesToRadians(119.8105 + 337181.4711 * tau))
-                             + 0.023 * sin(CAACoordinateTransformation::DegreesToRadians(247.5418 + 299295.6151 * tau))
-                             + 0.023 * sin(CAACoordinateTransformation::DegreesToRadians(325.1526 + 315559.5560 * tau))
-                             + 0.021 * sin(CAACoordinateTransformation::DegreesToRadians(155.1241 + 675553.2846 * tau))
-                             + 7.311 * tau * sin(CAACoordinateTransformation::DegreesToRadians(333.4515 + 359993.7286 * tau))
-                             + 0.305 * tau * sin(CAACoordinateTransformation::DegreesToRadians(330.9814 + 719987.4571 * tau))
-                             + 0.010 * tau * sin(CAACoordinateTransformation::DegreesToRadians(328.5170 + 1079981.1857 * tau))
-                             + 0.309 * tau2 * sin(CAACoordinateTransformation::DegreesToRadians(241.4518 + 359993.7286 * tau))
-                             + 0.021 * tau2 * sin(CAACoordinateTransformation::DegreesToRadians(205.0482 + 719987.4571 * tau))
-                             + 0.004 * tau2 * sin(CAACoordinateTransformation::DegreesToRadians(297.8610 + 4452671.1152 * tau))
-                             + 0.010 * tau3 * sin(CAACoordinateTransformation::DegreesToRadians(154.7066 + 359993.7286 * tau));
-
+  const double deltaLambda{3548.193 + 
+                           (118.568*sin(CAACoordinateTransformation::DegreesToRadians(87.5287 + (359993.7286*tau)))) +
+                           (2.476*sin(CAACoordinateTransformation::DegreesToRadians(85.0561 + (719987.4571*tau)))) +
+                           (1.376*sin(CAACoordinateTransformation::DegreesToRadians(27.8502 + (4452671.1152*tau)))) +
+                           (0.119*sin(CAACoordinateTransformation::DegreesToRadians(73.1375 + (450368.8564*tau)))) +
+                           (0.114*sin(CAACoordinateTransformation::DegreesToRadians(337.2264 + (329644.6718*tau)))) +
+                           (0.086*sin(CAACoordinateTransformation::DegreesToRadians(222.5400 + (659289.3436*tau)))) +
+                           (0.078*sin(CAACoordinateTransformation::DegreesToRadians(162.8136 + (9224659.7915*tau)))) +
+                           (0.054*sin(CAACoordinateTransformation::DegreesToRadians(82.5823 + (1079981.1857*tau)))) +
+                           (0.052*sin(CAACoordinateTransformation::DegreesToRadians(171.5189 + (225184.4282*tau)))) +
+                           (0.034*sin(CAACoordinateTransformation::DegreesToRadians(30.3214 + (4092677.3866*tau)))) +
+                           (0.033*sin(CAACoordinateTransformation::DegreesToRadians(119.8105 + (337181.4711*tau)))) +
+                           (0.023*sin(CAACoordinateTransformation::DegreesToRadians(247.5418 + (299295.6151*tau)))) +
+                           (0.023*sin(CAACoordinateTransformation::DegreesToRadians(325.1526 + (315559.5560*tau)))) +
+                           (0.021*sin(CAACoordinateTransformation::DegreesToRadians(155.1241 + (675553.2846*tau)))) +
+                           (7.311*tau*sin(CAACoordinateTransformation::DegreesToRadians(333.4515 + (359993.7286*tau)))) +
+                           (0.305*tau*sin(CAACoordinateTransformation::DegreesToRadians(330.9814 + (719987.4571*tau)))) +
+                           (0.010*tau*sin(CAACoordinateTransformation::DegreesToRadians(328.5170 + (1079981.1857*tau)))) +
+                           (0.309*tau2*sin(CAACoordinateTransformation::DegreesToRadians(241.4518 + (359993.7286*tau)))) +
+                           (0.021*tau2*sin(CAACoordinateTransformation::DegreesToRadians(205.0482 + (719987.4571*tau)))) +
+                           (0.004*tau2*sin(CAACoordinateTransformation::DegreesToRadians(297.8610 + (4452671.1152*tau)))) +
+                           (0.010*tau3*sin(CAACoordinateTransformation::DegreesToRadians(154.7066 + (359993.7286*tau))))};
   return deltaLambda;
 }

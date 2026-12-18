@@ -9,7 +9,7 @@ History: PJN / 01-02-2005 1. Fixed a problem with the declaration of the variabl
          PJN / 28-01-2007 1. Further updates to fit in with new layout of CAADate class
          PJN / 08-05-2011 1. Fixed a compilation issue on GCC where size_t was undefined in various methods. Thanks to 
                           Carsten A. Arnholm and Andrew Hammond for reporting this bug.
-         PJN / 01-05-2012 1. Updated CAADynamicalTime::DeltaT to use new polynomical expressions from Espenak & Meeus 2006.
+         PJN / 01-05-2012 1. Updated CAADynamicalTime::DeltaT to use new polynomial expressions from Espenak & Meeus 2006.
                           References used: http://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html and 
                           http://www.staff.science.uu.nl/~gent0113/deltat/deltat_old.htm (Espenak & Meeus 2006 section). 
                           Thanks to Murphy Chesney for prompting this update.
@@ -24,12 +24,12 @@ History: PJN / 01-02-2005 1. Fixed a problem with the declaration of the variabl
                           2. A new CAADynamicalTime::CumulativeLeapSeconds has been provided. This method takes as input the Julian
                           Day value and returns the cumulative total of Leap seconds which have been applied to this point. For more
                           information about leap seconds please see http://en.wikipedia.org/wiki/Leap_second. Using this method you 
-                          can now implement code which converts from Terrestial Time to Coordinated Universal time as follows:
+                          can now implement code which converts from Terrestrial Time to Coordinated Universal time as follows:
                           
-                          double TerrestialTime = some calculation using AA+ algorithms(JD);
+                          double TerrestrialTime = some calculation using AA+ algorithms(JD);
                           double DeltaT = CAADynamicalTime::DeltaT(JD);
-                          double UniversalTime1 = TerrestialTime - DeltaT/86400.0; //The time of the event using the UT1 time scale
-                          double TerrestialAtomicTime = TerrestialTime - (32.184/86400.0); //The time of the event using the TAI time scale
+                          double UniversalTime1 = TerrestrialTime - DeltaT/86400.0; //The time of the event using the UT1 time scale
+                          double TerrestrialAtomicTime = TerrestrialTime - (32.184/86400.0); //The time of the event using the TAI time scale
                           double CumulativeLeapSeconds = CAADynamicalTime::CumulativeLeapSeconds(JD);
                           double CoordinatedUniversalTime = (DeltaT - CumulativeLeapSeconds - 32.184)/86400.0 + UniversalTime1; //The time of the event using the UTC time scale
          PJN / 13-10-2012 1. Fixed a typo in the spelling of Coefficient throughout the AADynamicalTime.cpp module
@@ -125,8 +125,83 @@ History: PJN / 01-02-2005 1. Fixed a problem with the declaration of the variabl
                           provided. By default the CAADynamicalTime::DeltaT function uses its own lookup tables and polynomials to calculate 
                           DeltaT, but if CAADynamicalTime::SetUserDefinedDeltaT has been called to provide a custom DeltaT function then the 
                           callback function provided to this method will be used instead.
+         PJN / 02-04-2021 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 1 April 2021 and predicted values to 
+                          9 April 2022 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 20-04-2021 1. Added a preprocessor directive "AAPLUS_DELTAT_NO_HIGH_PRECISION" which if defined will only use the polynomial 
+                          equations instead of lookup tables from IERS for calculating DeltaT in the method CAADynamicalTime::DeltaT. By defining
+                          this value you reduce the memory requirements needed for the lookup table "g_DeltaTValues" by 300 KB.
+         PJN / 01-05-2021 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 29 April 2021 and predicted values to
+                          7 May 2022 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 05-06-2021 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 3 June 2021 and predicted values to
+                          11 June 2022 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 08-07-2021 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 8 July 2021 and predicted values to
+                          16 July 2022 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 09-08-2021 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 5 August 2021 and predicted values to
+                          13 August 2022 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 12-09-2021 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 9 September 2021 and predicted values to
+                          17 September 2022 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 23-10-2021 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 21 October 2021 and predicted values to
+                          29 October 2022 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 06-11-2021 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 4 November 2021 and predicted values to
+                          12 November 2022 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 22-12-2021 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 16 December 2021 and predicted values to
+                          24 December 2022 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 24-01-2022 1. Updated copyright details.
+                          2. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 20 January 2022 and predicted values to
+                          28 January 2023 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 20-03-2022 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 17 March 2022 and predicted values to
+                          25 March 2023 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all and long term predicted values to
+                          1 January 2032 from https://cddis.nasa.gov/archive/products/iers/deltat.preds.
+         PJN / 14-07-2022 1. Updated all the code in AADynamicalTime.cpp to use C++ uniform initialization for all variable declarations.
+                          2. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 7 July 2022 and predicted values to 15
+                          July 2023 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 28-08-2022 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 25 August 2022 and predicted values to 2
+                          September 2023 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 28-08-2022 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 29 September 2022 and predicted values to 
+                          7 October 2023 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 13-11-2022 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 10 November 2022 and predicted values to
+                          18 November 2023 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 23-12-2022 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 22 December 2022 and predicted values to
+                          30 December 2023 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 28-01-2023 1. Updated copyright details.
+                          2. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 26 January 2023 and predicted values to
+                          3 February 2024 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 16-04-2023 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 13 April 2023 and predicted values to
+                          20 April 2024 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 11-07-2023 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 6 July 2023 and predicted values to
+                          13 July 2024 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 07-10-2023 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 5 October 2023 and predicted values to
+                          12 October 2024 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 26-04-2024 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 25 April 2024 and predicted values to
+                          3 May 2025 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 25-07-2024 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 18 July 2024 and predicted values to
+                          26 July 2025 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 18-10-2024 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 17 October 2024 and predicted values to
+                          25 October 2025 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 22-12-2024 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 19 December 2024 and predicted values to
+                          27 December 2025 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 02-03-2025 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 27 February 2025 and predicted values to
+                          7 March 2026 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 02-03-2025 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 3 April 2025 and predicted values to
+                          11 April 2026 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 16-05-2025 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 15 May 2025 and predicted values to
+                          23 May 2026 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 15-11-2025 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 13 November 2025 and predicted values to
+                          21 November 2026 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 04-12-2025 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 04 December 2025 and predicted values to
+                          12 December 2026 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 10-01-2026 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 8 January 2026 and predicted values to
+                          16 January 2027 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 26-04-2026 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 23 April 2026 and predicted values to
+                          1 May 2027 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 30-05-2026 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 28 May 2026 and predicted values to
+                          5 June 2027 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 14-06-2026 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 11 June 2026 and predicted values to
+                          19 June 2027 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
+         PJN / 09-09-2026 1. Updated the g_DeltaTValues lookup table to use observed DeltaT values to 3 September 2026 and predicted values to
+                          11 September 2027 from https://cddis.nasa.gov/archive/products/iers/finals2000A.all.
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -141,23 +216,24 @@ to maintain a single distribution point for the source code.
 */
 
 
-////////////////////////////////// Includes ///////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include "stdafx.h"
 #include "AADynamicalTime.h"
 #include "AADate.h"
 #include <cassert>
-#include <cstddef>
 #include <array>
 #include <algorithm>
-using namespace std;
 
 
-////////////////////////////////// Macros / Defines ///////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #ifdef _MSC_VER
 #pragma warning(disable : 26446 26482)
 #endif //#ifdef _MSC_VER
+
+
+#ifndef AAPLUS_DELTAT_NO_HIGH_PRECISION
 
 struct DeltaTValue
 {
@@ -165,7 +241,7 @@ struct DeltaTValue
   double DeltaT;
 };
 
-constexpr array<DeltaTValue, 18629> g_DeltaTValues
+constexpr std::array<DeltaTValue, 20633> g_DeltaTValues
 { {
 
 //Values from https://cddis.nasa.gov/archive/products/iers/historic_deltat.data
@@ -18045,13 +18121,13 @@ constexpr array<DeltaTValue, 18629> g_DeltaTValues
   { 2458923.50, 69.402166 }, //15 March 2020, UT1-UTC=-0.2181664, Accumulated Leap Seconds=37
   { 2458924.50, 69.402794 }, //16 March 2020, UT1-UTC=-0.2187942, Accumulated Leap Seconds=37
   { 2458925.50, 69.403272 }, //17 March 2020, UT1-UTC=-0.2192723, Accumulated Leap Seconds=37
-  { 2458926.50, 69.403647 }, //18 March 2020, UT1-UTC=-0.2196472, Accumulated Leap Seconds=37
+  { 2458926.50, 69.403647 }, //18 March 2020, UT1-UTC=-0.2196470, Accumulated Leap Seconds=37
   { 2458927.50, 69.403942 }, //19 March 2020, UT1-UTC=-0.2199424, Accumulated Leap Seconds=37
   { 2458928.50, 69.404242 }, //20 March 2020, UT1-UTC=-0.2202417, Accumulated Leap Seconds=37
-  { 2458929.50, 69.404585 }, //21 March 2020, UT1-UTC=-0.2205853, Accumulated Leap Seconds=37
-  { 2458930.50, 69.404949 }, //22 March 2020, UT1-UTC=-0.2209491, Accumulated Leap Seconds=37
-  { 2458931.50, 69.405378 }, //23 March 2020, UT1-UTC=-0.2213782, Accumulated Leap Seconds=37
-  { 2458932.50, 69.405931 }, //24 March 2020, UT1-UTC=-0.2219311, Accumulated Leap Seconds=37
+  { 2458929.50, 69.404585 }, //21 March 2020, UT1-UTC=-0.2205851, Accumulated Leap Seconds=37
+  { 2458930.50, 69.404949 }, //22 March 2020, UT1-UTC=-0.2209490, Accumulated Leap Seconds=37
+  { 2458931.50, 69.405378 }, //23 March 2020, UT1-UTC=-0.2213784, Accumulated Leap Seconds=37
+  { 2458932.50, 69.405931 }, //24 March 2020, UT1-UTC=-0.2219310, Accumulated Leap Seconds=37
   { 2458933.50, 69.406494 }, //25 March 2020, UT1-UTC=-0.2224940, Accumulated Leap Seconds=37
   { 2458934.50, 69.407053 }, //26 March 2020, UT1-UTC=-0.2230530, Accumulated Leap Seconds=37
   { 2458935.50, 69.407573 }, //27 March 2020, UT1-UTC=-0.2235729, Accumulated Leap Seconds=37
@@ -18059,750 +18135,2755 @@ constexpr array<DeltaTValue, 18629> g_DeltaTValues
   { 2458937.50, 69.408433 }, //29 March 2020, UT1-UTC=-0.2244327, Accumulated Leap Seconds=37
   { 2458938.50, 69.408710 }, //30 March 2020, UT1-UTC=-0.2247096, Accumulated Leap Seconds=37
   { 2458939.50, 69.408943 }, //31 March 2020, UT1-UTC=-0.2249429, Accumulated Leap Seconds=37
-  { 2458940.50, 69.409164 }, //01 April 2020, UT1-UTC=-0.2251640, Accumulated Leap Seconds=37
+  { 2458940.50, 69.409164 }, //01 April 2020, UT1-UTC=-0.2251639, Accumulated Leap Seconds=37
   { 2458941.50, 69.409438 }, //02 April 2020, UT1-UTC=-0.2254376, Accumulated Leap Seconds=37
   { 2458942.50, 69.409815 }, //03 April 2020, UT1-UTC=-0.2258149, Accumulated Leap Seconds=37
-  { 2458943.50, 69.410426 }, //04 April 2020, UT1-UTC=-0.2264255, Accumulated Leap Seconds=37
+  { 2458943.50, 69.410426 }, //04 April 2020, UT1-UTC=-0.2264256, Accumulated Leap Seconds=37
   { 2458944.50, 69.411327 }, //05 April 2020, UT1-UTC=-0.2273265, Accumulated Leap Seconds=37
   { 2458945.50, 69.412545 }, //06 April 2020, UT1-UTC=-0.2285447, Accumulated Leap Seconds=37
   { 2458946.50, 69.414009 }, //07 April 2020, UT1-UTC=-0.2300093, Accumulated Leap Seconds=37
-  { 2458947.50, 69.415621 }, //08 April 2020, UT1-UTC=-0.2316211, Accumulated Leap Seconds=37
+  { 2458947.50, 69.415621 }, //08 April 2020, UT1-UTC=-0.2316212, Accumulated Leap Seconds=37
   { 2458948.50, 69.417204 }, //09 April 2020, UT1-UTC=-0.2332043, Accumulated Leap Seconds=37
-  { 2458949.50, 69.418631 }, //10 April 2020, UT1-UTC=-0.2346314, Accumulated Leap Seconds=37
+  { 2458949.50, 69.418632 }, //10 April 2020, UT1-UTC=-0.2346315, Accumulated Leap Seconds=37
   { 2458950.50, 69.419776 }, //11 April 2020, UT1-UTC=-0.2357756, Accumulated Leap Seconds=37
   { 2458951.50, 69.420627 }, //12 April 2020, UT1-UTC=-0.2366269, Accumulated Leap Seconds=37
-  { 2458952.50, 69.421231 }, //13 April 2020, UT1-UTC=-0.2372314, Accumulated Leap Seconds=37
-  { 2458953.50, 69.421621 }, //14 April 2020, UT1-UTC=-0.2376206, Accumulated Leap Seconds=37
+  { 2458952.50, 69.421231 }, //13 April 2020, UT1-UTC=-0.2372315, Accumulated Leap Seconds=37
+  { 2458953.50, 69.421621 }, //14 April 2020, UT1-UTC=-0.2376207, Accumulated Leap Seconds=37
   { 2458954.50, 69.421856 }, //15 April 2020, UT1-UTC=-0.2378557, Accumulated Leap Seconds=37
-  { 2458955.50, 69.422017 }, //16 April 2020, UT1-UTC=-0.2380170, Accumulated Leap Seconds=37
-  { 2458956.50, 69.422233 }, //17 April 2020, UT1-UTC=-0.2382330, Accumulated Leap Seconds=37
-  { 2458957.50, 69.422573 }, //18 April 2020, UT1-UTC=-0.2385730, Accumulated Leap Seconds=37
-  { 2458958.50, 69.423014 }, //19 April 2020, UT1-UTC=-0.2390138, Accumulated Leap Seconds=37
-  { 2458959.50, 69.423515 }, //20 April 2020, UT1-UTC=-0.2395149, Accumulated Leap Seconds=37
+  { 2458955.50, 69.422017 }, //16 April 2020, UT1-UTC=-0.2380168, Accumulated Leap Seconds=37
+  { 2458956.50, 69.422233 }, //17 April 2020, UT1-UTC=-0.2382326, Accumulated Leap Seconds=37
+  { 2458957.50, 69.422573 }, //18 April 2020, UT1-UTC=-0.2385729, Accumulated Leap Seconds=37
+  { 2458958.50, 69.423014 }, //19 April 2020, UT1-UTC=-0.2390137, Accumulated Leap Seconds=37
+  { 2458959.50, 69.423515 }, //20 April 2020, UT1-UTC=-0.2395153, Accumulated Leap Seconds=37
   { 2458960.50, 69.423995 }, //21 April 2020, UT1-UTC=-0.2399946, Accumulated Leap Seconds=37
   { 2458961.50, 69.424481 }, //22 April 2020, UT1-UTC=-0.2404811, Accumulated Leap Seconds=37
-  { 2458962.50, 69.424961 }, //23 April 2020, UT1-UTC=-0.2409608, Accumulated Leap Seconds=37
-  { 2458963.50, 69.425371 }, //24 April 2020, UT1-UTC=-0.2413709, Accumulated Leap Seconds=37
-  { 2458964.50, 69.425679 }, //25 April 2020, UT1-UTC=-0.2416792, Accumulated Leap Seconds=37
-  { 2458965.50, 69.425868 }, //26 April 2020, UT1-UTC=-0.2418682, Accumulated Leap Seconds=37
-  { 2458966.50, 69.425977 }, //27 April 2020, UT1-UTC=-0.2419771, Accumulated Leap Seconds=37
-  { 2458967.50, 69.426069 }, //28 April 2020, UT1-UTC=-0.2420689, Accumulated Leap Seconds=37
-  { 2458968.50, 69.426136 }, //29 April 2020, UT1-UTC=-0.2421356, Accumulated Leap Seconds=37
-  { 2458969.50, 69.426237 }, //30 April 2020, UT1-UTC=-0.2422372, Accumulated Leap Seconds=37
-  { 2458970.50, 69.426466 }, //01 May 2020, UT1-UTC=-0.2424661, Accumulated Leap Seconds=37
-  { 2458971.50, 69.426919 }, //02 May 2020, UT1-UTC=-0.2429191, Accumulated Leap Seconds=37
+  { 2458962.50, 69.424961 }, //23 April 2020, UT1-UTC=-0.2409606, Accumulated Leap Seconds=37
+  { 2458963.50, 69.425370 }, //24 April 2020, UT1-UTC=-0.2413705, Accumulated Leap Seconds=37
+  { 2458964.50, 69.425680 }, //25 April 2020, UT1-UTC=-0.2416796, Accumulated Leap Seconds=37
+  { 2458965.50, 69.425868 }, //26 April 2020, UT1-UTC=-0.2418681, Accumulated Leap Seconds=37
+  { 2458966.50, 69.425977 }, //27 April 2020, UT1-UTC=-0.2419768, Accumulated Leap Seconds=37
+  { 2458967.50, 69.426069 }, //28 April 2020, UT1-UTC=-0.2420687, Accumulated Leap Seconds=37
+  { 2458968.50, 69.426135 }, //29 April 2020, UT1-UTC=-0.2421354, Accumulated Leap Seconds=37
+  { 2458969.50, 69.426237 }, //30 April 2020, UT1-UTC=-0.2422373, Accumulated Leap Seconds=37
+  { 2458970.50, 69.426466 }, //01 May 2020, UT1-UTC=-0.2424662, Accumulated Leap Seconds=37
+  { 2458971.50, 69.426919 }, //02 May 2020, UT1-UTC=-0.2429192, Accumulated Leap Seconds=37
   { 2458972.50, 69.427644 }, //03 May 2020, UT1-UTC=-0.2436439, Accumulated Leap Seconds=37
-  { 2458973.50, 69.428598 }, //04 May 2020, UT1-UTC=-0.2445981, Accumulated Leap Seconds=37
-  { 2458974.50, 69.429673 }, //05 May 2020, UT1-UTC=-0.2456734, Accumulated Leap Seconds=37
-  { 2458975.50, 69.430783 }, //06 May 2020, UT1-UTC=-0.2467828, Accumulated Leap Seconds=37
-  { 2458976.50, 69.431845 }, //07 May 2020, UT1-UTC=-0.2478449, Accumulated Leap Seconds=37
-  { 2458977.50, 69.432698 }, //08 May 2020, UT1-UTC=-0.2486983, Accumulated Leap Seconds=37
-  { 2458978.50, 69.433291 }, //09 May 2020, UT1-UTC=-0.2492915, Accumulated Leap Seconds=37
-  { 2458979.50, 69.433739 }, //10 May 2020, UT1-UTC=-0.2497385, Accumulated Leap Seconds=37
-  { 2458980.50, 69.433994 }, //11 May 2020, UT1-UTC=-0.2499945, Accumulated Leap Seconds=37
-  { 2458981.50, 69.434153 }, //12 May 2020, UT1-UTC=-0.2501534, Accumulated Leap Seconds=37
-  { 2458982.50, 69.434330 }, //13 May 2020, UT1-UTC=-0.2503302, Accumulated Leap Seconds=37
-  { 2458983.50, 69.434535 }, //14 May 2020, UT1-UTC=-0.2505348, Accumulated Leap Seconds=37
-  { 2458984.50, 69.434752 }, //15 May 2020, UT1-UTC=-0.2507516, Accumulated Leap Seconds=37
-  { 2458985.50, 69.435076 }, //16 May 2020, UT1-UTC=-0.2510758, Accumulated Leap Seconds=37
+  { 2458973.50, 69.428598 }, //04 May 2020, UT1-UTC=-0.2445982, Accumulated Leap Seconds=37
+  { 2458974.50, 69.429674 }, //05 May 2020, UT1-UTC=-0.2456736, Accumulated Leap Seconds=37
+  { 2458975.50, 69.430782 }, //06 May 2020, UT1-UTC=-0.2467817, Accumulated Leap Seconds=37
+  { 2458976.50, 69.431845 }, //07 May 2020, UT1-UTC=-0.2478452, Accumulated Leap Seconds=37
+  { 2458977.50, 69.432699 }, //08 May 2020, UT1-UTC=-0.2486991, Accumulated Leap Seconds=37
+  { 2458978.50, 69.433290 }, //09 May 2020, UT1-UTC=-0.2492900, Accumulated Leap Seconds=37
+  { 2458979.50, 69.433739 }, //10 May 2020, UT1-UTC=-0.2497392, Accumulated Leap Seconds=37
+  { 2458980.50, 69.433995 }, //11 May 2020, UT1-UTC=-0.2499950, Accumulated Leap Seconds=37
+  { 2458981.50, 69.434153 }, //12 May 2020, UT1-UTC=-0.2501527, Accumulated Leap Seconds=37
+  { 2458982.50, 69.434330 }, //13 May 2020, UT1-UTC=-0.2503303, Accumulated Leap Seconds=37
+  { 2458983.50, 69.434535 }, //14 May 2020, UT1-UTC=-0.2505353, Accumulated Leap Seconds=37
+  { 2458984.50, 69.434752 }, //15 May 2020, UT1-UTC=-0.2507515, Accumulated Leap Seconds=37
+  { 2458985.50, 69.435076 }, //16 May 2020, UT1-UTC=-0.2510759, Accumulated Leap Seconds=37
   { 2458986.50, 69.435486 }, //17 May 2020, UT1-UTC=-0.2514862, Accumulated Leap Seconds=37
-  { 2458987.50, 69.436004 }, //18 May 2020, UT1-UTC=-0.2520041, Accumulated Leap Seconds=37
-  { 2458988.50, 69.436609 }, //19 May 2020, UT1-UTC=-0.2526090, Accumulated Leap Seconds=37
-  { 2458989.50, 69.437143 }, //20 May 2020, UT1-UTC=-0.2531431, Accumulated Leap Seconds=37
+  { 2458987.50, 69.436004 }, //18 May 2020, UT1-UTC=-0.2520039, Accumulated Leap Seconds=37
+  { 2458988.50, 69.436609 }, //19 May 2020, UT1-UTC=-0.2526091, Accumulated Leap Seconds=37
+  { 2458989.50, 69.437142 }, //20 May 2020, UT1-UTC=-0.2531420, Accumulated Leap Seconds=37
   { 2458990.50, 69.437620 }, //21 May 2020, UT1-UTC=-0.2536200, Accumulated Leap Seconds=37
-  { 2458991.50, 69.437967 }, //22 May 2020, UT1-UTC=-0.2539674, Accumulated Leap Seconds=37
-  { 2458992.50, 69.438144 }, //23 May 2020, UT1-UTC=-0.2541437, Accumulated Leap Seconds=37
-  { 2458993.50, 69.438153 }, //24 May 2020, UT1-UTC=-0.2541531, Accumulated Leap Seconds=37
-  { 2458994.50, 69.438012 }, //25 May 2020, UT1-UTC=-0.2540120, Accumulated Leap Seconds=37
-  { 2458995.50, 69.437832 }, //26 May 2020, UT1-UTC=-0.2538325, Accumulated Leap Seconds=37
-  { 2458996.50, 69.437679 }, //27 May 2020, UT1-UTC=-0.2536793, Accumulated Leap Seconds=37
+  { 2458991.50, 69.437967 }, //22 May 2020, UT1-UTC=-0.2539670, Accumulated Leap Seconds=37
+  { 2458992.50, 69.438144 }, //23 May 2020, UT1-UTC=-0.2541436, Accumulated Leap Seconds=37
+  { 2458993.50, 69.438153 }, //24 May 2020, UT1-UTC=-0.2541533, Accumulated Leap Seconds=37
+  { 2458994.50, 69.438012 }, //25 May 2020, UT1-UTC=-0.2540118, Accumulated Leap Seconds=37
+  { 2458995.50, 69.437832 }, //26 May 2020, UT1-UTC=-0.2538321, Accumulated Leap Seconds=37
+  { 2458996.50, 69.437679 }, //27 May 2020, UT1-UTC=-0.2536790, Accumulated Leap Seconds=37
   { 2458997.50, 69.437550 }, //28 May 2020, UT1-UTC=-0.2535495, Accumulated Leap Seconds=37
-  { 2458998.50, 69.437551 }, //29 May 2020, UT1-UTC=-0.2535507, Accumulated Leap Seconds=37
+  { 2458998.50, 69.437550 }, //29 May 2020, UT1-UTC=-0.2535504, Accumulated Leap Seconds=37
   { 2458999.50, 69.437714 }, //30 May 2020, UT1-UTC=-0.2537140, Accumulated Leap Seconds=37
   { 2459000.50, 69.438087 }, //31 May 2020, UT1-UTC=-0.2540873, Accumulated Leap Seconds=37
   { 2459001.50, 69.438633 }, //01 June 2020, UT1-UTC=-0.2546335, Accumulated Leap Seconds=37
-  { 2459002.50, 69.439252 }, //02 June 2020, UT1-UTC=-0.2552517, Accumulated Leap Seconds=37
+  { 2459002.50, 69.439252 }, //02 June 2020, UT1-UTC=-0.2552518, Accumulated Leap Seconds=37
   { 2459003.50, 69.439800 }, //03 June 2020, UT1-UTC=-0.2558002, Accumulated Leap Seconds=37
-  { 2459004.50, 69.440136 }, //04 June 2020, UT1-UTC=-0.2561360, Accumulated Leap Seconds=37
-  { 2459005.50, 69.440208 }, //05 June 2020, UT1-UTC=-0.2562083, Accumulated Leap Seconds=37
-  { 2459006.50, 69.440053 }, //06 June 2020, UT1-UTC=-0.2560531, Accumulated Leap Seconds=37
-  { 2459007.50, 69.439689 }, //07 June 2020, UT1-UTC=-0.2556888, Accumulated Leap Seconds=37
+  { 2459004.50, 69.440136 }, //04 June 2020, UT1-UTC=-0.2561358, Accumulated Leap Seconds=37
+  { 2459005.50, 69.440208 }, //05 June 2020, UT1-UTC=-0.2562081, Accumulated Leap Seconds=37
+  { 2459006.50, 69.440053 }, //06 June 2020, UT1-UTC=-0.2560530, Accumulated Leap Seconds=37
+  { 2459007.50, 69.439689 }, //07 June 2020, UT1-UTC=-0.2556889, Accumulated Leap Seconds=37
   { 2459008.50, 69.439185 }, //08 June 2020, UT1-UTC=-0.2551855, Accumulated Leap Seconds=37
-  { 2459009.50, 69.438626 }, //09 June 2020, UT1-UTC=-0.2546261, Accumulated Leap Seconds=37
-  { 2459010.50, 69.437982 }, //10 June 2020, UT1-UTC=-0.2539821, Accumulated Leap Seconds=37
-  { 2459011.50, 69.437378 }, //11 June 2020, UT1-UTC=-0.2533776, Accumulated Leap Seconds=37
-  { 2459012.50, 69.436732 }, //12 June 2020, UT1-UTC=-0.2527322, Accumulated Leap Seconds=37
-  { 2459013.50, 69.436099 }, //13 June 2020, UT1-UTC=-0.2520987, Accumulated Leap Seconds=37
-  { 2459014.50, 69.435564 }, //14 June 2020, UT1-UTC=-0.2515643, Accumulated Leap Seconds=37
-  { 2459015.50, 69.435134 }, //15 June 2020, UT1-UTC=-0.2511336, Accumulated Leap Seconds=37
-  { 2459016.50, 69.434750 }, //16 June 2020, UT1-UTC=-0.2507496, Accumulated Leap Seconds=37
-  { 2459017.50, 69.434282 }, //17 June 2020, UT1-UTC=-0.2502817, Accumulated Leap Seconds=37
-  { 2459018.50, 69.433711 }, //18 June 2020, UT1-UTC=-0.2497111, Accumulated Leap Seconds=37
+  { 2459009.50, 69.438626 }, //09 June 2020, UT1-UTC=-0.2546259, Accumulated Leap Seconds=37
+  { 2459010.50, 69.437981 }, //10 June 2020, UT1-UTC=-0.2539811, Accumulated Leap Seconds=37
+  { 2459011.50, 69.437376 }, //11 June 2020, UT1-UTC=-0.2533761, Accumulated Leap Seconds=37
+  { 2459012.50, 69.436731 }, //12 June 2020, UT1-UTC=-0.2527310, Accumulated Leap Seconds=37
+  { 2459013.50, 69.436098 }, //13 June 2020, UT1-UTC=-0.2520982, Accumulated Leap Seconds=37
+  { 2459014.50, 69.435564 }, //14 June 2020, UT1-UTC=-0.2515642, Accumulated Leap Seconds=37
+  { 2459015.50, 69.435133 }, //15 June 2020, UT1-UTC=-0.2511335, Accumulated Leap Seconds=37
+  { 2459016.50, 69.434749 }, //16 June 2020, UT1-UTC=-0.2507493, Accumulated Leap Seconds=37
+  { 2459017.50, 69.434280 }, //17 June 2020, UT1-UTC=-0.2502801, Accumulated Leap Seconds=37
+  { 2459018.50, 69.433709 }, //18 June 2020, UT1-UTC=-0.2497090, Accumulated Leap Seconds=37
   { 2459019.50, 69.433032 }, //19 June 2020, UT1-UTC=-0.2490317, Accumulated Leap Seconds=37
-  { 2459020.50, 69.432103 }, //20 June 2020, UT1-UTC=-0.2481030, Accumulated Leap Seconds=37
-  { 2459021.50, 69.431044 }, //21 June 2020, UT1-UTC=-0.2470445, Accumulated Leap Seconds=37
-  { 2459022.50, 69.429887 }, //22 June 2020, UT1-UTC=-0.2458869, Accumulated Leap Seconds=37
-  { 2459023.50, 69.428702 }, //23 June 2020, UT1-UTC=-0.2447021, Accumulated Leap Seconds=37
-  { 2459024.50, 69.427573 }, //24 June 2020, UT1-UTC=-0.2435730, Accumulated Leap Seconds=37
-  { 2459025.50, 69.426601 }, //25 June 2020, UT1-UTC=-0.2426008, Accumulated Leap Seconds=37
-  { 2459026.50, 69.425867 }, //26 June 2020, UT1-UTC=-0.2418673, Accumulated Leap Seconds=37
-  { 2459027.50, 69.425360 }, //27 June 2020, UT1-UTC=-0.2413597, Accumulated Leap Seconds=37
-  { 2459028.50, 69.425022 }, //28 June 2020, UT1-UTC=-0.2410218, Accumulated Leap Seconds=37
-  { 2459029.50, 69.424809 }, //29 June 2020, UT1-UTC=-0.2408093, Accumulated Leap Seconds=37
-  { 2459030.50, 69.424569 }, //30 June 2020, UT1-UTC=-0.2405687, Accumulated Leap Seconds=37
-  { 2459031.50, 69.424136 }, //01 July 2020, UT1-UTC=-0.2401361, Accumulated Leap Seconds=37
-  { 2459032.50, 69.423485 }, //02 July 2020, UT1-UTC=-0.2394852, Accumulated Leap Seconds=37
-  { 2459033.50, 69.422600 }, //03 July 2020, UT1-UTC=-0.2385998, Accumulated Leap Seconds=37
-  { 2459034.50, 69.421497 }, //04 July 2020, UT1-UTC=-0.2374970, Accumulated Leap Seconds=37
-  { 2459035.50, 69.420215 }, //05 July 2020, UT1-UTC=-0.2362151, Accumulated Leap Seconds=37
-  { 2459036.50, 69.418878 }, //06 July 2020, UT1-UTC=-0.2348781, Accumulated Leap Seconds=37
+  { 2459020.50, 69.432102 }, //20 June 2020, UT1-UTC=-0.2481022, Accumulated Leap Seconds=37
+  { 2459021.50, 69.431045 }, //21 June 2020, UT1-UTC=-0.2470448, Accumulated Leap Seconds=37
+  { 2459022.50, 69.429886 }, //22 June 2020, UT1-UTC=-0.2458865, Accumulated Leap Seconds=37
+  { 2459023.50, 69.428702 }, //23 June 2020, UT1-UTC=-0.2447016, Accumulated Leap Seconds=37
+  { 2459024.50, 69.427573 }, //24 June 2020, UT1-UTC=-0.2435726, Accumulated Leap Seconds=37
+  { 2459025.50, 69.426600 }, //25 June 2020, UT1-UTC=-0.2426000, Accumulated Leap Seconds=37
+  { 2459026.50, 69.425866 }, //26 June 2020, UT1-UTC=-0.2418664, Accumulated Leap Seconds=37
+  { 2459027.50, 69.425362 }, //27 June 2020, UT1-UTC=-0.2413618, Accumulated Leap Seconds=37
+  { 2459028.50, 69.425025 }, //28 June 2020, UT1-UTC=-0.2410246, Accumulated Leap Seconds=37
+  { 2459029.50, 69.424810 }, //29 June 2020, UT1-UTC=-0.2408104, Accumulated Leap Seconds=37
+  { 2459030.50, 69.424568 }, //30 June 2020, UT1-UTC=-0.2405680, Accumulated Leap Seconds=37
+  { 2459031.50, 69.424133 }, //01 July 2020, UT1-UTC=-0.2401335, Accumulated Leap Seconds=37
+  { 2459032.50, 69.423485 }, //02 July 2020, UT1-UTC=-0.2394847, Accumulated Leap Seconds=37
+  { 2459033.50, 69.422600 }, //03 July 2020, UT1-UTC=-0.2385999, Accumulated Leap Seconds=37
+  { 2459034.50, 69.421499 }, //04 July 2020, UT1-UTC=-0.2374993, Accumulated Leap Seconds=37
+  { 2459035.50, 69.420218 }, //05 July 2020, UT1-UTC=-0.2362178, Accumulated Leap Seconds=37
+  { 2459036.50, 69.418878 }, //06 July 2020, UT1-UTC=-0.2348785, Accumulated Leap Seconds=37
   { 2459037.50, 69.417601 }, //07 July 2020, UT1-UTC=-0.2336011, Accumulated Leap Seconds=37
-  { 2459038.50, 69.416395 }, //08 July 2020, UT1-UTC=-0.2323955, Accumulated Leap Seconds=37
-  { 2459039.50, 69.415266 }, //09 July 2020, UT1-UTC=-0.2312662, Accumulated Leap Seconds=37
-  { 2459040.50, 69.414209 }, //10 July 2020, UT1-UTC=-0.2302089, Accumulated Leap Seconds=37
-  { 2459041.50, 69.413240 }, //11 July 2020, UT1-UTC=-0.2292403, Accumulated Leap Seconds=37
-  { 2459042.50, 69.412234 }, //12 July 2020, UT1-UTC=-0.2282339, Accumulated Leap Seconds=37
-  { 2459043.50, 69.411191 }, //13 July 2020, UT1-UTC=-0.2271905, Accumulated Leap Seconds=37
-  { 2459044.50, 69.410119 }, //14 July 2020, UT1-UTC=-0.2261189, Accumulated Leap Seconds=37
-  { 2459045.50, 69.408967 }, //15 July 2020, UT1-UTC=-0.2249674, Accumulated Leap Seconds=37
-  { 2459046.50, 69.407757 }, //16 July 2020, UT1-UTC=-0.2237572, Accumulated Leap Seconds=37
-  { 2459047.50, 69.406474 }, //17 July 2020, UT1-UTC=-0.2224740, Accumulated Leap Seconds=37
-  { 2459048.50, 69.405122 }, //18 July 2020, UT1-UTC=-0.2211216, Accumulated Leap Seconds=37
-  { 2459049.50, 69.403693 }, //19 July 2020, UT1-UTC=-0.2196931, Accumulated Leap Seconds=37
-  { 2459050.50, 69.402224 }, //20 July 2020, UT1-UTC=-0.2182236, Accumulated Leap Seconds=37
-  { 2459051.50, 69.400857 }, //21 July 2020, UT1-UTC=-0.2168570, Accumulated Leap Seconds=37
-  { 2459052.50, 69.399693 }, //22 July 2020, UT1-UTC=-0.2156926, Accumulated Leap Seconds=37
-  { 2459053.50, 69.398738 }, //23 July 2020, UT1-UTC=-0.2147381, Accumulated Leap Seconds=37
+  { 2459038.50, 69.416395 }, //08 July 2020, UT1-UTC=-0.2323948, Accumulated Leap Seconds=37
+  { 2459039.50, 69.415266 }, //09 July 2020, UT1-UTC=-0.2312661, Accumulated Leap Seconds=37
+  { 2459040.50, 69.414208 }, //10 July 2020, UT1-UTC=-0.2302077, Accumulated Leap Seconds=37
+  { 2459041.50, 69.413242 }, //11 July 2020, UT1-UTC=-0.2292418, Accumulated Leap Seconds=37
+  { 2459042.50, 69.412237 }, //12 July 2020, UT1-UTC=-0.2282373, Accumulated Leap Seconds=37
+  { 2459043.50, 69.411192 }, //13 July 2020, UT1-UTC=-0.2271922, Accumulated Leap Seconds=37
+  { 2459044.50, 69.410120 }, //14 July 2020, UT1-UTC=-0.2261196, Accumulated Leap Seconds=37
+  { 2459045.50, 69.408965 }, //15 July 2020, UT1-UTC=-0.2249647, Accumulated Leap Seconds=37
+  { 2459046.50, 69.407756 }, //16 July 2020, UT1-UTC=-0.2237563, Accumulated Leap Seconds=37
+  { 2459047.50, 69.406474 }, //17 July 2020, UT1-UTC=-0.2224735, Accumulated Leap Seconds=37
+  { 2459048.50, 69.405122 }, //18 July 2020, UT1-UTC=-0.2211221, Accumulated Leap Seconds=37
+  { 2459049.50, 69.403697 }, //19 July 2020, UT1-UTC=-0.2196966, Accumulated Leap Seconds=37
+  { 2459050.50, 69.402223 }, //20 July 2020, UT1-UTC=-0.2182229, Accumulated Leap Seconds=37
+  { 2459051.50, 69.400857 }, //21 July 2020, UT1-UTC=-0.2168569, Accumulated Leap Seconds=37
+  { 2459052.50, 69.399693 }, //22 July 2020, UT1-UTC=-0.2156934, Accumulated Leap Seconds=37
+  { 2459053.50, 69.398740 }, //23 July 2020, UT1-UTC=-0.2147397, Accumulated Leap Seconds=37
   { 2459054.50, 69.397989 }, //24 July 2020, UT1-UTC=-0.2139895, Accumulated Leap Seconds=37
-  { 2459055.50, 69.397426 }, //25 July 2020, UT1-UTC=-0.2134258, Accumulated Leap Seconds=37
-  { 2459056.50, 69.396961 }, //26 July 2020, UT1-UTC=-0.2129606, Accumulated Leap Seconds=37
-  { 2459057.50, 69.396450 }, //27 July 2020, UT1-UTC=-0.2124496, Accumulated Leap Seconds=37
+  { 2459055.50, 69.397428 }, //25 July 2020, UT1-UTC=-0.2134277, Accumulated Leap Seconds=37
+  { 2459056.50, 69.396964 }, //26 July 2020, UT1-UTC=-0.2129642, Accumulated Leap Seconds=37
+  { 2459057.50, 69.396451 }, //27 July 2020, UT1-UTC=-0.2124511, Accumulated Leap Seconds=37
   { 2459058.50, 69.395825 }, //28 July 2020, UT1-UTC=-0.2118250, Accumulated Leap Seconds=37
-  { 2459059.50, 69.395085 }, //29 July 2020, UT1-UTC=-0.2110847, Accumulated Leap Seconds=37
-  { 2459060.50, 69.394186 }, //30 July 2020, UT1-UTC=-0.2101858, Accumulated Leap Seconds=37
-  { 2459061.50, 69.393174 }, //31 July 2020, UT1-UTC=-0.2091739, Accumulated Leap Seconds=37
-  { 2459062.50, 69.392121 }, //01 August 2020, UT1-UTC=-0.2081205, Accumulated Leap Seconds=37
-  { 2459063.50, 69.391049 }, //02 August 2020, UT1-UTC=-0.2070486, Accumulated Leap Seconds=37
-  { 2459064.50, 69.390067 }, //03 August 2020, UT1-UTC=-0.2060674, Accumulated Leap Seconds=37
-  { 2459065.50, 69.389218 }, //04 August 2020, UT1-UTC=-0.2052182, Accumulated Leap Seconds=37
-  { 2459066.50, 69.388465 }, //05 August 2020, UT1-UTC=-0.2044648, Accumulated Leap Seconds=37
-  { 2459067.50, 69.387880 }, //06 August 2020, UT1-UTC=-0.2038800, Accumulated Leap Seconds=37
-  { 2459068.50, 69.387420 }, //07 August 2020, UT1-UTC=-0.2034201, Accumulated Leap Seconds=37
-  { 2459069.50, 69.387041 }, //08 August 2020, UT1-UTC=-0.2030408, Accumulated Leap Seconds=37
-  { 2459070.50, 69.386724 }, //09 August 2020, UT1-UTC=-0.2027238, Accumulated Leap Seconds=37
-  { 2459071.50, 69.386337 }, //10 August 2020, UT1-UTC=-0.2023371, Accumulated Leap Seconds=37
-  { 2459072.50, 69.385834 }, //11 August 2020, UT1-UTC=-0.2018336, Accumulated Leap Seconds=37
+  { 2459059.50, 69.395086 }, //29 July 2020, UT1-UTC=-0.2110863, Accumulated Leap Seconds=37
+  { 2459060.50, 69.394185 }, //30 July 2020, UT1-UTC=-0.2101852, Accumulated Leap Seconds=37
+  { 2459061.50, 69.393173 }, //31 July 2020, UT1-UTC=-0.2091731, Accumulated Leap Seconds=37
+  { 2459062.50, 69.392124 }, //01 August 2020, UT1-UTC=-0.2081241, Accumulated Leap Seconds=37
+  { 2459063.50, 69.391052 }, //02 August 2020, UT1-UTC=-0.2070517, Accumulated Leap Seconds=37
+  { 2459064.50, 69.390068 }, //03 August 2020, UT1-UTC=-0.2060679, Accumulated Leap Seconds=37
+  { 2459065.50, 69.389219 }, //04 August 2020, UT1-UTC=-0.2052187, Accumulated Leap Seconds=37
+  { 2459066.50, 69.388463 }, //05 August 2020, UT1-UTC=-0.2044629, Accumulated Leap Seconds=37
+  { 2459067.50, 69.387881 }, //06 August 2020, UT1-UTC=-0.2038807, Accumulated Leap Seconds=37
+  { 2459068.50, 69.387420 }, //07 August 2020, UT1-UTC=-0.2034204, Accumulated Leap Seconds=37
+  { 2459069.50, 69.387041 }, //08 August 2020, UT1-UTC=-0.2030407, Accumulated Leap Seconds=37
+  { 2459070.50, 69.386727 }, //09 August 2020, UT1-UTC=-0.2027274, Accumulated Leap Seconds=37
+  { 2459071.50, 69.386337 }, //10 August 2020, UT1-UTC=-0.2023368, Accumulated Leap Seconds=37
+  { 2459072.50, 69.385832 }, //11 August 2020, UT1-UTC=-0.2018318, Accumulated Leap Seconds=37
   { 2459073.50, 69.385197 }, //12 August 2020, UT1-UTC=-0.2011971, Accumulated Leap Seconds=37
-  { 2459074.50, 69.384398 }, //13 August 2020, UT1-UTC=-0.2003982, Accumulated Leap Seconds=37
-  { 2459075.50, 69.383496 }, //14 August 2020, UT1-UTC=-0.1994957, Accumulated Leap Seconds=37
-  { 2459076.50, 69.382459 }, //15 August 2020, UT1-UTC=-0.1984588, Accumulated Leap Seconds=37
-  { 2459077.50, 69.381281 }, //16 August 2020, UT1-UTC=-0.1972810, Accumulated Leap Seconds=37
-  { 2459078.50, 69.380119 }, //17 August 2020, UT1-UTC=-0.1961192, Accumulated Leap Seconds=37
-  { 2459079.50, 69.379109 }, //18 August 2020, UT1-UTC=-0.1951086, Accumulated Leap Seconds=37
-  { 2459080.50, 69.378294 }, //19 August 2020, UT1-UTC=-0.1942937, Accumulated Leap Seconds=37
-  { 2459081.50, 69.377667 }, //20 August 2020, UT1-UTC=-0.1936674, Accumulated Leap Seconds=37
-  { 2459082.50, 69.377350 }, //21 August 2020, UT1-UTC=-0.1933504, Accumulated Leap Seconds=37
-  { 2459083.50, 69.377238 }, //22 August 2020, UT1-UTC=-0.1932382, Accumulated Leap Seconds=37
-  { 2459084.50, 69.377177 }, //23 August 2020, UT1-UTC=-0.1931767, Accumulated Leap Seconds=37
-  { 2459085.50, 69.377032 }, //24 August 2020, UT1-UTC=-0.1930325, Accumulated Leap Seconds=37
-  { 2459086.50, 69.376704 }, //25 August 2020, UT1-UTC=-0.1927044, Accumulated Leap Seconds=37
-  { 2459087.50, 69.376095 }, //26 August 2020, UT1-UTC=-0.1920955, Accumulated Leap Seconds=37
-  { 2459088.50, 69.375205 }, //27 August 2020, UT1-UTC=-0.1912049, Accumulated Leap Seconds=37
-  { 2459089.50, 69.374124 }, //28 August 2020, UT1-UTC=-0.1901237, Accumulated Leap Seconds=37
-  { 2459090.50, 69.372891 }, //29 August 2020, UT1-UTC=-0.1888913, Accumulated Leap Seconds=37
-  { 2459091.50, 69.371600 }, //30 August 2020, UT1-UTC=-0.1876000, Accumulated Leap Seconds=37
-  { 2459092.50, 69.370384 }, //31 August 2020, UT1-UTC=-0.1863839, Accumulated Leap Seconds=37
-  { 2459093.50, 69.369342 }, //01 September 2020, UT1-UTC=-0.1853417, Accumulated Leap Seconds=37
-  { 2459094.50, 69.368422 }, //02 September 2020, UT1-UTC=-0.1844218, Accumulated Leap Seconds=37
-  { 2459095.50, 69.367646 }, //03 September 2020, UT1-UTC=-0.1836460, Accumulated Leap Seconds=37
-  { 2459096.50, 69.367009 }, //04 September 2020, UT1-UTC=-0.1830092, Accumulated Leap Seconds=37
-  { 2459097.50, 69.366437 }, //05 September 2020, UT1-UTC=-0.1824370, Accumulated Leap Seconds=37
-  { 2459098.50, 69.365862 }, //06 September 2020, UT1-UTC=-0.1818624, Accumulated Leap Seconds=37
-  { 2459099.50, 69.365301 }, //07 September 2020, UT1-UTC=-0.1813009, Accumulated Leap Seconds=37
-  { 2459100.50, 69.364674 }, //08 September 2020, UT1-UTC=-0.1806736, Accumulated Leap Seconds=37
-  { 2459101.50, 69.363959 }, //09 September 2020, UT1-UTC=-0.1799595, Accumulated Leap Seconds=37
-  { 2459102.50, 69.363146 }, //10 September 2020, UT1-UTC=-0.1791462, Accumulated Leap Seconds=37
-  { 2459103.50, 69.362349 }, //11 September 2020, UT1-UTC=-0.1783490, Accumulated Leap Seconds=37
-  { 2459104.50, 69.361532 }, //12 September 2020, UT1-UTC=-0.1775320, Accumulated Leap Seconds=37
-  { 2459105.50, 69.360742 }, //13 September 2020, UT1-UTC=-0.1767415, Accumulated Leap Seconds=37
-  { 2459106.50, 69.360111 }, //14 September 2020, UT1-UTC=-0.1761113, Accumulated Leap Seconds=37
-  { 2459107.50, 69.359710 }, //15 September 2020, UT1-UTC=-0.1757103, Accumulated Leap Seconds=37
-  { 2459108.50, 69.359556 }, //16 September 2020, UT1-UTC=-0.1755560, Accumulated Leap Seconds=37
-  { 2459109.50, 69.359675 }, //17 September 2020, UT1-UTC=-0.1756749, Accumulated Leap Seconds=37
-  { 2459110.50, 69.359979 }, //18 September 2020, UT1-UTC=-0.1759789, Accumulated Leap Seconds=37
-  { 2459111.50, 69.360401 }, //19 September 2020, UT1-UTC=-0.1764009, Accumulated Leap Seconds=37
-  { 2459112.50, 69.360788 }, //20 September 2020, UT1-UTC=-0.1767876, Accumulated Leap Seconds=37
-  { 2459113.50, 69.361008 }, //21 September 2020, UT1-UTC=-0.1770085, Accumulated Leap Seconds=37
-  { 2459114.50, 69.361020 }, //22 September 2020, UT1-UTC=-0.1770196, Accumulated Leap Seconds=37
-  { 2459115.50, 69.360812 }, //23 September 2020, UT1-UTC=-0.1768125, Accumulated Leap Seconds=37
-  { 2459116.50, 69.360457 }, //24 September 2020, UT1-UTC=-0.1764566, Accumulated Leap Seconds=37
-  { 2459117.50, 69.360008 }, //25 September 2020, UT1-UTC=-0.1760083, Accumulated Leap Seconds=37
-  { 2459118.50, 69.359561 }, //26 September 2020, UT1-UTC=-0.1755613, Accumulated Leap Seconds=37
-  { 2459119.50, 69.359035 }, //27 September 2020, UT1-UTC=-0.1750348, Accumulated Leap Seconds=37
-  { 2459120.50, 69.358487 }, //28 September 2020, UT1-UTC=-0.1744873, Accumulated Leap Seconds=37
-  { 2459121.50, 69.358056 }, //29 September 2020, UT1-UTC=-0.1740562, Accumulated Leap Seconds=37
-  { 2459122.50, 69.357720 }, //30 September 2020, UT1-UTC=-0.1737205, Accumulated Leap Seconds=37
-  { 2459123.50, 69.357475 }, //01 October 2020, UT1-UTC=-0.1734755, Accumulated Leap Seconds=37
-  { 2459124.50, 69.357254 }, //02 October 2020, UT1-UTC=-0.1732536, Accumulated Leap Seconds=37
-  { 2459125.50, 69.357087 }, //03 October 2020, UT1-UTC=-0.1730866, Accumulated Leap Seconds=37
-  { 2459126.50, 69.356951 }, //04 October 2020, UT1-UTC=-0.1729507, Accumulated Leap Seconds=37
-  { 2459127.50, 69.356782 }, //05 October 2020, UT1-UTC=-0.1727818, Accumulated Leap Seconds=37
-  { 2459128.50, 69.356508 }, //06 October 2020, UT1-UTC=-0.1725080, Accumulated Leap Seconds=37
-  { 2459129.50, 69.356112 }, //07 October 2020, UT1-UTC=-0.1721119, Accumulated Leap Seconds=37
-  { 2459130.50, 69.355589 }, //08 October 2020, UT1-UTC=-0.1715894, Accumulated Leap Seconds=37
-  { 2459131.50, 69.354950 }, //09 October 2020, UT1-UTC=-0.1709504, Accumulated Leap Seconds=37
-  { 2459132.50, 69.354343 }, //10 October 2020, UT1-UTC=-0.1703435, Accumulated Leap Seconds=37
-  { 2459133.50, 69.353830 }, //11 October 2020, UT1-UTC=-0.1698302, Accumulated Leap Seconds=37
-  { 2459134.50, 69.353430 }, //12 October 2020, UT1-UTC=-0.1694296, Accumulated Leap Seconds=37
-  { 2459135.50, 69.353292 }, //13 October 2020, UT1-UTC=-0.1692922, Accumulated Leap Seconds=37
-  { 2459136.50, 69.353485 }, //14 October 2020, UT1-UTC=-0.1694847, Accumulated Leap Seconds=37
-  { 2459137.50, 69.353936 }, //15 October 2020, UT1-UTC=-0.1699356, Accumulated Leap Seconds=37
-  { 2459138.50, 69.354638 }, //16 October 2020, UT1-UTC=-0.1706385, Accumulated Leap Seconds=37
-  { 2459139.50, 69.355436 }, //17 October 2020, UT1-UTC=-0.1714361, Accumulated Leap Seconds=37
-  { 2459140.50, 69.356206 }, //18 October 2020, UT1-UTC=-0.1722059, Accumulated Leap Seconds=37
-  { 2459141.50, 69.356741 }, //19 October 2020, UT1-UTC=-0.1727409, Accumulated Leap Seconds=37
-  { 2459142.50, 69.357015 }, //20 October 2020, UT1-UTC=-0.1730154, Accumulated Leap Seconds=37
-  { 2459143.50, 69.357096 }, //21 October 2020, UT1-UTC=-0.1730963, Accumulated Leap Seconds=37
-  { 2459144.50, 69.357089 }, //22 October 2020, UT1-UTC=-0.1730890, Accumulated Leap Seconds=37
-  { 2459145.50, 69.357119 }, //23 October 2020, UT1-UTC=-0.1731192, Accumulated Leap Seconds=37
-  { 2459146.50, 69.357193 }, //24 October 2020, UT1-UTC=-0.1731931, Accumulated Leap Seconds=37
-  { 2459147.50, 69.357319 }, //25 October 2020, UT1-UTC=-0.1733188, Accumulated Leap Seconds=37
-  { 2459148.50, 69.357500 }, //26 October 2020, UT1-UTC=-0.1735001, Accumulated Leap Seconds=37
-  { 2459149.50, 69.357762 }, //27 October 2020, UT1-UTC=-0.1737621, Accumulated Leap Seconds=37
-  { 2459150.50, 69.358105 }, //28 October 2020, UT1-UTC=-0.1741055, Accumulated Leap Seconds=37
-  { 2459151.50, 69.358462 }, //29 October 2020, UT1-UTC=-0.1744621, Accumulated Leap Seconds=37
-  { 2459152.50, 69.358777 }, //30 October 2020, UT1-UTC=-0.1747769, Accumulated Leap Seconds=37
-  { 2459153.50, 69.359066 }, //31 October 2020, UT1-UTC=-0.1750656, Accumulated Leap Seconds=37
-  { 2459154.50, 69.359324 }, //01 November 2020, UT1-UTC=-0.1753236, Accumulated Leap Seconds=37
-  { 2459155.50, 69.359490 }, //02 November 2020, UT1-UTC=-0.1754896, Accumulated Leap Seconds=37
-  { 2459156.50, 69.359539 }, //03 November 2020, UT1-UTC=-0.1755394, Accumulated Leap Seconds=37
-  { 2459157.50, 69.359484 }, //04 November 2020, UT1-UTC=-0.1754838, Accumulated Leap Seconds=37
-  { 2459158.50, 69.359309 }, //05 November 2020, UT1-UTC=-0.1753095, Accumulated Leap Seconds=37
-  { 2459159.50, 69.359028 }, //06 November 2020, UT1-UTC=-0.1750278, Accumulated Leap Seconds=37
-  { 2459160.50, 69.358719 }, //07 November 2020, UT1-UTC=-0.1747191, Accumulated Leap Seconds=37
-  { 2459161.50, 69.358517 }, //08 November 2020, UT1-UTC=-0.1745169, Accumulated Leap Seconds=37
-  { 2459162.50, 69.358573 }, //09 November 2020, UT1-UTC=-0.1745730, Accumulated Leap Seconds=37
-  { 2459163.50, 69.358929 }, //10 November 2020, UT1-UTC=-0.1749286, Accumulated Leap Seconds=37
-  { 2459164.50, 69.359495 }, //11 November 2020, UT1-UTC=-0.1754952, Accumulated Leap Seconds=37
-  { 2459165.50, 69.360263 }, //12 November 2020, UT1-UTC=-0.1762629, Accumulated Leap Seconds=37
-  { 2459166.50, 69.361145 }, //13 November 2020, UT1-UTC=-0.1771455, Accumulated Leap Seconds=37
+  { 2459074.50, 69.384391 }, //13 August 2020, UT1-UTC=-0.2003908, Accumulated Leap Seconds=37
+  { 2459075.50, 69.383493 }, //14 August 2020, UT1-UTC=-0.1994927, Accumulated Leap Seconds=37
+  { 2459076.50, 69.382461 }, //15 August 2020, UT1-UTC=-0.1984615, Accumulated Leap Seconds=37
+  { 2459077.50, 69.381279 }, //16 August 2020, UT1-UTC=-0.1972792, Accumulated Leap Seconds=37
+  { 2459078.50, 69.380107 }, //17 August 2020, UT1-UTC=-0.1961068, Accumulated Leap Seconds=37
+  { 2459079.50, 69.379096 }, //18 August 2020, UT1-UTC=-0.1950958, Accumulated Leap Seconds=37
+  { 2459080.50, 69.378295 }, //19 August 2020, UT1-UTC=-0.1942946, Accumulated Leap Seconds=37
+  { 2459081.50, 69.377665 }, //20 August 2020, UT1-UTC=-0.1936647, Accumulated Leap Seconds=37
+  { 2459082.50, 69.377349 }, //21 August 2020, UT1-UTC=-0.1933494, Accumulated Leap Seconds=37
+  { 2459083.50, 69.377238 }, //22 August 2020, UT1-UTC=-0.1932377, Accumulated Leap Seconds=37
+  { 2459084.50, 69.377178 }, //23 August 2020, UT1-UTC=-0.1931778, Accumulated Leap Seconds=37
+  { 2459085.50, 69.377031 }, //24 August 2020, UT1-UTC=-0.1930310, Accumulated Leap Seconds=37
+  { 2459086.50, 69.376704 }, //25 August 2020, UT1-UTC=-0.1927039, Accumulated Leap Seconds=37
+  { 2459087.50, 69.376095 }, //26 August 2020, UT1-UTC=-0.1920949, Accumulated Leap Seconds=37
+  { 2459088.50, 69.375202 }, //27 August 2020, UT1-UTC=-0.1912021, Accumulated Leap Seconds=37
+  { 2459089.50, 69.374122 }, //28 August 2020, UT1-UTC=-0.1901225, Accumulated Leap Seconds=37
+  { 2459090.50, 69.372891 }, //29 August 2020, UT1-UTC=-0.1888915, Accumulated Leap Seconds=37
+  { 2459091.50, 69.371601 }, //30 August 2020, UT1-UTC=-0.1876013, Accumulated Leap Seconds=37
+  { 2459092.50, 69.370382 }, //31 August 2020, UT1-UTC=-0.1863822, Accumulated Leap Seconds=37
+  { 2459093.50, 69.369342 }, //01 September 2020, UT1-UTC=-0.1853422, Accumulated Leap Seconds=37
+  { 2459094.50, 69.368421 }, //02 September 2020, UT1-UTC=-0.1844207, Accumulated Leap Seconds=37
+  { 2459095.50, 69.367644 }, //03 September 2020, UT1-UTC=-0.1836441, Accumulated Leap Seconds=37
+  { 2459096.50, 69.367008 }, //04 September 2020, UT1-UTC=-0.1830079, Accumulated Leap Seconds=37
+  { 2459097.50, 69.366438 }, //05 September 2020, UT1-UTC=-0.1824377, Accumulated Leap Seconds=37
+  { 2459098.50, 69.365864 }, //06 September 2020, UT1-UTC=-0.1818637, Accumulated Leap Seconds=37
+  { 2459099.50, 69.365304 }, //07 September 2020, UT1-UTC=-0.1813038, Accumulated Leap Seconds=37
+  { 2459100.50, 69.364675 }, //08 September 2020, UT1-UTC=-0.1806747, Accumulated Leap Seconds=37
+  { 2459101.50, 69.363960 }, //09 September 2020, UT1-UTC=-0.1799600, Accumulated Leap Seconds=37
+  { 2459102.50, 69.363144 }, //10 September 2020, UT1-UTC=-0.1791442, Accumulated Leap Seconds=37
+  { 2459103.50, 69.362349 }, //11 September 2020, UT1-UTC=-0.1783491, Accumulated Leap Seconds=37
+  { 2459104.50, 69.361533 }, //12 September 2020, UT1-UTC=-0.1775331, Accumulated Leap Seconds=37
+  { 2459105.50, 69.360742 }, //13 September 2020, UT1-UTC=-0.1767424, Accumulated Leap Seconds=37
+  { 2459106.50, 69.360111 }, //14 September 2020, UT1-UTC=-0.1761111, Accumulated Leap Seconds=37
+  { 2459107.50, 69.359711 }, //15 September 2020, UT1-UTC=-0.1757107, Accumulated Leap Seconds=37
+  { 2459108.50, 69.359555 }, //16 September 2020, UT1-UTC=-0.1755555, Accumulated Leap Seconds=37
+  { 2459109.50, 69.359676 }, //17 September 2020, UT1-UTC=-0.1756758, Accumulated Leap Seconds=37
+  { 2459110.50, 69.359978 }, //18 September 2020, UT1-UTC=-0.1759784, Accumulated Leap Seconds=37
+  { 2459111.50, 69.360403 }, //19 September 2020, UT1-UTC=-0.1764030, Accumulated Leap Seconds=37
+  { 2459112.50, 69.360789 }, //20 September 2020, UT1-UTC=-0.1767895, Accumulated Leap Seconds=37
+  { 2459113.50, 69.361006 }, //21 September 2020, UT1-UTC=-0.1770063, Accumulated Leap Seconds=37
+  { 2459114.50, 69.361019 }, //22 September 2020, UT1-UTC=-0.1770188, Accumulated Leap Seconds=37
+  { 2459115.50, 69.360811 }, //23 September 2020, UT1-UTC=-0.1768106, Accumulated Leap Seconds=37
+  { 2459116.50, 69.360457 }, //24 September 2020, UT1-UTC=-0.1764569, Accumulated Leap Seconds=37
+  { 2459117.50, 69.360008 }, //25 September 2020, UT1-UTC=-0.1760082, Accumulated Leap Seconds=37
+  { 2459118.50, 69.359564 }, //26 September 2020, UT1-UTC=-0.1755640, Accumulated Leap Seconds=37
+  { 2459119.50, 69.359037 }, //27 September 2020, UT1-UTC=-0.1750367, Accumulated Leap Seconds=37
+  { 2459120.50, 69.358483 }, //28 September 2020, UT1-UTC=-0.1744831, Accumulated Leap Seconds=37
+  { 2459121.50, 69.358055 }, //29 September 2020, UT1-UTC=-0.1740546, Accumulated Leap Seconds=37
+  { 2459122.50, 69.357718 }, //30 September 2020, UT1-UTC=-0.1737183, Accumulated Leap Seconds=37
+  { 2459123.50, 69.357478 }, //01 October 2020, UT1-UTC=-0.1734782, Accumulated Leap Seconds=37
+  { 2459124.50, 69.357252 }, //02 October 2020, UT1-UTC=-0.1732518, Accumulated Leap Seconds=37
+  { 2459125.50, 69.357089 }, //03 October 2020, UT1-UTC=-0.1730890, Accumulated Leap Seconds=37
+  { 2459126.50, 69.356952 }, //04 October 2020, UT1-UTC=-0.1729516, Accumulated Leap Seconds=37
+  { 2459127.50, 69.356781 }, //05 October 2020, UT1-UTC=-0.1727809, Accumulated Leap Seconds=37
+  { 2459128.50, 69.356508 }, //06 October 2020, UT1-UTC=-0.1725084, Accumulated Leap Seconds=37
+  { 2459129.50, 69.356119 }, //07 October 2020, UT1-UTC=-0.1721191, Accumulated Leap Seconds=37
+  { 2459130.50, 69.355606 }, //08 October 2020, UT1-UTC=-0.1716062, Accumulated Leap Seconds=37
+  { 2459131.50, 69.354953 }, //09 October 2020, UT1-UTC=-0.1709530, Accumulated Leap Seconds=37
+  { 2459132.50, 69.354345 }, //10 October 2020, UT1-UTC=-0.1703455, Accumulated Leap Seconds=37
+  { 2459133.50, 69.353833 }, //11 October 2020, UT1-UTC=-0.1698329, Accumulated Leap Seconds=37
+  { 2459134.50, 69.353429 }, //12 October 2020, UT1-UTC=-0.1694286, Accumulated Leap Seconds=37
+  { 2459135.50, 69.353290 }, //13 October 2020, UT1-UTC=-0.1692903, Accumulated Leap Seconds=37
+  { 2459136.50, 69.353485 }, //14 October 2020, UT1-UTC=-0.1694855, Accumulated Leap Seconds=37
+  { 2459137.50, 69.353928 }, //15 October 2020, UT1-UTC=-0.1699282, Accumulated Leap Seconds=37
+  { 2459138.50, 69.354637 }, //16 October 2020, UT1-UTC=-0.1706366, Accumulated Leap Seconds=37
+  { 2459139.50, 69.355433 }, //17 October 2020, UT1-UTC=-0.1714326, Accumulated Leap Seconds=37
+  { 2459140.50, 69.356209 }, //18 October 2020, UT1-UTC=-0.1722094, Accumulated Leap Seconds=37
+  { 2459141.50, 69.356737 }, //19 October 2020, UT1-UTC=-0.1727370, Accumulated Leap Seconds=37
+  { 2459142.50, 69.357014 }, //20 October 2020, UT1-UTC=-0.1730140, Accumulated Leap Seconds=37
+  { 2459143.50, 69.357091 }, //21 October 2020, UT1-UTC=-0.1730915, Accumulated Leap Seconds=37
+  { 2459144.50, 69.357076 }, //22 October 2020, UT1-UTC=-0.1730757, Accumulated Leap Seconds=37
+  { 2459145.50, 69.357119 }, //23 October 2020, UT1-UTC=-0.1731186, Accumulated Leap Seconds=37
+  { 2459146.50, 69.357193 }, //24 October 2020, UT1-UTC=-0.1731930, Accumulated Leap Seconds=37
+  { 2459147.50, 69.357321 }, //25 October 2020, UT1-UTC=-0.1733207, Accumulated Leap Seconds=37
+  { 2459148.50, 69.357498 }, //26 October 2020, UT1-UTC=-0.1734985, Accumulated Leap Seconds=37
+  { 2459149.50, 69.357762 }, //27 October 2020, UT1-UTC=-0.1737620, Accumulated Leap Seconds=37
+  { 2459150.50, 69.358107 }, //28 October 2020, UT1-UTC=-0.1741066, Accumulated Leap Seconds=37
+  { 2459151.50, 69.358464 }, //29 October 2020, UT1-UTC=-0.1744639, Accumulated Leap Seconds=37
+  { 2459152.50, 69.358771 }, //30 October 2020, UT1-UTC=-0.1747709, Accumulated Leap Seconds=37
+  { 2459153.50, 69.359062 }, //31 October 2020, UT1-UTC=-0.1750625, Accumulated Leap Seconds=37
+  { 2459154.50, 69.359324 }, //01 November 2020, UT1-UTC=-0.1753242, Accumulated Leap Seconds=37
+  { 2459155.50, 69.359492 }, //02 November 2020, UT1-UTC=-0.1754919, Accumulated Leap Seconds=37
+  { 2459156.50, 69.359538 }, //03 November 2020, UT1-UTC=-0.1755382, Accumulated Leap Seconds=37
+  { 2459157.50, 69.359484 }, //04 November 2020, UT1-UTC=-0.1754841, Accumulated Leap Seconds=37
+  { 2459158.50, 69.359309 }, //05 November 2020, UT1-UTC=-0.1753093, Accumulated Leap Seconds=37
+  { 2459159.50, 69.359030 }, //06 November 2020, UT1-UTC=-0.1750298, Accumulated Leap Seconds=37
+  { 2459160.50, 69.358723 }, //07 November 2020, UT1-UTC=-0.1747231, Accumulated Leap Seconds=37
+  { 2459161.50, 69.358517 }, //08 November 2020, UT1-UTC=-0.1745166, Accumulated Leap Seconds=37
+  { 2459162.50, 69.358566 }, //09 November 2020, UT1-UTC=-0.1745658, Accumulated Leap Seconds=37
+  { 2459163.50, 69.358925 }, //10 November 2020, UT1-UTC=-0.1749252, Accumulated Leap Seconds=37
+  { 2459164.50, 69.359491 }, //11 November 2020, UT1-UTC=-0.1754913, Accumulated Leap Seconds=37
+  { 2459165.50, 69.360261 }, //12 November 2020, UT1-UTC=-0.1762615, Accumulated Leap Seconds=37
+  { 2459166.50, 69.361147 }, //13 November 2020, UT1-UTC=-0.1771474, Accumulated Leap Seconds=37
   { 2459167.50, 69.361973 }, //14 November 2020, UT1-UTC=-0.1779726, Accumulated Leap Seconds=37
-  { 2459168.50, 69.362634 }, //15 November 2020, UT1-UTC=-0.1786344, Accumulated Leap Seconds=37
-  { 2459169.50, 69.363014 }, //16 November 2020, UT1-UTC=-0.1790140, Accumulated Leap Seconds=37
-  { 2459170.50, 69.363119 }, //17 November 2020, UT1-UTC=-0.1791192, Accumulated Leap Seconds=37
-  { 2459171.50, 69.363018 }, //18 November 2020, UT1-UTC=-0.1790182, Accumulated Leap Seconds=37
-  { 2459172.50, 69.362746 }, //19 November 2020, UT1-UTC=-0.1787464, Accumulated Leap Seconds=37
-  { 2459173.50, 69.362451 }, //20 November 2020, UT1-UTC=-0.1784506, Accumulated Leap Seconds=37
-  { 2459174.50, 69.362194 }, //21 November 2020, UT1-UTC=-0.1781937, Accumulated Leap Seconds=37
-  { 2459175.50, 69.362074 }, //22 November 2020, UT1-UTC=-0.1780739, Accumulated Leap Seconds=37
-  { 2459176.50, 69.362145 }, //23 November 2020, UT1-UTC=-0.1781449, Accumulated Leap Seconds=37
-  { 2459177.50, 69.362354 }, //24 November 2020, UT1-UTC=-0.1783537, Accumulated Leap Seconds=37
-  { 2459178.50, 69.362642 }, //25 November 2020, UT1-UTC=-0.1786422, Accumulated Leap Seconds=37
-  { 2459179.50, 69.362955 }, //26 November 2020, UT1-UTC=-0.1789551, Accumulated Leap Seconds=37
-  { 2459180.50, 69.363135 }, //27 November 2020, UT1-UTC=-0.1791345, Accumulated Leap Seconds=37
-  { 2459181.50, 69.363283 }, //28 November 2020, UT1-UTC=-0.1792827, Accumulated Leap Seconds=37
-  { 2459182.50, 69.363305 }, //29 November 2020, UT1-UTC=-0.1793054, Accumulated Leap Seconds=37
-  { 2459183.50, 69.363212 }, //30 November 2020, UT1-UTC=-0.1792123, Accumulated Leap Seconds=37
-  { 2459184.50, 69.363026 }, //01 December 2020, UT1-UTC=-0.1790256, Accumulated Leap Seconds=37
+  { 2459168.50, 69.362636 }, //15 November 2020, UT1-UTC=-0.1786358, Accumulated Leap Seconds=37
+  { 2459169.50, 69.363014 }, //16 November 2020, UT1-UTC=-0.1790143, Accumulated Leap Seconds=37
+  { 2459170.50, 69.363119 }, //17 November 2020, UT1-UTC=-0.1791188, Accumulated Leap Seconds=37
+  { 2459171.50, 69.363020 }, //18 November 2020, UT1-UTC=-0.1790201, Accumulated Leap Seconds=37
+  { 2459172.50, 69.362745 }, //19 November 2020, UT1-UTC=-0.1787447, Accumulated Leap Seconds=37
+  { 2459173.50, 69.362450 }, //20 November 2020, UT1-UTC=-0.1784505, Accumulated Leap Seconds=37
+  { 2459174.50, 69.362194 }, //21 November 2020, UT1-UTC=-0.1781942, Accumulated Leap Seconds=37
+  { 2459175.50, 69.362074 }, //22 November 2020, UT1-UTC=-0.1780743, Accumulated Leap Seconds=37
+  { 2459176.50, 69.362147 }, //23 November 2020, UT1-UTC=-0.1781469, Accumulated Leap Seconds=37
+  { 2459177.50, 69.362355 }, //24 November 2020, UT1-UTC=-0.1783547, Accumulated Leap Seconds=37
+  { 2459178.50, 69.362641 }, //25 November 2020, UT1-UTC=-0.1786407, Accumulated Leap Seconds=37
+  { 2459179.50, 69.362963 }, //26 November 2020, UT1-UTC=-0.1789629, Accumulated Leap Seconds=37
+  { 2459180.50, 69.363135 }, //27 November 2020, UT1-UTC=-0.1791349, Accumulated Leap Seconds=37
+  { 2459181.50, 69.363286 }, //28 November 2020, UT1-UTC=-0.1792864, Accumulated Leap Seconds=37
+  { 2459182.50, 69.363305 }, //29 November 2020, UT1-UTC=-0.1793053, Accumulated Leap Seconds=37
+  { 2459183.50, 69.363212 }, //30 November 2020, UT1-UTC=-0.1792119, Accumulated Leap Seconds=37
+  { 2459184.50, 69.363024 }, //01 December 2020, UT1-UTC=-0.1790244, Accumulated Leap Seconds=37
   { 2459185.50, 69.362717 }, //02 December 2020, UT1-UTC=-0.1787170, Accumulated Leap Seconds=37
-  { 2459186.50, 69.362319 }, //03 December 2020, UT1-UTC=-0.1783194, Accumulated Leap Seconds=37
-  { 2459187.50, 69.361924 }, //04 December 2020, UT1-UTC=-0.1779235, Accumulated Leap Seconds=37
-  { 2459188.50, 69.361628 }, //05 December 2020, UT1-UTC=-0.1776279, Accumulated Leap Seconds=37
-  { 2459189.50, 69.361539 }, //06 December 2020, UT1-UTC=-0.1775389, Accumulated Leap Seconds=37
-  { 2459190.50, 69.361650 }, //07 December 2020, UT1-UTC=-0.1776498, Accumulated Leap Seconds=37
-  { 2459191.50, 69.361977 }, //08 December 2020, UT1-UTC=-0.1779769, Accumulated Leap Seconds=37
-  { 2459192.50, 69.362495 }, //09 December 2020, UT1-UTC=-0.1784949, Accumulated Leap Seconds=37
-  { 2459193.50, 69.363110 }, //10 December 2020, UT1-UTC=-0.1791096, Accumulated Leap Seconds=37
+  { 2459186.50, 69.362321 }, //03 December 2020, UT1-UTC=-0.1783210, Accumulated Leap Seconds=37
+  { 2459187.50, 69.361923 }, //04 December 2020, UT1-UTC=-0.1779234, Accumulated Leap Seconds=37
+  { 2459188.50, 69.361628 }, //05 December 2020, UT1-UTC=-0.1776276, Accumulated Leap Seconds=37
+  { 2459189.50, 69.361540 }, //06 December 2020, UT1-UTC=-0.1775402, Accumulated Leap Seconds=37
+  { 2459190.50, 69.361646 }, //07 December 2020, UT1-UTC=-0.1776460, Accumulated Leap Seconds=37
+  { 2459191.50, 69.361974 }, //08 December 2020, UT1-UTC=-0.1779740, Accumulated Leap Seconds=37
+  { 2459192.50, 69.362494 }, //09 December 2020, UT1-UTC=-0.1784944, Accumulated Leap Seconds=37
+  { 2459193.50, 69.363104 }, //10 December 2020, UT1-UTC=-0.1791038, Accumulated Leap Seconds=37
   { 2459194.50, 69.363735 }, //11 December 2020, UT1-UTC=-0.1797353, Accumulated Leap Seconds=37
-  { 2459195.50, 69.364180 }, //12 December 2020, UT1-UTC=-0.1801798, Accumulated Leap Seconds=37
-  { 2459196.50, 69.364399 }, //13 December 2020, UT1-UTC=-0.1803988, Accumulated Leap Seconds=37
-  { 2459197.50, 69.364377 }, //14 December 2020, UT1-UTC=-0.1803766, Accumulated Leap Seconds=37
-  { 2459198.50, 69.364117 }, //15 December 2020, UT1-UTC=-0.1801170, Accumulated Leap Seconds=37
-  { 2459199.50, 69.363685 }, //16 December 2020, UT1-UTC=-0.1796849, Accumulated Leap Seconds=37
-  { 2459200.50, 69.363180 }, //17 December 2020, UT1-UTC=-0.1791802, Accumulated Leap Seconds=37
-  { 2459201.50, 69.362770 }, //18 December 2020, UT1-UTC=-0.1787698, Accumulated Leap Seconds=37
-  { 2459202.50, 69.362463 }, //19 December 2020, UT1-UTC=-0.1784629, Accumulated Leap Seconds=37
-  { 2459203.50, 69.362310 }, //20 December 2020, UT1-UTC=-0.1783101, Accumulated Leap Seconds=37
-  { 2459204.50, 69.362296 }, //21 December 2020, UT1-UTC=-0.1782962, Accumulated Leap Seconds=37
-  { 2459205.50, 69.362394 }, //22 December 2020, UT1-UTC=-0.1783941, Accumulated Leap Seconds=37
-  { 2459206.50, 69.362561 }, //23 December 2020, UT1-UTC=-0.1785608, Accumulated Leap Seconds=37
-  { 2459207.50, 69.362642 }, //24 December 2020, UT1-UTC=-0.1786421, Accumulated Leap Seconds=37
-  { 2459208.50, 69.362631 }, //25 December 2020, UT1-UTC=-0.1786311, Accumulated Leap Seconds=37
-  { 2459209.50, 69.362494 }, //26 December 2020, UT1-UTC=-0.1784941, Accumulated Leap Seconds=37
-  { 2459210.50, 69.362204 }, //27 December 2020, UT1-UTC=-0.1782044, Accumulated Leap Seconds=37
-  { 2459211.50, 69.361773 }, //28 December 2020, UT1-UTC=-0.1777725, Accumulated Leap Seconds=37
-  { 2459212.50, 69.361240 }, //29 December 2020, UT1-UTC=-0.1772404, Accumulated Leap Seconds=37
-  { 2459213.50, 69.360643 }, //30 December 2020, UT1-UTC=-0.1766429, Accumulated Leap Seconds=37
-  { 2459214.50, 69.359982 }, //31 December 2020, UT1-UTC=-0.1759823, Accumulated Leap Seconds=37
-  { 2459215.50, 69.359338 }, //01 January 2021, UT1-UTC=-0.1753378, Accumulated Leap Seconds=37
-  { 2459216.50, 69.358814 }, //02 January 2021, UT1-UTC=-0.1748140, Accumulated Leap Seconds=37
-  { 2459217.50, 69.358472 }, //03 January 2021, UT1-UTC=-0.1744718, Accumulated Leap Seconds=37
-  { 2459218.50, 69.358326 }, //04 January 2021, UT1-UTC=-0.1743260, Accumulated Leap Seconds=37
-  { 2459219.50, 69.358379 }, //05 January 2021, UT1-UTC=-0.1743793, Accumulated Leap Seconds=37
-  { 2459220.50, 69.358575 }, //06 January 2021, UT1-UTC=-0.1745752, Accumulated Leap Seconds=37
-  { 2459221.50, 69.358839 }, //07 January 2021, UT1-UTC=-0.1748386, Accumulated Leap Seconds=37
-  { 2459222.50, 69.359062 }, //08 January 2021, UT1-UTC=-0.1750624, Accumulated Leap Seconds=37
-  { 2459223.50, 69.359089 }, //09 January 2021, UT1-UTC=-0.1750890, Accumulated Leap Seconds=37
-  { 2459224.50, 69.358866 }, //10 January 2021, UT1-UTC=-0.1748657, Accumulated Leap Seconds=37
-  { 2459225.50, 69.358463 }, //11 January 2021, UT1-UTC=-0.1744629, Accumulated Leap Seconds=37
-  { 2459226.50, 69.357967 }, //12 January 2021, UT1-UTC=-0.1739670, Accumulated Leap Seconds=37
-  { 2459227.50, 69.357417 }, //13 January 2021, UT1-UTC=-0.1734173, Accumulated Leap Seconds=37
-  { 2459228.50, 69.356892 }, //14 January 2021, UT1-UTC=-0.1728922, Accumulated Leap Seconds=37
-  { 2459229.50, 69.356465 }, //15 January 2021, UT1-UTC=-0.1724654, Accumulated Leap Seconds=37
-  { 2459230.50, 69.356046 }, //16 January 2021, UT1-UTC=-0.1720457, Accumulated Leap Seconds=37
-  { 2459231.50, 69.355764 }, //17 January 2021, UT1-UTC=-0.1717637, Accumulated Leap Seconds=37
-  { 2459232.50, 69.355578 }, //18 January 2021, UT1-UTC=-0.1715782, Accumulated Leap Seconds=37
-  { 2459233.50, 69.355418 }, //19 January 2021, UT1-UTC=-0.1714175, Accumulated Leap Seconds=37
-  { 2459234.50, 69.355259 }, //20 January 2021, UT1-UTC=-0.1712594, Accumulated Leap Seconds=37
-  { 2459235.50, 69.355067 }, //21 January 2021, UT1-UTC=-0.1710669, Accumulated Leap Seconds=37
-  { 2459236.50, 69.354796 }, //22 January 2021, UT1-UTC=-0.1707961, Accumulated Leap Seconds=37
-  { 2459237.50, 69.354471 }, //23 January 2021, UT1-UTC=-0.1704712, Accumulated Leap Seconds=37
-  { 2459238.50, 69.354006 }, //24 January 2021, UT1-UTC=-0.1700064, Accumulated Leap Seconds=37
-  { 2459239.50, 69.353415 }, //25 January 2021, UT1-UTC=-0.1694154, Accumulated Leap Seconds=37
-  { 2459240.50, 69.352720 }, //26 January 2021, UT1-UTC=-0.1687201, Accumulated Leap Seconds=37
-  { 2459241.50, 69.351958 }, //27 January 2021, UT1-UTC=-0.1679579, Accumulated Leap Seconds=37
-  { 2459242.50, 69.351317 }, //28 January 2021, UT1-UTC=-0.1673175, Accumulated Leap Seconds=37
-  { 2459243.50, 69.350909 }, //29 January 2021, UT1-UTC=-0.1669092, Accumulated Leap Seconds=37
-  { 2459244.50, 69.350677 }, //30 January 2021, UT1-UTC=-0.1666767, Accumulated Leap Seconds=37
-  { 2459245.50, 69.350688 }, //31 January 2021, UT1-UTC=-0.1666880, Accumulated Leap Seconds=37
-  { 2459246.50, 69.351008 }, //01 February 2021, UT1-UTC=-0.1670079, Accumulated Leap Seconds=37
-  { 2459247.50, 69.351561 }, //02 February 2021, UT1-UTC=-0.1675612, Accumulated Leap Seconds=37
-  { 2459248.50, 69.352212 }, //03 February 2021, UT1-UTC=-0.1682119, Accumulated Leap Seconds=37
-  { 2459249.50, 69.352821 }, //04 February 2021, UT1-UTC=-0.1688213, Accumulated Leap Seconds=37
-  { 2459250.50, 69.353285 }, //05 February 2021, UT1-UTC=-0.1692850, Accumulated Leap Seconds=37
-  { 2459251.50, 69.353533 }, //06 February 2021, UT1-UTC=-0.1695331, Accumulated Leap Seconds=37
-  { 2459252.50, 69.353575 }, //07 February 2021, UT1-UTC=-0.1695746, Accumulated Leap Seconds=37
-  { 2459253.50, 69.353475 }, //08 February 2021, UT1-UTC=-0.1694750, Accumulated Leap Seconds=37
-  { 2459254.50, 69.353332 }, //09 February 2021, UT1-UTC=-0.1693320, Accumulated Leap Seconds=37
-  { 2459255.50, 69.353250 }, //10 February 2021, UT1-UTC=-0.1692496, Accumulated Leap Seconds=37
-  { 2459256.50, 69.353257 }, //11 February 2021, UT1-UTC=-0.1692566, Accumulated Leap Seconds=37
-  { 2459257.50, 69.353405 }, //12 February 2021, UT1-UTC=-0.1694047, Accumulated Leap Seconds=37
-  { 2459258.50, 69.353721 }, //13 February 2021, UT1-UTC=-0.1697206, Accumulated Leap Seconds=37
-  { 2459259.50, 69.354180 }, //14 February 2021, UT1-UTC=-0.1701800, Accumulated Leap Seconds=37
-  { 2459260.50, 69.354719 }, //15 February 2021, UT1-UTC=-0.1707187, Accumulated Leap Seconds=37
-  { 2459261.50, 69.355228 }, //16 February 2021, UT1-UTC=-0.1712279, Accumulated Leap Seconds=37
-  { 2459262.50, 69.355662 }, //17 February 2021, UT1-UTC=-0.1716617, Accumulated Leap Seconds=37
-  { 2459263.50, 69.355934 }, //18 February 2021, UT1-UTC=-0.1719338, Accumulated Leap Seconds=37
-  { 2459264.50, 69.356001 }, //19 February 2021, UT1-UTC=-0.1720008, Accumulated Leap Seconds=37
-  { 2459265.50, 69.355893 }, //20 February 2021, UT1-UTC=-0.1718932, Accumulated Leap Seconds=37
-  { 2459266.50, 69.355558 }, //21 February 2021, UT1-UTC=-0.1715583, Accumulated Leap Seconds=37
-  { 2459267.50, 69.355052 }, //22 February 2021, UT1-UTC=-0.1710523, Accumulated Leap Seconds=37
-  { 2459268.50, 69.354458 }, //23 February 2021, UT1-UTC=-0.1704583, Accumulated Leap Seconds=37
-  { 2459269.50, 69.353829 }, //24 February 2021, UT1-UTC=-0.1698291, Accumulated Leap Seconds=37
-  { 2459270.50, 69.353332 }, //25 February 2021, UT1-UTC=-0.1693319, Accumulated Leap Seconds=37
-  { 2459271.50, 69.353061 }, //26 February 2021, UT1-UTC=-0.1690611, Accumulated Leap Seconds=37
-  { 2459272.50, 69.353040 }, //27 February 2021, UT1-UTC=-0.1690401, Accumulated Leap Seconds=37
-  { 2459273.50, 69.353288 }, //28 February 2021, UT1-UTC=-0.1692885, Accumulated Leap Seconds=37
-  { 2459274.50, 69.353779 }, //01 March 2021, UT1-UTC=-0.1697793, Accumulated Leap Seconds=37
-  { 2459275.50, 69.354391 }, //02 March 2021, UT1-UTC=-0.1703907, Accumulated Leap Seconds=37
-  { 2459276.50, 69.355013 }, //03 March 2021, UT1-UTC=-0.1710126, Accumulated Leap Seconds=37
-  { 2459277.50, 69.355572 }, //04 March 2021, UT1-UTC=-0.1715717, Accumulated Leap Seconds=37
-  { 2459278.50, 69.355917 }, //05 March 2021, UT1-UTC=-0.1719171, Accumulated Leap Seconds=37
-  { 2459279.50, 69.355964 }, //06 March 2021, UT1-UTC=-0.1719640, Accumulated Leap Seconds=37
-  { 2459280.50, 69.355828 }, //07 March 2021, UT1-UTC=-0.1718275, Accumulated Leap Seconds=37
-  { 2459281.50, 69.355592 }, //08 March 2021, UT1-UTC=-0.1715919, Accumulated Leap Seconds=37
-  { 2459282.50, 69.355323 }, //09 March 2021, UT1-UTC=-0.1713232, Accumulated Leap Seconds=37
-  { 2459283.50, 69.355113 }, //10 March 2021, UT1-UTC=-0.1711128, Accumulated Leap Seconds=37
-  { 2459284.50, 69.355030 }, //11 March 2021, UT1-UTC=-0.1710302, Accumulated Leap Seconds=37
-  { 2459285.50, 69.355087 }, //12 March 2021, UT1-UTC=-0.1710868, Accumulated Leap Seconds=37, Predicted value
-  { 2459286.50, 69.355286 }, //13 March 2021, UT1-UTC=-0.1712860, Accumulated Leap Seconds=37, Predicted value
-  { 2459287.50, 69.355583 }, //14 March 2021, UT1-UTC=-0.1715835, Accumulated Leap Seconds=37, Predicted value
-  { 2459288.50, 69.355905 }, //15 March 2021, UT1-UTC=-0.1719048, Accumulated Leap Seconds=37, Predicted value
-  { 2459289.50, 69.356183 }, //16 March 2021, UT1-UTC=-0.1721832, Accumulated Leap Seconds=37, Predicted value
-  { 2459290.50, 69.356351 }, //17 March 2021, UT1-UTC=-0.1723513, Accumulated Leap Seconds=37, Predicted value
-  { 2459291.50, 69.356364 }, //18 March 2021, UT1-UTC=-0.1723637, Accumulated Leap Seconds=37, Predicted value
-  { 2459292.50, 69.356222 }, //19 March 2021, UT1-UTC=-0.1722216, Accumulated Leap Seconds=37, Predicted value
-  { 2459293.50, 69.355945 }, //20 March 2021, UT1-UTC=-0.1719454, Accumulated Leap Seconds=37, Predicted value
-  { 2459294.50, 69.355592 }, //21 March 2021, UT1-UTC=-0.1715916, Accumulated Leap Seconds=37, Predicted value
-  { 2459295.50, 69.355205 }, //22 March 2021, UT1-UTC=-0.1712048, Accumulated Leap Seconds=37, Predicted value
-  { 2459296.50, 69.354830 }, //23 March 2021, UT1-UTC=-0.1708301, Accumulated Leap Seconds=37, Predicted value
-  { 2459297.50, 69.354539 }, //24 March 2021, UT1-UTC=-0.1705388, Accumulated Leap Seconds=37, Predicted value
-  { 2459298.50, 69.354421 }, //25 March 2021, UT1-UTC=-0.1704211, Accumulated Leap Seconds=37, Predicted value
-  { 2459299.50, 69.354554 }, //26 March 2021, UT1-UTC=-0.1705537, Accumulated Leap Seconds=37, Predicted value
-  { 2459300.50, 69.354984 }, //27 March 2021, UT1-UTC=-0.1709844, Accumulated Leap Seconds=37, Predicted value
-  { 2459301.50, 69.355675 }, //28 March 2021, UT1-UTC=-0.1716750, Accumulated Leap Seconds=37, Predicted value
-  { 2459302.50, 69.356523 }, //29 March 2021, UT1-UTC=-0.1725227, Accumulated Leap Seconds=37, Predicted value
-  { 2459303.50, 69.357385 }, //30 March 2021, UT1-UTC=-0.1733855, Accumulated Leap Seconds=37, Predicted value
-  { 2459304.50, 69.358112 }, //31 March 2021, UT1-UTC=-0.1741117, Accumulated Leap Seconds=37, Predicted value
-  { 2459305.50, 69.358596 }, //01 April 2021, UT1-UTC=-0.1745962, Accumulated Leap Seconds=37, Predicted value
-  { 2459306.50, 69.358816 }, //02 April 2021, UT1-UTC=-0.1748160, Accumulated Leap Seconds=37, Predicted value
-  { 2459307.50, 69.358820 }, //03 April 2021, UT1-UTC=-0.1748204, Accumulated Leap Seconds=37, Predicted value
-  { 2459308.50, 69.358707 }, //04 April 2021, UT1-UTC=-0.1747070, Accumulated Leap Seconds=37, Predicted value
-  { 2459309.50, 69.358584 }, //05 April 2021, UT1-UTC=-0.1745840, Accumulated Leap Seconds=37, Predicted value
-  { 2459310.50, 69.358539 }, //06 April 2021, UT1-UTC=-0.1745393, Accumulated Leap Seconds=37, Predicted value
-  { 2459311.50, 69.358633 }, //07 April 2021, UT1-UTC=-0.1746331, Accumulated Leap Seconds=37, Predicted value
-  { 2459312.50, 69.358888 }, //08 April 2021, UT1-UTC=-0.1748882, Accumulated Leap Seconds=37, Predicted value
-  { 2459313.50, 69.359292 }, //09 April 2021, UT1-UTC=-0.1752917, Accumulated Leap Seconds=37, Predicted value
-  { 2459314.50, 69.359809 }, //10 April 2021, UT1-UTC=-0.1758087, Accumulated Leap Seconds=37, Predicted value
-  { 2459315.50, 69.360385 }, //11 April 2021, UT1-UTC=-0.1763850, Accumulated Leap Seconds=37, Predicted value
-  { 2459316.50, 69.360952 }, //12 April 2021, UT1-UTC=-0.1769516, Accumulated Leap Seconds=37, Predicted value
-  { 2459317.50, 69.361444 }, //13 April 2021, UT1-UTC=-0.1774443, Accumulated Leap Seconds=37, Predicted value
-  { 2459318.50, 69.361809 }, //14 April 2021, UT1-UTC=-0.1778090, Accumulated Leap Seconds=37, Predicted value
-  { 2459319.50, 69.362011 }, //15 April 2021, UT1-UTC=-0.1780114, Accumulated Leap Seconds=37, Predicted value
-  { 2459320.50, 69.362046 }, //16 April 2021, UT1-UTC=-0.1780458, Accumulated Leap Seconds=37, Predicted value
-  { 2459321.50, 69.361926 }, //17 April 2021, UT1-UTC=-0.1779260, Accumulated Leap Seconds=37, Predicted value
-  { 2459322.50, 69.361689 }, //18 April 2021, UT1-UTC=-0.1776886, Accumulated Leap Seconds=37, Predicted value
-  { 2459323.50, 69.361392 }, //19 April 2021, UT1-UTC=-0.1773918, Accumulated Leap Seconds=37, Predicted value
-  { 2459324.50, 69.361109 }, //20 April 2021, UT1-UTC=-0.1771090, Accumulated Leap Seconds=37, Predicted value
-  { 2459325.50, 69.360928 }, //21 April 2021, UT1-UTC=-0.1769278, Accumulated Leap Seconds=37, Predicted value
-  { 2459326.50, 69.360929 }, //22 April 2021, UT1-UTC=-0.1769294, Accumulated Leap Seconds=37, Predicted value
-  { 2459327.50, 69.361174 }, //23 April 2021, UT1-UTC=-0.1771744, Accumulated Leap Seconds=37, Predicted value
-  { 2459328.50, 69.361686 }, //24 April 2021, UT1-UTC=-0.1776861, Accumulated Leap Seconds=37, Predicted value
-  { 2459329.50, 69.362417 }, //25 April 2021, UT1-UTC=-0.1784175, Accumulated Leap Seconds=37, Predicted value
-  { 2459330.50, 69.363254 }, //26 April 2021, UT1-UTC=-0.1792544, Accumulated Leap Seconds=37, Predicted value
-  { 2459331.50, 69.364043 }, //27 April 2021, UT1-UTC=-0.1800429, Accumulated Leap Seconds=37, Predicted value
-  { 2459332.50, 69.364638 }, //28 April 2021, UT1-UTC=-0.1806382, Accumulated Leap Seconds=37, Predicted value
-  { 2459333.50, 69.364952 }, //29 April 2021, UT1-UTC=-0.1809518, Accumulated Leap Seconds=37, Predicted value
-  { 2459334.50, 69.364977 }, //30 April 2021, UT1-UTC=-0.1809773, Accumulated Leap Seconds=37, Predicted value
-  { 2459335.50, 69.364786 }, //01 May 2021, UT1-UTC=-0.1807860, Accumulated Leap Seconds=37, Predicted value
-  { 2459336.50, 69.364491 }, //02 May 2021, UT1-UTC=-0.1804910, Accumulated Leap Seconds=37, Predicted value
-  { 2459337.50, 69.364199 }, //03 May 2021, UT1-UTC=-0.1801993, Accumulated Leap Seconds=37, Predicted value
-  { 2459338.50, 69.363988 }, //04 May 2021, UT1-UTC=-0.1799877, Accumulated Leap Seconds=37, Predicted value
-  { 2459339.50, 69.363893 }, //05 May 2021, UT1-UTC=-0.1798930, Accumulated Leap Seconds=37, Predicted value
-  { 2459340.50, 69.363917 }, //06 May 2021, UT1-UTC=-0.1799172, Accumulated Leap Seconds=37, Predicted value
-  { 2459341.50, 69.364033 }, //07 May 2021, UT1-UTC=-0.1800329, Accumulated Leap Seconds=37, Predicted value
-  { 2459342.50, 69.364198 }, //08 May 2021, UT1-UTC=-0.1801976, Accumulated Leap Seconds=37, Predicted value
-  { 2459343.50, 69.364360 }, //09 May 2021, UT1-UTC=-0.1803596, Accumulated Leap Seconds=37, Predicted value
-  { 2459344.50, 69.364464 }, //10 May 2021, UT1-UTC=-0.1804637, Accumulated Leap Seconds=37, Predicted value
-  { 2459345.50, 69.364457 }, //11 May 2021, UT1-UTC=-0.1804572, Accumulated Leap Seconds=37, Predicted value
-  { 2459346.50, 69.364301 }, //12 May 2021, UT1-UTC=-0.1803013, Accumulated Leap Seconds=37, Predicted value
-  { 2459347.50, 69.363979 }, //13 May 2021, UT1-UTC=-0.1799786, Accumulated Leap Seconds=37, Predicted value
-  { 2459348.50, 69.363495 }, //14 May 2021, UT1-UTC=-0.1794946, Accumulated Leap Seconds=37, Predicted value
-  { 2459349.50, 69.362881 }, //15 May 2021, UT1-UTC=-0.1788808, Accumulated Leap Seconds=37, Predicted value
-  { 2459350.50, 69.362192 }, //16 May 2021, UT1-UTC=-0.1781916, Accumulated Leap Seconds=37, Predicted value
-  { 2459351.50, 69.361491 }, //17 May 2021, UT1-UTC=-0.1774912, Accumulated Leap Seconds=37, Predicted value
-  { 2459352.50, 69.360851 }, //18 May 2021, UT1-UTC=-0.1768506, Accumulated Leap Seconds=37, Predicted value
-  { 2459353.50, 69.360345 }, //19 May 2021, UT1-UTC=-0.1763454, Accumulated Leap Seconds=37, Predicted value
-  { 2459354.50, 69.360041 }, //20 May 2021, UT1-UTC=-0.1760415, Accumulated Leap Seconds=37, Predicted value
-  { 2459355.50, 69.359977 }, //21 May 2021, UT1-UTC=-0.1759774, Accumulated Leap Seconds=37, Predicted value
-  { 2459356.50, 69.360144 }, //22 May 2021, UT1-UTC=-0.1761440, Accumulated Leap Seconds=37, Predicted value
-  { 2459357.50, 69.360471 }, //23 May 2021, UT1-UTC=-0.1764712, Accumulated Leap Seconds=37, Predicted value
-  { 2459358.50, 69.360832 }, //24 May 2021, UT1-UTC=-0.1768315, Accumulated Leap Seconds=37, Predicted value
-  { 2459359.50, 69.361074 }, //25 May 2021, UT1-UTC=-0.1770737, Accumulated Leap Seconds=37, Predicted value
-  { 2459360.50, 69.361078 }, //26 May 2021, UT1-UTC=-0.1770776, Accumulated Leap Seconds=37, Predicted value
-  { 2459361.50, 69.360791 }, //27 May 2021, UT1-UTC=-0.1767908, Accumulated Leap Seconds=37, Predicted value
-  { 2459362.50, 69.360244 }, //28 May 2021, UT1-UTC=-0.1762445, Accumulated Leap Seconds=37, Predicted value
-  { 2459363.50, 69.359536 }, //29 May 2021, UT1-UTC=-0.1755358, Accumulated Leap Seconds=37, Predicted value
-  { 2459364.50, 69.358788 }, //30 May 2021, UT1-UTC=-0.1747880, Accumulated Leap Seconds=37, Predicted value
-  { 2459365.50, 69.358103 }, //31 May 2021, UT1-UTC=-0.1741030, Accumulated Leap Seconds=37, Predicted value
-  { 2459366.50, 69.357538 }, //01 June 2021, UT1-UTC=-0.1735382, Accumulated Leap Seconds=37, Predicted value
-  { 2459367.50, 69.357098 }, //02 June 2021, UT1-UTC=-0.1730984, Accumulated Leap Seconds=37, Predicted value
-  { 2459368.50, 69.356753 }, //03 June 2021, UT1-UTC=-0.1727531, Accumulated Leap Seconds=37, Predicted value
-  { 2459369.50, 69.356454 }, //04 June 2021, UT1-UTC=-0.1724545, Accumulated Leap Seconds=37, Predicted value
-  { 2459370.50, 69.356146 }, //05 June 2021, UT1-UTC=-0.1721459, Accumulated Leap Seconds=37, Predicted value
-  { 2459371.50, 69.355772 }, //06 June 2021, UT1-UTC=-0.1717719, Accumulated Leap Seconds=37, Predicted value
-  { 2459372.50, 69.355283 }, //07 June 2021, UT1-UTC=-0.1712831, Accumulated Leap Seconds=37, Predicted value
-  { 2459373.50, 69.354641 }, //08 June 2021, UT1-UTC=-0.1706415, Accumulated Leap Seconds=37, Predicted value
-  { 2459374.50, 69.353826 }, //09 June 2021, UT1-UTC=-0.1698265, Accumulated Leap Seconds=37, Predicted value
-  { 2459375.50, 69.352840 }, //10 June 2021, UT1-UTC=-0.1688400, Accumulated Leap Seconds=37, Predicted value
-  { 2459376.50, 69.351706 }, //11 June 2021, UT1-UTC=-0.1677061, Accumulated Leap Seconds=37, Predicted value
-  { 2459377.50, 69.350471 }, //12 June 2021, UT1-UTC=-0.1664709, Accumulated Leap Seconds=37, Predicted value
-  { 2459378.50, 69.349201 }, //13 June 2021, UT1-UTC=-0.1652008, Accumulated Leap Seconds=37, Predicted value
-  { 2459379.50, 69.347971 }, //14 June 2021, UT1-UTC=-0.1639714, Accumulated Leap Seconds=37, Predicted value
-  { 2459380.50, 69.346859 }, //15 June 2021, UT1-UTC=-0.1628590, Accumulated Leap Seconds=37, Predicted value
-  { 2459381.50, 69.345923 }, //16 June 2021, UT1-UTC=-0.1619234, Accumulated Leap Seconds=37, Predicted value
-  { 2459382.50, 69.345199 }, //17 June 2021, UT1-UTC=-0.1611994, Accumulated Leap Seconds=37, Predicted value
-  { 2459383.50, 69.344687 }, //18 June 2021, UT1-UTC=-0.1606875, Accumulated Leap Seconds=37, Predicted value
-  { 2459384.50, 69.344343 }, //19 June 2021, UT1-UTC=-0.1603434, Accumulated Leap Seconds=37, Predicted value
-  { 2459385.50, 69.344077 }, //20 June 2021, UT1-UTC=-0.1600768, Accumulated Leap Seconds=37, Predicted value
-  { 2459386.50, 69.343763 }, //21 June 2021, UT1-UTC=-0.1597631, Accumulated Leap Seconds=37, Predicted value
-  { 2459387.50, 69.343278 }, //22 June 2021, UT1-UTC=-0.1592781, Accumulated Leap Seconds=37, Predicted value
-  { 2459388.50, 69.342539 }, //23 June 2021, UT1-UTC=-0.1585394, Accumulated Leap Seconds=37, Predicted value
-  { 2459389.50, 69.341539 }, //24 June 2021, UT1-UTC=-0.1575391, Accumulated Leap Seconds=37, Predicted value
-  { 2459390.50, 69.340344 }, //25 June 2021, UT1-UTC=-0.1563442, Accumulated Leap Seconds=37, Predicted value
-  { 2459391.50, 69.339069 }, //26 June 2021, UT1-UTC=-0.1550691, Accumulated Leap Seconds=37, Predicted value
-  { 2459392.50, 69.337829 }, //27 June 2021, UT1-UTC=-0.1538295, Accumulated Leap Seconds=37, Predicted value
-  { 2459393.50, 69.336709 }, //28 June 2021, UT1-UTC=-0.1527094, Accumulated Leap Seconds=37, Predicted value
-  { 2459394.50, 69.335735 }, //29 June 2021, UT1-UTC=-0.1517346, Accumulated Leap Seconds=37, Predicted value
-  { 2459395.50, 69.334884 }, //30 June 2021, UT1-UTC=-0.1508835, Accumulated Leap Seconds=37, Predicted value
-  { 2459396.50, 69.334106 }, //01 July 2021, UT1-UTC=-0.1501057, Accumulated Leap Seconds=37, Predicted value
-  { 2459397.50, 69.333341 }, //02 July 2021, UT1-UTC=-0.1493406, Accumulated Leap Seconds=37, Predicted value
-  { 2459398.50, 69.332530 }, //03 July 2021, UT1-UTC=-0.1485303, Accumulated Leap Seconds=37, Predicted value
-  { 2459399.50, 69.331625 }, //04 July 2021, UT1-UTC=-0.1476247, Accumulated Leap Seconds=37, Predicted value
-  { 2459400.50, 69.330586 }, //05 July 2021, UT1-UTC=-0.1465856, Accumulated Leap Seconds=37, Predicted value
-  { 2459401.50, 69.329391 }, //06 July 2021, UT1-UTC=-0.1453911, Accumulated Leap Seconds=37, Predicted value
-  { 2459402.50, 69.328039 }, //07 July 2021, UT1-UTC=-0.1440387, Accumulated Leap Seconds=37, Predicted value
-  { 2459403.50, 69.326548 }, //08 July 2021, UT1-UTC=-0.1425483, Accumulated Leap Seconds=37, Predicted value
-  { 2459404.50, 69.324962 }, //09 July 2021, UT1-UTC=-0.1409618, Accumulated Leap Seconds=37, Predicted value
-  { 2459405.50, 69.323341 }, //10 July 2021, UT1-UTC=-0.1393415, Accumulated Leap Seconds=37, Predicted value
-  { 2459406.50, 69.321762 }, //11 July 2021, UT1-UTC=-0.1377619, Accumulated Leap Seconds=37, Predicted value
-  { 2459407.50, 69.320299 }, //12 July 2021, UT1-UTC=-0.1362989, Accumulated Leap Seconds=37, Predicted value
-  { 2459408.50, 69.319015 }, //13 July 2021, UT1-UTC=-0.1350150, Accumulated Leap Seconds=37, Predicted value
-  { 2459409.50, 69.317947 }, //14 July 2021, UT1-UTC=-0.1339470, Accumulated Leap Seconds=37, Predicted value
-  { 2459410.50, 69.317094 }, //15 July 2021, UT1-UTC=-0.1330945, Accumulated Leap Seconds=37, Predicted value
-  { 2459411.50, 69.316416 }, //16 July 2021, UT1-UTC=-0.1324160, Accumulated Leap Seconds=37, Predicted value
-  { 2459412.50, 69.315832 }, //17 July 2021, UT1-UTC=-0.1318325, Accumulated Leap Seconds=37, Predicted value
-  { 2459413.50, 69.315240 }, //18 July 2021, UT1-UTC=-0.1312396, Accumulated Leap Seconds=37, Predicted value
-  { 2459414.50, 69.314530 }, //19 July 2021, UT1-UTC=-0.1305300, Accumulated Leap Seconds=37, Predicted value
-  { 2459415.50, 69.313623 }, //20 July 2021, UT1-UTC=-0.1296227, Accumulated Leap Seconds=37, Predicted value
-  { 2459416.50, 69.312490 }, //21 July 2021, UT1-UTC=-0.1284903, Accumulated Leap Seconds=37, Predicted value
-  { 2459417.50, 69.311172 }, //22 July 2021, UT1-UTC=-0.1271720, Accumulated Leap Seconds=37, Predicted value
-  { 2459418.50, 69.309762 }, //23 July 2021, UT1-UTC=-0.1257623, Accumulated Leap Seconds=37, Predicted value
-  { 2459419.50, 69.308378 }, //24 July 2021, UT1-UTC=-0.1243778, Accumulated Leap Seconds=37, Predicted value
-  { 2459420.50, 69.307117 }, //25 July 2021, UT1-UTC=-0.1231168, Accumulated Leap Seconds=37, Predicted value
-  { 2459421.50, 69.306029 }, //26 July 2021, UT1-UTC=-0.1220292, Accumulated Leap Seconds=37, Predicted value
-  { 2459422.50, 69.305110 }, //27 July 2021, UT1-UTC=-0.1211099, Accumulated Leap Seconds=37, Predicted value
-  { 2459423.50, 69.304311 }, //28 July 2021, UT1-UTC=-0.1203108, Accumulated Leap Seconds=37, Predicted value
-  { 2459424.50, 69.303564 }, //29 July 2021, UT1-UTC=-0.1195636, Accumulated Leap Seconds=37, Predicted value
-  { 2459425.50, 69.302799 }, //30 July 2021, UT1-UTC=-0.1187987, Accumulated Leap Seconds=37, Predicted value
-  { 2459426.50, 69.301957 }, //31 July 2021, UT1-UTC=-0.1179569, Accumulated Leap Seconds=37, Predicted value
-  { 2459427.50, 69.300995 }, //01 August 2021, UT1-UTC=-0.1169945, Accumulated Leap Seconds=37, Predicted value
-  { 2459428.50, 69.299886 }, //02 August 2021, UT1-UTC=-0.1158865, Accumulated Leap Seconds=37, Predicted value
-  { 2459429.50, 69.298629 }, //03 August 2021, UT1-UTC=-0.1146286, Accumulated Leap Seconds=37, Predicted value
-  { 2459430.50, 69.297238 }, //04 August 2021, UT1-UTC=-0.1132376, Accumulated Leap Seconds=37, Predicted value
-  { 2459431.50, 69.295752 }, //05 August 2021, UT1-UTC=-0.1117516, Accumulated Leap Seconds=37, Predicted value
-  { 2459432.50, 69.294228 }, //06 August 2021, UT1-UTC=-0.1102280, Accumulated Leap Seconds=37, Predicted value
-  { 2459433.50, 69.292739 }, //07 August 2021, UT1-UTC=-0.1087389, Accumulated Leap Seconds=37, Predicted value
-  { 2459434.50, 69.291364 }, //08 August 2021, UT1-UTC=-0.1073635, Accumulated Leap Seconds=37, Predicted value
-  { 2459435.50, 69.290174 }, //09 August 2021, UT1-UTC=-0.1061744, Accumulated Leap Seconds=37, Predicted value
-  { 2459436.50, 69.289220 }, //10 August 2021, UT1-UTC=-0.1052195, Accumulated Leap Seconds=37, Predicted value
-  { 2459437.50, 69.288505 }, //11 August 2021, UT1-UTC=-0.1045054, Accumulated Leap Seconds=37, Predicted value
-  { 2459438.50, 69.287989 }, //12 August 2021, UT1-UTC=-0.1039893, Accumulated Leap Seconds=37, Predicted value
-  { 2459439.50, 69.287586 }, //13 August 2021, UT1-UTC=-0.1035857, Accumulated Leap Seconds=37, Predicted value
-  { 2459440.50, 69.287185 }, //14 August 2021, UT1-UTC=-0.1031855, Accumulated Leap Seconds=37, Predicted value
-  { 2459441.50, 69.286682 }, //15 August 2021, UT1-UTC=-0.1026820, Accumulated Leap Seconds=37, Predicted value
-  { 2459442.50, 69.285996 }, //16 August 2021, UT1-UTC=-0.1019965, Accumulated Leap Seconds=37, Predicted value
-  { 2459443.50, 69.285099 }, //17 August 2021, UT1-UTC=-0.1010992, Accumulated Leap Seconds=37, Predicted value
-  { 2459444.50, 69.284019 }, //18 August 2021, UT1-UTC=-0.1000186, Accumulated Leap Seconds=37, Predicted value
-  { 2459445.50, 69.282834 }, //19 August 2021, UT1-UTC=-0.0988340, Accumulated Leap Seconds=37, Predicted value
-  { 2459446.50, 69.281654 }, //20 August 2021, UT1-UTC=-0.0976535, Accumulated Leap Seconds=37, Predicted value
-  { 2459447.50, 69.280582 }, //21 August 2021, UT1-UTC=-0.0965820, Accumulated Leap Seconds=37, Predicted value
-  { 2459448.50, 69.279690 }, //22 August 2021, UT1-UTC=-0.0956902, Accumulated Leap Seconds=37, Predicted value
-  { 2459449.50, 69.278996 }, //23 August 2021, UT1-UTC=-0.0949963, Accumulated Leap Seconds=37, Predicted value
-  { 2459450.50, 69.278469 }, //24 August 2021, UT1-UTC=-0.0944689, Accumulated Leap Seconds=37, Predicted value
-  { 2459451.50, 69.278043 }, //25 August 2021, UT1-UTC=-0.0940431, Accumulated Leap Seconds=37, Predicted value
-  { 2459452.50, 69.277642 }, //26 August 2021, UT1-UTC=-0.0936419, Accumulated Leap Seconds=37, Predicted value
-  { 2459453.50, 69.277194 }, //27 August 2021, UT1-UTC=-0.0931942, Accumulated Leap Seconds=37, Predicted value
-  { 2459454.50, 69.276645 }, //28 August 2021, UT1-UTC=-0.0926449, Accumulated Leap Seconds=37, Predicted value
-  { 2459455.50, 69.275960 }, //29 August 2021, UT1-UTC=-0.0919605, Accumulated Leap Seconds=37, Predicted value
-  { 2459456.50, 69.275130 }, //30 August 2021, UT1-UTC=-0.0911303, Accumulated Leap Seconds=37, Predicted value
-  { 2459457.50, 69.274166 }, //31 August 2021, UT1-UTC=-0.0901663, Accumulated Leap Seconds=37, Predicted value
-  { 2459458.50, 69.273103 }, //01 September 2021, UT1-UTC=-0.0891029, Accumulated Leap Seconds=37, Predicted value
-  { 2459459.50, 69.271993 }, //02 September 2021, UT1-UTC=-0.0879930, Accumulated Leap Seconds=37, Predicted value
-  { 2459460.50, 69.270904 }, //03 September 2021, UT1-UTC=-0.0869038, Accumulated Leap Seconds=37, Predicted value
-  { 2459461.50, 69.269913 }, //04 September 2021, UT1-UTC=-0.0859129, Accumulated Leap Seconds=37, Predicted value
-  { 2459462.50, 69.269099 }, //05 September 2021, UT1-UTC=-0.0850990, Accumulated Leap Seconds=37, Predicted value
-  { 2459463.50, 69.268526 }, //06 September 2021, UT1-UTC=-0.0845258, Accumulated Leap Seconds=37, Predicted value
-  { 2459464.50, 69.268221 }, //07 September 2021, UT1-UTC=-0.0842213, Accumulated Leap Seconds=37, Predicted value
-  { 2459465.50, 69.268160 }, //08 September 2021, UT1-UTC=-0.0841596, Accumulated Leap Seconds=37, Predicted value
-  { 2459466.50, 69.268258 }, //09 September 2021, UT1-UTC=-0.0842578, Accumulated Leap Seconds=37, Predicted value
-  { 2459467.50, 69.268392 }, //10 September 2021, UT1-UTC=-0.0843921, Accumulated Leap Seconds=37, Predicted value
-  { 2459468.50, 69.268433 }, //11 September 2021, UT1-UTC=-0.0844327, Accumulated Leap Seconds=37, Predicted value
-  { 2459469.50, 69.268280 }, //12 September 2021, UT1-UTC=-0.0842799, Accumulated Leap Seconds=37, Predicted value
-  { 2459470.50, 69.267890 }, //13 September 2021, UT1-UTC=-0.0838900, Accumulated Leap Seconds=37, Predicted value
-  { 2459471.50, 69.267283 }, //14 September 2021, UT1-UTC=-0.0832831, Accumulated Leap Seconds=37, Predicted value
-  { 2459472.50, 69.266532 }, //15 September 2021, UT1-UTC=-0.0825320, Accumulated Leap Seconds=37, Predicted value
-  { 2459473.50, 69.265739 }, //16 September 2021, UT1-UTC=-0.0817390, Accumulated Leap Seconds=37, Predicted value
-  { 2459474.50, 69.265008 }, //17 September 2021, UT1-UTC=-0.0810076, Accumulated Leap Seconds=37, Predicted value
-  { 2459475.50, 69.264416 }, //18 September 2021, UT1-UTC=-0.0804161, Accumulated Leap Seconds=37, Predicted value
-  { 2459476.50, 69.264000 }, //19 September 2021, UT1-UTC=-0.0800004, Accumulated Leap Seconds=37, Predicted value
-  { 2459477.50, 69.263750 }, //20 September 2021, UT1-UTC=-0.0797497, Accumulated Leap Seconds=37, Predicted value
-  { 2459478.50, 69.263615 }, //21 September 2021, UT1-UTC=-0.0796150, Accumulated Leap Seconds=37, Predicted value
-  { 2459479.50, 69.263527 }, //22 September 2021, UT1-UTC=-0.0795269, Accumulated Leap Seconds=37, Predicted value
-  { 2459480.50, 69.263415 }, //23 September 2021, UT1-UTC=-0.0794149, Accumulated Leap Seconds=37, Predicted value
-  { 2459481.50, 69.263222 }, //24 September 2021, UT1-UTC=-0.0792216, Accumulated Leap Seconds=37, Predicted value
-  { 2459482.50, 69.262910 }, //25 September 2021, UT1-UTC=-0.0789098, Accumulated Leap Seconds=37, Predicted value
-  { 2459483.50, 69.262464 }, //26 September 2021, UT1-UTC=-0.0784641, Accumulated Leap Seconds=37, Predicted value
-  { 2459484.50, 69.261890 }, //27 September 2021, UT1-UTC=-0.0778896, Accumulated Leap Seconds=37, Predicted value
-  { 2459485.50, 69.261209 }, //28 September 2021, UT1-UTC=-0.0772095, Accumulated Leap Seconds=37, Predicted value
-  { 2459486.50, 69.260462 }, //29 September 2021, UT1-UTC=-0.0764620, Accumulated Leap Seconds=37, Predicted value
-  { 2459487.50, 69.259698 }, //30 September 2021, UT1-UTC=-0.0756982, Accumulated Leap Seconds=37, Predicted value
-  { 2459488.50, 69.258980 }, //01 October 2021, UT1-UTC=-0.0749803, Accumulated Leap Seconds=37, Predicted value
-  { 2459489.50, 69.258378 }, //02 October 2021, UT1-UTC=-0.0743783, Accumulated Leap Seconds=37, Predicted value
-  { 2459490.50, 69.257962 }, //03 October 2021, UT1-UTC=-0.0739620, Accumulated Leap Seconds=37, Predicted value
-  { 2459491.50, 69.257784 }, //04 October 2021, UT1-UTC=-0.0737838, Accumulated Leap Seconds=37, Predicted value
-  { 2459492.50, 69.257857 }, //05 October 2021, UT1-UTC=-0.0738565, Accumulated Leap Seconds=37, Predicted value
-  { 2459493.50, 69.258135 }, //06 October 2021, UT1-UTC=-0.0741350, Accumulated Leap Seconds=37, Predicted value
-  { 2459494.50, 69.258518 }, //07 October 2021, UT1-UTC=-0.0745176, Accumulated Leap Seconds=37, Predicted value
-  { 2459495.50, 69.258874 }, //08 October 2021, UT1-UTC=-0.0748739, Accumulated Leap Seconds=37, Predicted value
-  { 2459496.50, 69.259089 }, //09 October 2021, UT1-UTC=-0.0750894, Accumulated Leap Seconds=37, Predicted value
-  { 2459497.50, 69.259105 }, //10 October 2021, UT1-UTC=-0.0751051, Accumulated Leap Seconds=37, Predicted value
-  { 2459498.50, 69.258930 }, //11 October 2021, UT1-UTC=-0.0749304, Accumulated Leap Seconds=37, Predicted value
-  { 2459499.50, 69.258629 }, //12 October 2021, UT1-UTC=-0.0746291, Accumulated Leap Seconds=37, Predicted value
-  { 2459500.50, 69.258291 }, //13 October 2021, UT1-UTC=-0.0742913, Accumulated Leap Seconds=37, Predicted value
-  { 2459501.50, 69.258004 }, //14 October 2021, UT1-UTC=-0.0740041, Accumulated Leap Seconds=37, Predicted value
-  { 2459502.50, 69.257833 }, //15 October 2021, UT1-UTC=-0.0738331, Accumulated Leap Seconds=37, Predicted value
-  { 2459503.50, 69.257809 }, //16 October 2021, UT1-UTC=-0.0738093, Accumulated Leap Seconds=37, Predicted value
-  { 2459504.50, 69.257939 }, //17 October 2021, UT1-UTC=-0.0739390, Accumulated Leap Seconds=37, Predicted value
-  { 2459505.50, 69.258234 }, //18 October 2021, UT1-UTC=-0.0742344, Accumulated Leap Seconds=37, Predicted value
-  { 2459506.50, 69.258641 }, //19 October 2021, UT1-UTC=-0.0746408, Accumulated Leap Seconds=37, Predicted value
-  { 2459507.50, 69.259053 }, //20 October 2021, UT1-UTC=-0.0750528, Accumulated Leap Seconds=37, Predicted value
-  { 2459508.50, 69.259425 }, //21 October 2021, UT1-UTC=-0.0754248, Accumulated Leap Seconds=37, Predicted value
-  { 2459509.50, 69.259771 }, //22 October 2021, UT1-UTC=-0.0757711, Accumulated Leap Seconds=37, Predicted value
-  { 2459510.50, 69.260017 }, //23 October 2021, UT1-UTC=-0.0760170, Accumulated Leap Seconds=37, Predicted value
-  { 2459511.50, 69.260098 }, //24 October 2021, UT1-UTC=-0.0760984, Accumulated Leap Seconds=37, Predicted value
-  { 2459512.50, 69.260090 }, //25 October 2021, UT1-UTC=-0.0760897, Accumulated Leap Seconds=37, Predicted value
-  { 2459513.50, 69.260021 }, //26 October 2021, UT1-UTC=-0.0760215, Accumulated Leap Seconds=37, Predicted value
-  { 2459514.50, 69.259969 }, //27 October 2021, UT1-UTC=-0.0759694, Accumulated Leap Seconds=37, Predicted value
-  { 2459515.50, 69.259999 }, //28 October 2021, UT1-UTC=-0.0759992, Accumulated Leap Seconds=37, Predicted value
-  { 2459516.50, 69.260100 }, //29 October 2021, UT1-UTC=-0.0761000, Accumulated Leap Seconds=37, Predicted value
-  { 2459517.50, 69.260369 }, //30 October 2021, UT1-UTC=-0.0763689, Accumulated Leap Seconds=37, Predicted value
-  { 2459518.50, 69.260855 }, //31 October 2021, UT1-UTC=-0.0768548, Accumulated Leap Seconds=37, Predicted value
-  { 2459519.50, 69.261562 }, //01 November 2021, UT1-UTC=-0.0775621, Accumulated Leap Seconds=37, Predicted value
-  { 2459520.50, 69.262540 }, //02 November 2021, UT1-UTC=-0.0785395, Accumulated Leap Seconds=37, Predicted value
-  { 2459521.50, 69.263637 }, //03 November 2021, UT1-UTC=-0.0796370, Accumulated Leap Seconds=37, Predicted value
-  { 2459522.50, 69.264701 }, //04 November 2021, UT1-UTC=-0.0807014, Accumulated Leap Seconds=37, Predicted value
-  { 2459523.50, 69.265611 }, //05 November 2021, UT1-UTC=-0.0816114, Accumulated Leap Seconds=37, Predicted value
-  { 2459524.50, 69.266192 }, //06 November 2021, UT1-UTC=-0.0821919, Accumulated Leap Seconds=37, Predicted value
-  { 2459525.50, 69.266411 }, //07 November 2021, UT1-UTC=-0.0824113, Accumulated Leap Seconds=37, Predicted value
-  { 2459526.50, 69.266338 }, //08 November 2021, UT1-UTC=-0.0823378, Accumulated Leap Seconds=37, Predicted value
-  { 2459527.50, 69.266063 }, //09 November 2021, UT1-UTC=-0.0820633, Accumulated Leap Seconds=37, Predicted value
-  { 2459528.50, 69.265786 }, //10 November 2021, UT1-UTC=-0.0817861, Accumulated Leap Seconds=37, Predicted value
-  { 2459529.50, 69.265647 }, //11 November 2021, UT1-UTC=-0.0816472, Accumulated Leap Seconds=37, Predicted value
-  { 2459530.50, 69.265670 }, //12 November 2021, UT1-UTC=-0.0816697, Accumulated Leap Seconds=37, Predicted value
-  { 2459531.50, 69.265861 }, //13 November 2021, UT1-UTC=-0.0818610, Accumulated Leap Seconds=37, Predicted value
-  { 2459532.50, 69.266207 }, //14 November 2021, UT1-UTC=-0.0822073, Accumulated Leap Seconds=37, Predicted value
-  { 2459533.50, 69.266630 }, //15 November 2021, UT1-UTC=-0.0826303, Accumulated Leap Seconds=37, Predicted value
-  { 2459534.50, 69.267006 }, //16 November 2021, UT1-UTC=-0.0830060, Accumulated Leap Seconds=37, Predicted value
-  { 2459535.50, 69.267279 }, //17 November 2021, UT1-UTC=-0.0832785, Accumulated Leap Seconds=37, Predicted value
-  { 2459536.50, 69.267450 }, //18 November 2021, UT1-UTC=-0.0834503, Accumulated Leap Seconds=37, Predicted value
-  { 2459537.50, 69.267455 }, //19 November 2021, UT1-UTC=-0.0834551, Accumulated Leap Seconds=37, Predicted value
-  { 2459538.50, 69.267237 }, //20 November 2021, UT1-UTC=-0.0832375, Accumulated Leap Seconds=37, Predicted value
-  { 2459539.50, 69.266805 }, //21 November 2021, UT1-UTC=-0.0828051, Accumulated Leap Seconds=37, Predicted value
-  { 2459540.50, 69.266193 }, //22 November 2021, UT1-UTC=-0.0821930, Accumulated Leap Seconds=37, Predicted value
-  { 2459541.50, 69.265507 }, //23 November 2021, UT1-UTC=-0.0815072, Accumulated Leap Seconds=37, Predicted value
-  { 2459542.50, 69.264804 }, //24 November 2021, UT1-UTC=-0.0808038, Accumulated Leap Seconds=37, Predicted value
-  { 2459543.50, 69.264208 }, //25 November 2021, UT1-UTC=-0.0802080, Accumulated Leap Seconds=37, Predicted value
-  { 2459544.50, 69.263832 }, //26 November 2021, UT1-UTC=-0.0798319, Accumulated Leap Seconds=37, Predicted value
-  { 2459545.50, 69.263641 }, //27 November 2021, UT1-UTC=-0.0796411, Accumulated Leap Seconds=37, Predicted value
-  { 2459546.50, 69.263711 }, //28 November 2021, UT1-UTC=-0.0797113, Accumulated Leap Seconds=37, Predicted value
-  { 2459547.50, 69.264044 }, //29 November 2021, UT1-UTC=-0.0800443, Accumulated Leap Seconds=37, Predicted value
-  { 2459548.50, 69.264578 }, //30 November 2021, UT1-UTC=-0.0805775, Accumulated Leap Seconds=37, Predicted value
-  { 2459549.50, 69.265172 }, //01 December 2021, UT1-UTC=-0.0811719, Accumulated Leap Seconds=37, Predicted value
-  { 2459550.50, 69.265730 }, //02 December 2021, UT1-UTC=-0.0817302, Accumulated Leap Seconds=37, Predicted value
-  { 2459551.50, 69.266156 }, //03 December 2021, UT1-UTC=-0.0821560, Accumulated Leap Seconds=37, Predicted value
-  { 2459552.50, 69.266334 }, //04 December 2021, UT1-UTC=-0.0823337, Accumulated Leap Seconds=37, Predicted value
-  { 2459553.50, 69.266251 }, //05 December 2021, UT1-UTC=-0.0822508, Accumulated Leap Seconds=37, Predicted value
-  { 2459554.50, 69.265998 }, //06 December 2021, UT1-UTC=-0.0819981, Accumulated Leap Seconds=37, Predicted value
-  { 2459555.50, 69.265754 }, //07 December 2021, UT1-UTC=-0.0817535, Accumulated Leap Seconds=37, Predicted value
-  { 2459556.50, 69.265583 }, //08 December 2021, UT1-UTC=-0.0815826, Accumulated Leap Seconds=37, Predicted value
-  { 2459557.50, 69.265518 }, //09 December 2021, UT1-UTC=-0.0815175, Accumulated Leap Seconds=37, Predicted value
-  { 2459558.50, 69.265614 }, //10 December 2021, UT1-UTC=-0.0816144, Accumulated Leap Seconds=37, Predicted value
-  { 2459559.50, 69.265825 }, //11 December 2021, UT1-UTC=-0.0818247, Accumulated Leap Seconds=37, Predicted value
-  { 2459560.50, 69.266066 }, //12 December 2021, UT1-UTC=-0.0820664, Accumulated Leap Seconds=37, Predicted value
-  { 2459561.50, 69.266301 }, //13 December 2021, UT1-UTC=-0.0823011, Accumulated Leap Seconds=37, Predicted value
-  { 2459562.50, 69.266488 }, //14 December 2021, UT1-UTC=-0.0824877, Accumulated Leap Seconds=37, Predicted value
-  { 2459563.50, 69.266572 }, //15 December 2021, UT1-UTC=-0.0825720, Accumulated Leap Seconds=37, Predicted value
-  { 2459564.50, 69.266518 }, //16 December 2021, UT1-UTC=-0.0825178, Accumulated Leap Seconds=37, Predicted value
-  { 2459565.50, 69.266294 }, //17 December 2021, UT1-UTC=-0.0822938, Accumulated Leap Seconds=37, Predicted value
-  { 2459566.50, 69.266009 }, //18 December 2021, UT1-UTC=-0.0820095, Accumulated Leap Seconds=37, Predicted value
-  { 2459567.50, 69.265563 }, //19 December 2021, UT1-UTC=-0.0815633, Accumulated Leap Seconds=37, Predicted value
-  { 2459568.50, 69.265028 }, //20 December 2021, UT1-UTC=-0.0810276, Accumulated Leap Seconds=37, Predicted value
-  { 2459569.50, 69.264489 }, //21 December 2021, UT1-UTC=-0.0804887, Accumulated Leap Seconds=37, Predicted value
-  { 2459570.50, 69.263932 }, //22 December 2021, UT1-UTC=-0.0799325, Accumulated Leap Seconds=37, Predicted value
-  { 2459571.50, 69.263413 }, //23 December 2021, UT1-UTC=-0.0794134, Accumulated Leap Seconds=37, Predicted value
-  { 2459572.50, 69.263028 }, //24 December 2021, UT1-UTC=-0.0790277, Accumulated Leap Seconds=37, Predicted value
-  { 2459573.50, 69.262921 }, //25 December 2021, UT1-UTC=-0.0789209, Accumulated Leap Seconds=37, Predicted value
-  { 2459574.50, 69.263160 }, //26 December 2021, UT1-UTC=-0.0791596, Accumulated Leap Seconds=37, Predicted value
-  { 2459575.50, 69.263621 }, //27 December 2021, UT1-UTC=-0.0796205, Accumulated Leap Seconds=37, Predicted value
-  { 2459576.50, 69.264317 }, //28 December 2021, UT1-UTC=-0.0803170, Accumulated Leap Seconds=37, Predicted value
-  { 2459577.50, 69.265046 }, //29 December 2021, UT1-UTC=-0.0810464, Accumulated Leap Seconds=37, Predicted value
-  { 2459578.50, 69.265683 }, //30 December 2021, UT1-UTC=-0.0816833, Accumulated Leap Seconds=37, Predicted value
-  { 2459579.50, 69.266115 }, //31 December 2021, UT1-UTC=-0.0821153, Accumulated Leap Seconds=37, Predicted value
-  { 2459580.50, 69.266273 }, //01 January 2022, UT1-UTC=-0.0822733, Accumulated Leap Seconds=37, Predicted value
-  { 2459581.50, 69.266245 }, //02 January 2022, UT1-UTC=-0.0822449, Accumulated Leap Seconds=37, Predicted value
-  { 2459582.50, 69.266162 }, //03 January 2022, UT1-UTC=-0.0821621, Accumulated Leap Seconds=37, Predicted value
-  { 2459583.50, 69.266133 }, //04 January 2022, UT1-UTC=-0.0821330, Accumulated Leap Seconds=37, Predicted value
-  { 2459584.50, 69.266249 }, //05 January 2022, UT1-UTC=-0.0822486, Accumulated Leap Seconds=37, Predicted value
-  { 2459585.50, 69.266551 }, //06 January 2022, UT1-UTC=-0.0825511, Accumulated Leap Seconds=37, Predicted value
-  { 2459586.50, 69.267030 }, //07 January 2022, UT1-UTC=-0.0830297, Accumulated Leap Seconds=37, Predicted value
-  { 2459587.50, 69.267659 }, //08 January 2022, UT1-UTC=-0.0836589, Accumulated Leap Seconds=37, Predicted value
-  { 2459588.50, 69.268337 }, //09 January 2022, UT1-UTC=-0.0843370, Accumulated Leap Seconds=37, Predicted value
-  { 2459589.50, 69.269020 }, //10 January 2022, UT1-UTC=-0.0850204, Accumulated Leap Seconds=37, Predicted value
-  { 2459590.50, 69.269566 }, //11 January 2022, UT1-UTC=-0.0855661, Accumulated Leap Seconds=37, Predicted value
-  { 2459591.50, 69.269928 }, //12 January 2022, UT1-UTC=-0.0859280, Accumulated Leap Seconds=37, Predicted value
-  { 2459592.50, 69.270149 }, //13 January 2022, UT1-UTC=-0.0861491, Accumulated Leap Seconds=37, Predicted value
-  { 2459593.50, 69.270225 }, //14 January 2022, UT1-UTC=-0.0862249, Accumulated Leap Seconds=37, Predicted value
-  { 2459594.50, 69.270188 }, //15 January 2022, UT1-UTC=-0.0861880, Accumulated Leap Seconds=37, Predicted value
-  { 2459595.50, 69.270068 }, //16 January 2022, UT1-UTC=-0.0860681, Accumulated Leap Seconds=37, Predicted value
-  { 2459596.50, 69.269896 }, //17 January 2022, UT1-UTC=-0.0858955, Accumulated Leap Seconds=37, Predicted value
-  { 2459597.50, 69.269802 }, //18 January 2022, UT1-UTC=-0.0858022, Accumulated Leap Seconds=37, Predicted value
-  { 2459598.50, 69.269748 }, //19 January 2022, UT1-UTC=-0.0857476, Accumulated Leap Seconds=37, Predicted value
-  { 2459599.50, 69.269810 }, //20 January 2022, UT1-UTC=-0.0858097, Accumulated Leap Seconds=37, Predicted value
-  { 2459600.50, 69.270073 }, //21 January 2022, UT1-UTC=-0.0860727, Accumulated Leap Seconds=37, Predicted value
-  { 2459601.50, 69.270531 }, //22 January 2022, UT1-UTC=-0.0865311, Accumulated Leap Seconds=37, Predicted value
-  { 2459602.50, 69.271242 }, //23 January 2022, UT1-UTC=-0.0872415, Accumulated Leap Seconds=37, Predicted value
-  { 2459603.50, 69.272092 }, //24 January 2022, UT1-UTC=-0.0880925, Accumulated Leap Seconds=37, Predicted value
-  { 2459604.50, 69.272945 }, //25 January 2022, UT1-UTC=-0.0889455, Accumulated Leap Seconds=37, Predicted value
-  { 2459605.50, 69.273732 }, //26 January 2022, UT1-UTC=-0.0897318, Accumulated Leap Seconds=37, Predicted value
-  { 2459606.50, 69.274364 }, //27 January 2022, UT1-UTC=-0.0903641, Accumulated Leap Seconds=37, Predicted value
-  { 2459607.50, 69.274675 }, //28 January 2022, UT1-UTC=-0.0906750, Accumulated Leap Seconds=37, Predicted value
-  { 2459608.50, 69.274769 }, //29 January 2022, UT1-UTC=-0.0907692, Accumulated Leap Seconds=37, Predicted value
-  { 2459609.50, 69.274723 }, //30 January 2022, UT1-UTC=-0.0907232, Accumulated Leap Seconds=37, Predicted value
-  { 2459610.50, 69.274612 }, //31 January 2022, UT1-UTC=-0.0906122, Accumulated Leap Seconds=37, Predicted value
-  { 2459611.50, 69.274623 }, //01 February 2022, UT1-UTC=-0.0906234, Accumulated Leap Seconds=37, Predicted value
-  { 2459612.50, 69.274880 }, //02 February 2022, UT1-UTC=-0.0908798, Accumulated Leap Seconds=37, Predicted value
-  { 2459613.50, 69.275361 }, //03 February 2022, UT1-UTC=-0.0913612, Accumulated Leap Seconds=37, Predicted value
-  { 2459614.50, 69.275982 }, //04 February 2022, UT1-UTC=-0.0919815, Accumulated Leap Seconds=37, Predicted value
-  { 2459615.50, 69.276650 }, //05 February 2022, UT1-UTC=-0.0926502, Accumulated Leap Seconds=37, Predicted value
-  { 2459616.50, 69.277288 }, //06 February 2022, UT1-UTC=-0.0932884, Accumulated Leap Seconds=37, Predicted value
-  { 2459617.50, 69.277824 }, //07 February 2022, UT1-UTC=-0.0938239, Accumulated Leap Seconds=37, Predicted value
-  { 2459618.50, 69.278190 }, //08 February 2022, UT1-UTC=-0.0941903, Accumulated Leap Seconds=37, Predicted value
-  { 2459619.50, 69.278300 }, //09 February 2022, UT1-UTC=-0.0943003, Accumulated Leap Seconds=37, Predicted value
-  { 2459620.50, 69.278187 }, //10 February 2022, UT1-UTC=-0.0941870, Accumulated Leap Seconds=37, Predicted value
-  { 2459621.50, 69.277907 }, //11 February 2022, UT1-UTC=-0.0939073, Accumulated Leap Seconds=37, Predicted value
-  { 2459622.50, 69.277506 }, //12 February 2022, UT1-UTC=-0.0935058, Accumulated Leap Seconds=37, Predicted value
-  { 2459623.50, 69.277047 }, //13 February 2022, UT1-UTC=-0.0930474, Accumulated Leap Seconds=37, Predicted value
-  { 2459624.50, 69.276588 }, //14 February 2022, UT1-UTC=-0.0925877, Accumulated Leap Seconds=37, Predicted value
-  { 2459625.50, 69.276236 }, //15 February 2022, UT1-UTC=-0.0922362, Accumulated Leap Seconds=37, Predicted value
-  { 2459626.50, 69.276131 }, //16 February 2022, UT1-UTC=-0.0921307, Accumulated Leap Seconds=37, Predicted value
-  { 2459627.50, 69.276267 }, //17 February 2022, UT1-UTC=-0.0922674, Accumulated Leap Seconds=37, Predicted value
-  { 2459628.50, 69.276635 }, //18 February 2022, UT1-UTC=-0.0926346, Accumulated Leap Seconds=37, Predicted value
-  { 2459629.50, 69.277178 }, //19 February 2022, UT1-UTC=-0.0931777, Accumulated Leap Seconds=37, Predicted value
-  { 2459630.50, 69.277873 }, //20 February 2022, UT1-UTC=-0.0938727, Accumulated Leap Seconds=37, Predicted value
-  { 2459631.50, 69.278703 }, //21 February 2022, UT1-UTC=-0.0947033, Accumulated Leap Seconds=37, Predicted value
-  { 2459632.50, 69.279574 }, //22 February 2022, UT1-UTC=-0.0955745, Accumulated Leap Seconds=37, Predicted value
-  { 2459633.50, 69.280373 }, //23 February 2022, UT1-UTC=-0.0963726, Accumulated Leap Seconds=37, Predicted value
-  { 2459634.50, 69.280995 }, //24 February 2022, UT1-UTC=-0.0969951, Accumulated Leap Seconds=37, Predicted value
-  { 2459635.50, 69.281439 }, //25 February 2022, UT1-UTC=-0.0974393, Accumulated Leap Seconds=37, Predicted value
-  { 2459636.50, 69.281764 }, //26 February 2022, UT1-UTC=-0.0977638, Accumulated Leap Seconds=37, Predicted value
-  { 2459637.50, 69.282027 }, //27 February 2022, UT1-UTC=-0.0980275, Accumulated Leap Seconds=37, Predicted value
-  { 2459638.50, 69.282362 }, //28 February 2022, UT1-UTC=-0.0983616, Accumulated Leap Seconds=37, Predicted value
-  { 2459639.50, 69.282842 }, //01 March 2022, UT1-UTC=-0.0988422, Accumulated Leap Seconds=37, Predicted value
-  { 2459640.50, 69.283534 }, //02 March 2022, UT1-UTC=-0.0995340, Accumulated Leap Seconds=37, Predicted value
-  { 2459641.50, 69.284394 }, //03 March 2022, UT1-UTC=-0.1003942, Accumulated Leap Seconds=37, Predicted value
-  { 2459642.50, 69.285349 }, //04 March 2022, UT1-UTC=-0.1013490, Accumulated Leap Seconds=37, Predicted value
-  { 2459643.50, 69.286276 }, //05 March 2022, UT1-UTC=-0.1022764, Accumulated Leap Seconds=37, Predicted value
-  { 2459644.50, 69.287113 }, //06 March 2022, UT1-UTC=-0.1031129, Accumulated Leap Seconds=37, Predicted value
-  { 2459645.50, 69.287751 }, //07 March 2022, UT1-UTC=-0.1037509, Accumulated Leap Seconds=37, Predicted value
-  { 2459646.50, 69.288152 }, //08 March 2022, UT1-UTC=-0.1041525, Accumulated Leap Seconds=37, Predicted value
-  { 2459647.50, 69.288304 }, //09 March 2022, UT1-UTC=-0.1043044, Accumulated Leap Seconds=37, Predicted value
-  { 2459648.50, 69.288292 }, //10 March 2022, UT1-UTC=-0.1042918, Accumulated Leap Seconds=37, Predicted value
-  { 2459649.50, 69.288104 }, //11 March 2022, UT1-UTC=-0.1041042, Accumulated Leap Seconds=37, Predicted value
-  { 2459650.50, 69.287828 }, //12 March 2022, UT1-UTC=-0.1038279, Accumulated Leap Seconds=37, Predicted value
-  { 2459651.50, 69.287556 }, //13 March 2022, UT1-UTC=-0.1035558, Accumulated Leap Seconds=37, Predicted value
-  { 2459652.50, 69.287376 }, //14 March 2022, UT1-UTC=-0.1033763, Accumulated Leap Seconds=37, Predicted value
-  { 2459653.50, 69.287393 }, //15 March 2022, UT1-UTC=-0.1033933, Accumulated Leap Seconds=37, Predicted value
-  { 2459654.50, 69.287587 }, //16 March 2022, UT1-UTC=-0.1035868, Accumulated Leap Seconds=37, Predicted value
-  { 2459655.50, 69.288067 }, //17 March 2022, UT1-UTC=-0.1040669, Accumulated Leap Seconds=37, Predicted value
-  { 2459656.50, 69.288871 }, //18 March 2022, UT1-UTC=-0.1048705, Accumulated Leap Seconds=37, Predicted value
-  { 2459657.50, 69.289896 }, //19 March 2022, UT1-UTC=-0.1058959, Accumulated Leap Seconds=37, Predicted value
+  { 2459195.50, 69.364180 }, //12 December 2020, UT1-UTC=-0.1801801, Accumulated Leap Seconds=37
+  { 2459196.50, 69.364399 }, //13 December 2020, UT1-UTC=-0.1803991, Accumulated Leap Seconds=37
+  { 2459197.50, 69.364377 }, //14 December 2020, UT1-UTC=-0.1803768, Accumulated Leap Seconds=37
+  { 2459198.50, 69.364117 }, //15 December 2020, UT1-UTC=-0.1801173, Accumulated Leap Seconds=37
+  { 2459199.50, 69.363684 }, //16 December 2020, UT1-UTC=-0.1796837, Accumulated Leap Seconds=37
+  { 2459200.50, 69.363165 }, //17 December 2020, UT1-UTC=-0.1791649, Accumulated Leap Seconds=37
+  { 2459201.50, 69.362769 }, //18 December 2020, UT1-UTC=-0.1787687, Accumulated Leap Seconds=37
+  { 2459202.50, 69.362462 }, //19 December 2020, UT1-UTC=-0.1784625, Accumulated Leap Seconds=37
+  { 2459203.50, 69.362312 }, //20 December 2020, UT1-UTC=-0.1783116, Accumulated Leap Seconds=37
+  { 2459204.50, 69.362298 }, //21 December 2020, UT1-UTC=-0.1782977, Accumulated Leap Seconds=37
+  { 2459205.50, 69.362394 }, //22 December 2020, UT1-UTC=-0.1783938, Accumulated Leap Seconds=37
+  { 2459206.50, 69.362563 }, //23 December 2020, UT1-UTC=-0.1785629, Accumulated Leap Seconds=37
+  { 2459207.50, 69.362636 }, //24 December 2020, UT1-UTC=-0.1786356, Accumulated Leap Seconds=37
+  { 2459208.50, 69.362635 }, //25 December 2020, UT1-UTC=-0.1786349, Accumulated Leap Seconds=37
+  { 2459209.50, 69.362503 }, //26 December 2020, UT1-UTC=-0.1785028, Accumulated Leap Seconds=37
+  { 2459210.50, 69.362208 }, //27 December 2020, UT1-UTC=-0.1782078, Accumulated Leap Seconds=37
+  { 2459211.50, 69.361772 }, //28 December 2020, UT1-UTC=-0.1777715, Accumulated Leap Seconds=37
+  { 2459212.50, 69.361239 }, //29 December 2020, UT1-UTC=-0.1772387, Accumulated Leap Seconds=37
+  { 2459213.50, 69.360642 }, //30 December 2020, UT1-UTC=-0.1766424, Accumulated Leap Seconds=37
+  { 2459214.50, 69.359990 }, //31 December 2020, UT1-UTC=-0.1759902, Accumulated Leap Seconds=37
+  { 2459215.50, 69.359361 }, //01 January 2021, UT1-UTC=-0.1753606, Accumulated Leap Seconds=37
+  { 2459216.50, 69.358841 }, //02 January 2021, UT1-UTC=-0.1748408, Accumulated Leap Seconds=37
+  { 2459217.50, 69.358488 }, //03 January 2021, UT1-UTC=-0.1744883, Accumulated Leap Seconds=37
+  { 2459218.50, 69.358330 }, //04 January 2021, UT1-UTC=-0.1743298, Accumulated Leap Seconds=37
+  { 2459219.50, 69.358381 }, //05 January 2021, UT1-UTC=-0.1743807, Accumulated Leap Seconds=37
+  { 2459220.50, 69.358579 }, //06 January 2021, UT1-UTC=-0.1745789, Accumulated Leap Seconds=37
+  { 2459221.50, 69.358837 }, //07 January 2021, UT1-UTC=-0.1748375, Accumulated Leap Seconds=37
+  { 2459222.50, 69.359065 }, //08 January 2021, UT1-UTC=-0.1750651, Accumulated Leap Seconds=37
+  { 2459223.50, 69.359102 }, //09 January 2021, UT1-UTC=-0.1751023, Accumulated Leap Seconds=37
+  { 2459224.50, 69.358888 }, //10 January 2021, UT1-UTC=-0.1748876, Accumulated Leap Seconds=37
+  { 2459225.50, 69.358474 }, //11 January 2021, UT1-UTC=-0.1744740, Accumulated Leap Seconds=37
+  { 2459226.50, 69.357972 }, //12 January 2021, UT1-UTC=-0.1739718, Accumulated Leap Seconds=37
+  { 2459227.50, 69.357420 }, //13 January 2021, UT1-UTC=-0.1734203, Accumulated Leap Seconds=37
+  { 2459228.50, 69.356894 }, //14 January 2021, UT1-UTC=-0.1728944, Accumulated Leap Seconds=37
+  { 2459229.50, 69.356471 }, //15 January 2021, UT1-UTC=-0.1724715, Accumulated Leap Seconds=37
+  { 2459230.50, 69.356057 }, //16 January 2021, UT1-UTC=-0.1720571, Accumulated Leap Seconds=37
+  { 2459231.50, 69.355785 }, //17 January 2021, UT1-UTC=-0.1717852, Accumulated Leap Seconds=37
+  { 2459232.50, 69.355587 }, //18 January 2021, UT1-UTC=-0.1715870, Accumulated Leap Seconds=37
+  { 2459233.50, 69.355415 }, //19 January 2021, UT1-UTC=-0.1714154, Accumulated Leap Seconds=37
+  { 2459234.50, 69.355250 }, //20 January 2021, UT1-UTC=-0.1712499, Accumulated Leap Seconds=37
+  { 2459235.50, 69.355061 }, //21 January 2021, UT1-UTC=-0.1710607, Accumulated Leap Seconds=37
+  { 2459236.50, 69.354800 }, //22 January 2021, UT1-UTC=-0.1707998, Accumulated Leap Seconds=37
+  { 2459237.50, 69.354488 }, //23 January 2021, UT1-UTC=-0.1704878, Accumulated Leap Seconds=37
+  { 2459238.50, 69.354026 }, //24 January 2021, UT1-UTC=-0.1700259, Accumulated Leap Seconds=37
+  { 2459239.50, 69.353424 }, //25 January 2021, UT1-UTC=-0.1694244, Accumulated Leap Seconds=37
+  { 2459240.50, 69.352715 }, //26 January 2021, UT1-UTC=-0.1687147, Accumulated Leap Seconds=37
+  { 2459241.50, 69.351972 }, //27 January 2021, UT1-UTC=-0.1679717, Accumulated Leap Seconds=37
+  { 2459242.50, 69.351332 }, //28 January 2021, UT1-UTC=-0.1673316, Accumulated Leap Seconds=37
+  { 2459243.50, 69.350914 }, //29 January 2021, UT1-UTC=-0.1669136, Accumulated Leap Seconds=37
+  { 2459244.50, 69.350692 }, //30 January 2021, UT1-UTC=-0.1666923, Accumulated Leap Seconds=37
+  { 2459245.50, 69.350711 }, //31 January 2021, UT1-UTC=-0.1667111, Accumulated Leap Seconds=37
+  { 2459246.50, 69.351014 }, //01 February 2021, UT1-UTC=-0.1670144, Accumulated Leap Seconds=37
+  { 2459247.50, 69.351556 }, //02 February 2021, UT1-UTC=-0.1675564, Accumulated Leap Seconds=37
+  { 2459248.50, 69.352217 }, //03 February 2021, UT1-UTC=-0.1682175, Accumulated Leap Seconds=37
+  { 2459249.50, 69.352823 }, //04 February 2021, UT1-UTC=-0.1688232, Accumulated Leap Seconds=37
+  { 2459250.50, 69.353285 }, //05 February 2021, UT1-UTC=-0.1692847, Accumulated Leap Seconds=37
+  { 2459251.50, 69.353545 }, //06 February 2021, UT1-UTC=-0.1695447, Accumulated Leap Seconds=37
+  { 2459252.50, 69.353598 }, //07 February 2021, UT1-UTC=-0.1695977, Accumulated Leap Seconds=37
+  { 2459253.50, 69.353491 }, //08 February 2021, UT1-UTC=-0.1694906, Accumulated Leap Seconds=37
+  { 2459254.50, 69.353334 }, //09 February 2021, UT1-UTC=-0.1693336, Accumulated Leap Seconds=37
+  { 2459255.50, 69.353253 }, //10 February 2021, UT1-UTC=-0.1692534, Accumulated Leap Seconds=37
+  { 2459256.50, 69.353260 }, //11 February 2021, UT1-UTC=-0.1692598, Accumulated Leap Seconds=37
+  { 2459257.50, 69.353413 }, //12 February 2021, UT1-UTC=-0.1694129, Accumulated Leap Seconds=37
+  { 2459258.50, 69.353739 }, //13 February 2021, UT1-UTC=-0.1697391, Accumulated Leap Seconds=37
+  { 2459259.50, 69.354199 }, //14 February 2021, UT1-UTC=-0.1701992, Accumulated Leap Seconds=37
+  { 2459260.50, 69.354727 }, //15 February 2021, UT1-UTC=-0.1707272, Accumulated Leap Seconds=37
+  { 2459261.50, 69.355226 }, //16 February 2021, UT1-UTC=-0.1712255, Accumulated Leap Seconds=37
+  { 2459262.50, 69.355662 }, //17 February 2021, UT1-UTC=-0.1716618, Accumulated Leap Seconds=37
+  { 2459263.50, 69.355948 }, //18 February 2021, UT1-UTC=-0.1719484, Accumulated Leap Seconds=37
+  { 2459264.50, 69.356005 }, //19 February 2021, UT1-UTC=-0.1720054, Accumulated Leap Seconds=37
+  { 2459265.50, 69.355907 }, //20 February 2021, UT1-UTC=-0.1719070, Accumulated Leap Seconds=37
+  { 2459266.50, 69.355574 }, //21 February 2021, UT1-UTC=-0.1715738, Accumulated Leap Seconds=37
+  { 2459267.50, 69.355054 }, //22 February 2021, UT1-UTC=-0.1710543, Accumulated Leap Seconds=37
+  { 2459268.50, 69.354460 }, //23 February 2021, UT1-UTC=-0.1704603, Accumulated Leap Seconds=37
+  { 2459269.50, 69.353831 }, //24 February 2021, UT1-UTC=-0.1698306, Accumulated Leap Seconds=37
+  { 2459270.50, 69.353340 }, //25 February 2021, UT1-UTC=-0.1693395, Accumulated Leap Seconds=37
+  { 2459271.50, 69.353060 }, //26 February 2021, UT1-UTC=-0.1690595, Accumulated Leap Seconds=37
+  { 2459272.50, 69.353053 }, //27 February 2021, UT1-UTC=-0.1690533, Accumulated Leap Seconds=37
+  { 2459273.50, 69.353307 }, //28 February 2021, UT1-UTC=-0.1693069, Accumulated Leap Seconds=37
+  { 2459274.50, 69.353804 }, //01 March 2021, UT1-UTC=-0.1698038, Accumulated Leap Seconds=37
+  { 2459275.50, 69.354416 }, //02 March 2021, UT1-UTC=-0.1704164, Accumulated Leap Seconds=37
+  { 2459276.50, 69.355018 }, //03 March 2021, UT1-UTC=-0.1710185, Accumulated Leap Seconds=37
+  { 2459277.50, 69.355586 }, //04 March 2021, UT1-UTC=-0.1715856, Accumulated Leap Seconds=37
+  { 2459278.50, 69.355908 }, //05 March 2021, UT1-UTC=-0.1719085, Accumulated Leap Seconds=37
+  { 2459279.50, 69.355969 }, //06 March 2021, UT1-UTC=-0.1719688, Accumulated Leap Seconds=37
+  { 2459280.50, 69.355850 }, //07 March 2021, UT1-UTC=-0.1718500, Accumulated Leap Seconds=37
+  { 2459281.50, 69.355615 }, //08 March 2021, UT1-UTC=-0.1716151, Accumulated Leap Seconds=37
+  { 2459282.50, 69.355321 }, //09 March 2021, UT1-UTC=-0.1713208, Accumulated Leap Seconds=37
+  { 2459283.50, 69.355105 }, //10 March 2021, UT1-UTC=-0.1711047, Accumulated Leap Seconds=37
+  { 2459284.50, 69.355028 }, //11 March 2021, UT1-UTC=-0.1710279, Accumulated Leap Seconds=37
+  { 2459285.50, 69.355077 }, //12 March 2021, UT1-UTC=-0.1710769, Accumulated Leap Seconds=37
+  { 2459286.50, 69.355286 }, //13 March 2021, UT1-UTC=-0.1712857, Accumulated Leap Seconds=37
+  { 2459287.50, 69.355611 }, //14 March 2021, UT1-UTC=-0.1716108, Accumulated Leap Seconds=37
+  { 2459288.50, 69.355949 }, //15 March 2021, UT1-UTC=-0.1719493, Accumulated Leap Seconds=37
+  { 2459289.50, 69.356233 }, //16 March 2021, UT1-UTC=-0.1722327, Accumulated Leap Seconds=37
+  { 2459290.50, 69.356387 }, //17 March 2021, UT1-UTC=-0.1723871, Accumulated Leap Seconds=37
+  { 2459291.50, 69.356405 }, //18 March 2021, UT1-UTC=-0.1724047, Accumulated Leap Seconds=37
+  { 2459292.50, 69.356289 }, //19 March 2021, UT1-UTC=-0.1722889, Accumulated Leap Seconds=37
+  { 2459293.50, 69.356029 }, //20 March 2021, UT1-UTC=-0.1720295, Accumulated Leap Seconds=37
+  { 2459294.50, 69.355690 }, //21 March 2021, UT1-UTC=-0.1716901, Accumulated Leap Seconds=37
+  { 2459295.50, 69.355333 }, //22 March 2021, UT1-UTC=-0.1713329, Accumulated Leap Seconds=37
+  { 2459296.50, 69.354979 }, //23 March 2021, UT1-UTC=-0.1709787, Accumulated Leap Seconds=37
+  { 2459297.50, 69.354672 }, //24 March 2021, UT1-UTC=-0.1706717, Accumulated Leap Seconds=37
+  { 2459298.50, 69.354534 }, //25 March 2021, UT1-UTC=-0.1705336, Accumulated Leap Seconds=37
+  { 2459299.50, 69.354591 }, //26 March 2021, UT1-UTC=-0.1705906, Accumulated Leap Seconds=37
+  { 2459300.50, 69.354935 }, //27 March 2021, UT1-UTC=-0.1709346, Accumulated Leap Seconds=37
+  { 2459301.50, 69.355497 }, //28 March 2021, UT1-UTC=-0.1714975, Accumulated Leap Seconds=37
+  { 2459302.50, 69.356258 }, //29 March 2021, UT1-UTC=-0.1722581, Accumulated Leap Seconds=37
+  { 2459303.50, 69.357045 }, //30 March 2021, UT1-UTC=-0.1730454, Accumulated Leap Seconds=37
+  { 2459304.50, 69.357728 }, //31 March 2021, UT1-UTC=-0.1737276, Accumulated Leap Seconds=37
+  { 2459305.50, 69.358221 }, //01 April 2021, UT1-UTC=-0.1742206, Accumulated Leap Seconds=37
+  { 2459306.50, 69.358496 }, //02 April 2021, UT1-UTC=-0.1744958, Accumulated Leap Seconds=37
+  { 2459307.50, 69.358577 }, //03 April 2021, UT1-UTC=-0.1745772, Accumulated Leap Seconds=37
+  { 2459308.50, 69.358495 }, //04 April 2021, UT1-UTC=-0.1744947, Accumulated Leap Seconds=37
+  { 2459309.50, 69.358424 }, //05 April 2021, UT1-UTC=-0.1744238, Accumulated Leap Seconds=37
+  { 2459310.50, 69.358468 }, //06 April 2021, UT1-UTC=-0.1744684, Accumulated Leap Seconds=37
+  { 2459311.50, 69.358609 }, //07 April 2021, UT1-UTC=-0.1746088, Accumulated Leap Seconds=37
+  { 2459312.50, 69.358873 }, //08 April 2021, UT1-UTC=-0.1748729, Accumulated Leap Seconds=37
+  { 2459313.50, 69.359281 }, //09 April 2021, UT1-UTC=-0.1752809, Accumulated Leap Seconds=37
+  { 2459314.50, 69.359760 }, //10 April 2021, UT1-UTC=-0.1757602, Accumulated Leap Seconds=37
+  { 2459315.50, 69.360303 }, //11 April 2021, UT1-UTC=-0.1763028, Accumulated Leap Seconds=37
+  { 2459316.50, 69.360821 }, //12 April 2021, UT1-UTC=-0.1768210, Accumulated Leap Seconds=37
+  { 2459317.50, 69.361251 }, //13 April 2021, UT1-UTC=-0.1772510, Accumulated Leap Seconds=37
+  { 2459318.50, 69.361622 }, //14 April 2021, UT1-UTC=-0.1776221, Accumulated Leap Seconds=37
+  { 2459319.50, 69.361861 }, //15 April 2021, UT1-UTC=-0.1778606, Accumulated Leap Seconds=37
+  { 2459320.50, 69.361991 }, //16 April 2021, UT1-UTC=-0.1779905, Accumulated Leap Seconds=37
+  { 2459321.50, 69.362030 }, //17 April 2021, UT1-UTC=-0.1780302, Accumulated Leap Seconds=37
+  { 2459322.50, 69.361990 }, //18 April 2021, UT1-UTC=-0.1779901, Accumulated Leap Seconds=37
+  { 2459323.50, 69.361906 }, //19 April 2021, UT1-UTC=-0.1779059, Accumulated Leap Seconds=37
+  { 2459324.50, 69.361852 }, //20 April 2021, UT1-UTC=-0.1778521, Accumulated Leap Seconds=37
+  { 2459325.50, 69.361907 }, //21 April 2021, UT1-UTC=-0.1779066, Accumulated Leap Seconds=37
+  { 2459326.50, 69.362111 }, //22 April 2021, UT1-UTC=-0.1781108, Accumulated Leap Seconds=37
+  { 2459327.50, 69.362533 }, //23 April 2021, UT1-UTC=-0.1785334, Accumulated Leap Seconds=37
+  { 2459328.50, 69.363169 }, //24 April 2021, UT1-UTC=-0.1791694, Accumulated Leap Seconds=37
+  { 2459329.50, 69.363980 }, //25 April 2021, UT1-UTC=-0.1799802, Accumulated Leap Seconds=37
+  { 2459330.50, 69.364919 }, //26 April 2021, UT1-UTC=-0.1809192, Accumulated Leap Seconds=37
+  { 2459331.50, 69.365903 }, //27 April 2021, UT1-UTC=-0.1819033, Accumulated Leap Seconds=37
+  { 2459332.50, 69.366716 }, //28 April 2021, UT1-UTC=-0.1827157, Accumulated Leap Seconds=37
+  { 2459333.50, 69.367217 }, //29 April 2021, UT1-UTC=-0.1832166, Accumulated Leap Seconds=37
+  { 2459334.50, 69.367371 }, //30 April 2021, UT1-UTC=-0.1833706, Accumulated Leap Seconds=37
+  { 2459335.50, 69.367315 }, //01 May 2021, UT1-UTC=-0.1833154, Accumulated Leap Seconds=37
+  { 2459336.50, 69.367109 }, //02 May 2021, UT1-UTC=-0.1831090, Accumulated Leap Seconds=37
+  { 2459337.50, 69.366804 }, //03 May 2021, UT1-UTC=-0.1828035, Accumulated Leap Seconds=37
+  { 2459338.50, 69.366515 }, //04 May 2021, UT1-UTC=-0.1825155, Accumulated Leap Seconds=37
+  { 2459339.50, 69.366393 }, //05 May 2021, UT1-UTC=-0.1823930, Accumulated Leap Seconds=37
+  { 2459340.50, 69.366401 }, //06 May 2021, UT1-UTC=-0.1824015, Accumulated Leap Seconds=37
+  { 2459341.50, 69.366553 }, //07 May 2021, UT1-UTC=-0.1825528, Accumulated Leap Seconds=37
+  { 2459342.50, 69.366840 }, //08 May 2021, UT1-UTC=-0.1828400, Accumulated Leap Seconds=37
+  { 2459343.50, 69.367071 }, //09 May 2021, UT1-UTC=-0.1830715, Accumulated Leap Seconds=37
+  { 2459344.50, 69.367234 }, //10 May 2021, UT1-UTC=-0.1832338, Accumulated Leap Seconds=37
+  { 2459345.50, 69.367357 }, //11 May 2021, UT1-UTC=-0.1833566, Accumulated Leap Seconds=37
+  { 2459346.50, 69.367444 }, //12 May 2021, UT1-UTC=-0.1834439, Accumulated Leap Seconds=37
+  { 2459347.50, 69.367305 }, //13 May 2021, UT1-UTC=-0.1833052, Accumulated Leap Seconds=37
+  { 2459348.50, 69.367086 }, //14 May 2021, UT1-UTC=-0.1830862, Accumulated Leap Seconds=37
+  { 2459349.50, 69.366841 }, //15 May 2021, UT1-UTC=-0.1828412, Accumulated Leap Seconds=37
+  { 2459350.50, 69.366552 }, //16 May 2021, UT1-UTC=-0.1825517, Accumulated Leap Seconds=37
+  { 2459351.50, 69.366262 }, //17 May 2021, UT1-UTC=-0.1822619, Accumulated Leap Seconds=37
+  { 2459352.50, 69.366035 }, //18 May 2021, UT1-UTC=-0.1820350, Accumulated Leap Seconds=37
+  { 2459353.50, 69.365978 }, //19 May 2021, UT1-UTC=-0.1819779, Accumulated Leap Seconds=37
+  { 2459354.50, 69.366096 }, //20 May 2021, UT1-UTC=-0.1820965, Accumulated Leap Seconds=37
+  { 2459355.50, 69.366509 }, //21 May 2021, UT1-UTC=-0.1825095, Accumulated Leap Seconds=37
+  { 2459356.50, 69.367032 }, //22 May 2021, UT1-UTC=-0.1830317, Accumulated Leap Seconds=37
+  { 2459357.50, 69.367720 }, //23 May 2021, UT1-UTC=-0.1837196, Accumulated Leap Seconds=37
+  { 2459358.50, 69.368437 }, //24 May 2021, UT1-UTC=-0.1844372, Accumulated Leap Seconds=37
+  { 2459359.50, 69.369036 }, //25 May 2021, UT1-UTC=-0.1850360, Accumulated Leap Seconds=37
+  { 2459360.50, 69.369419 }, //26 May 2021, UT1-UTC=-0.1854191, Accumulated Leap Seconds=37
+  { 2459361.50, 69.369553 }, //27 May 2021, UT1-UTC=-0.1855527, Accumulated Leap Seconds=37
+  { 2459362.50, 69.369410 }, //28 May 2021, UT1-UTC=-0.1854098, Accumulated Leap Seconds=37
+  { 2459363.50, 69.369056 }, //29 May 2021, UT1-UTC=-0.1850555, Accumulated Leap Seconds=37
+  { 2459364.50, 69.368596 }, //30 May 2021, UT1-UTC=-0.1845965, Accumulated Leap Seconds=37
+  { 2459365.50, 69.368172 }, //31 May 2021, UT1-UTC=-0.1841715, Accumulated Leap Seconds=37
+  { 2459366.50, 69.367878 }, //01 June 2021, UT1-UTC=-0.1838779, Accumulated Leap Seconds=37
+  { 2459367.50, 69.367719 }, //02 June 2021, UT1-UTC=-0.1837186, Accumulated Leap Seconds=37
+  { 2459368.50, 69.367672 }, //03 June 2021, UT1-UTC=-0.1836725, Accumulated Leap Seconds=37
+  { 2459369.50, 69.367713 }, //04 June 2021, UT1-UTC=-0.1837134, Accumulated Leap Seconds=37
+  { 2459370.50, 69.367749 }, //05 June 2021, UT1-UTC=-0.1837491, Accumulated Leap Seconds=37
+  { 2459371.50, 69.367676 }, //06 June 2021, UT1-UTC=-0.1836759, Accumulated Leap Seconds=37
+  { 2459372.50, 69.367483 }, //07 June 2021, UT1-UTC=-0.1834833, Accumulated Leap Seconds=37
+  { 2459373.50, 69.367118 }, //08 June 2021, UT1-UTC=-0.1831184, Accumulated Leap Seconds=37
+  { 2459374.50, 69.366598 }, //09 June 2021, UT1-UTC=-0.1825979, Accumulated Leap Seconds=37
+  { 2459375.50, 69.365909 }, //10 June 2021, UT1-UTC=-0.1819091, Accumulated Leap Seconds=37
+  { 2459376.50, 69.365105 }, //11 June 2021, UT1-UTC=-0.1811045, Accumulated Leap Seconds=37
+  { 2459377.50, 69.364183 }, //12 June 2021, UT1-UTC=-0.1801830, Accumulated Leap Seconds=37
+  { 2459378.50, 69.363270 }, //13 June 2021, UT1-UTC=-0.1792700, Accumulated Leap Seconds=37
+  { 2459379.50, 69.362357 }, //14 June 2021, UT1-UTC=-0.1783568, Accumulated Leap Seconds=37
+  { 2459380.50, 69.361576 }, //15 June 2021, UT1-UTC=-0.1775755, Accumulated Leap Seconds=37
+  { 2459381.50, 69.360979 }, //16 June 2021, UT1-UTC=-0.1769789, Accumulated Leap Seconds=37
+  { 2459382.50, 69.360526 }, //17 June 2021, UT1-UTC=-0.1765265, Accumulated Leap Seconds=37
+  { 2459383.50, 69.360290 }, //18 June 2021, UT1-UTC=-0.1762902, Accumulated Leap Seconds=37
+  { 2459384.50, 69.360220 }, //19 June 2021, UT1-UTC=-0.1762203, Accumulated Leap Seconds=37
+  { 2459385.50, 69.360249 }, //20 June 2021, UT1-UTC=-0.1762492, Accumulated Leap Seconds=37
+  { 2459386.50, 69.360222 }, //21 June 2021, UT1-UTC=-0.1762222, Accumulated Leap Seconds=37
+  { 2459387.50, 69.359940 }, //22 June 2021, UT1-UTC=-0.1759403, Accumulated Leap Seconds=37
+  { 2459388.50, 69.359467 }, //23 June 2021, UT1-UTC=-0.1754675, Accumulated Leap Seconds=37
+  { 2459389.50, 69.358677 }, //24 June 2021, UT1-UTC=-0.1746773, Accumulated Leap Seconds=37
+  { 2459390.50, 69.357584 }, //25 June 2021, UT1-UTC=-0.1735840, Accumulated Leap Seconds=37
+  { 2459391.50, 69.356398 }, //26 June 2021, UT1-UTC=-0.1723977, Accumulated Leap Seconds=37
+  { 2459392.50, 69.355151 }, //27 June 2021, UT1-UTC=-0.1711515, Accumulated Leap Seconds=37
+  { 2459393.50, 69.353978 }, //28 June 2021, UT1-UTC=-0.1699781, Accumulated Leap Seconds=37
+  { 2459394.50, 69.352986 }, //29 June 2021, UT1-UTC=-0.1689857, Accumulated Leap Seconds=37
+  { 2459395.50, 69.352192 }, //30 June 2021, UT1-UTC=-0.1681915, Accumulated Leap Seconds=37
+  { 2459396.50, 69.351433 }, //01 July 2021, UT1-UTC=-0.1674334, Accumulated Leap Seconds=37
+  { 2459397.50, 69.350727 }, //02 July 2021, UT1-UTC=-0.1667271, Accumulated Leap Seconds=37
+  { 2459398.50, 69.349992 }, //03 July 2021, UT1-UTC=-0.1659922, Accumulated Leap Seconds=37
+  { 2459399.50, 69.349169 }, //04 July 2021, UT1-UTC=-0.1651689, Accumulated Leap Seconds=37
+  { 2459400.50, 69.348190 }, //05 July 2021, UT1-UTC=-0.1641902, Accumulated Leap Seconds=37
+  { 2459401.50, 69.347027 }, //06 July 2021, UT1-UTC=-0.1630268, Accumulated Leap Seconds=37
+  { 2459402.50, 69.345814 }, //07 July 2021, UT1-UTC=-0.1618138, Accumulated Leap Seconds=37
+  { 2459403.50, 69.344471 }, //08 July 2021, UT1-UTC=-0.1604715, Accumulated Leap Seconds=37
+  { 2459404.50, 69.343030 }, //09 July 2021, UT1-UTC=-0.1590303, Accumulated Leap Seconds=37
+  { 2459405.50, 69.341574 }, //10 July 2021, UT1-UTC=-0.1575737, Accumulated Leap Seconds=37
+  { 2459406.50, 69.340220 }, //11 July 2021, UT1-UTC=-0.1562196, Accumulated Leap Seconds=37
+  { 2459407.50, 69.338978 }, //12 July 2021, UT1-UTC=-0.1549782, Accumulated Leap Seconds=37
+  { 2459408.50, 69.337905 }, //13 July 2021, UT1-UTC=-0.1539054, Accumulated Leap Seconds=37
+  { 2459409.50, 69.337029 }, //14 July 2021, UT1-UTC=-0.1530285, Accumulated Leap Seconds=37
+  { 2459410.50, 69.336410 }, //15 July 2021, UT1-UTC=-0.1524095, Accumulated Leap Seconds=37
+  { 2459411.50, 69.335989 }, //16 July 2021, UT1-UTC=-0.1519891, Accumulated Leap Seconds=37
+  { 2459412.50, 69.335753 }, //17 July 2021, UT1-UTC=-0.1517526, Accumulated Leap Seconds=37
+  { 2459413.50, 69.335531 }, //18 July 2021, UT1-UTC=-0.1515310, Accumulated Leap Seconds=37
+  { 2459414.50, 69.335179 }, //19 July 2021, UT1-UTC=-0.1511792, Accumulated Leap Seconds=37
+  { 2459415.50, 69.334706 }, //20 July 2021, UT1-UTC=-0.1507064, Accumulated Leap Seconds=37
+  { 2459416.50, 69.334091 }, //21 July 2021, UT1-UTC=-0.1500907, Accumulated Leap Seconds=37
+  { 2459417.50, 69.333313 }, //22 July 2021, UT1-UTC=-0.1493131, Accumulated Leap Seconds=37
+  { 2459418.50, 69.332400 }, //23 July 2021, UT1-UTC=-0.1483996, Accumulated Leap Seconds=37
+  { 2459419.50, 69.331481 }, //24 July 2021, UT1-UTC=-0.1474810, Accumulated Leap Seconds=37
+  { 2459420.50, 69.330711 }, //25 July 2021, UT1-UTC=-0.1467112, Accumulated Leap Seconds=37
+  { 2459421.50, 69.330090 }, //26 July 2021, UT1-UTC=-0.1460905, Accumulated Leap Seconds=37
+  { 2459422.50, 69.329543 }, //27 July 2021, UT1-UTC=-0.1455425, Accumulated Leap Seconds=37
+  { 2459423.50, 69.329124 }, //28 July 2021, UT1-UTC=-0.1451243, Accumulated Leap Seconds=37
+  { 2459424.50, 69.328766 }, //29 July 2021, UT1-UTC=-0.1447658, Accumulated Leap Seconds=37
+  { 2459425.50, 69.328369 }, //30 July 2021, UT1-UTC=-0.1443687, Accumulated Leap Seconds=37
+  { 2459426.50, 69.327930 }, //31 July 2021, UT1-UTC=-0.1439305, Accumulated Leap Seconds=37
+  { 2459427.50, 69.327347 }, //01 August 2021, UT1-UTC=-0.1433465, Accumulated Leap Seconds=37
+  { 2459428.50, 69.326650 }, //02 August 2021, UT1-UTC=-0.1426499, Accumulated Leap Seconds=37
+  { 2459429.50, 69.325831 }, //03 August 2021, UT1-UTC=-0.1418310, Accumulated Leap Seconds=37
+  { 2459430.50, 69.324900 }, //04 August 2021, UT1-UTC=-0.1408997, Accumulated Leap Seconds=37
+  { 2459431.50, 69.323865 }, //05 August 2021, UT1-UTC=-0.1398654, Accumulated Leap Seconds=37
+  { 2459432.50, 69.322784 }, //06 August 2021, UT1-UTC=-0.1387840, Accumulated Leap Seconds=37
+  { 2459433.50, 69.321758 }, //07 August 2021, UT1-UTC=-0.1377575, Accumulated Leap Seconds=37
+  { 2459434.50, 69.320746 }, //08 August 2021, UT1-UTC=-0.1367460, Accumulated Leap Seconds=37
+  { 2459435.50, 69.319829 }, //09 August 2021, UT1-UTC=-0.1358292, Accumulated Leap Seconds=37
+  { 2459436.50, 69.319082 }, //10 August 2021, UT1-UTC=-0.1350822, Accumulated Leap Seconds=37
+  { 2459437.50, 69.318513 }, //11 August 2021, UT1-UTC=-0.1345132, Accumulated Leap Seconds=37
+  { 2459438.50, 69.318118 }, //12 August 2021, UT1-UTC=-0.1341184, Accumulated Leap Seconds=37
+  { 2459439.50, 69.317843 }, //13 August 2021, UT1-UTC=-0.1338431, Accumulated Leap Seconds=37
+  { 2459440.50, 69.317521 }, //14 August 2021, UT1-UTC=-0.1335206, Accumulated Leap Seconds=37
+  { 2459441.50, 69.317132 }, //15 August 2021, UT1-UTC=-0.1331316, Accumulated Leap Seconds=37
+  { 2459442.50, 69.316565 }, //16 August 2021, UT1-UTC=-0.1325653, Accumulated Leap Seconds=37
+  { 2459443.50, 69.315760 }, //17 August 2021, UT1-UTC=-0.1317597, Accumulated Leap Seconds=37
+  { 2459444.50, 69.314723 }, //18 August 2021, UT1-UTC=-0.1307233, Accumulated Leap Seconds=37
+  { 2459445.50, 69.313577 }, //19 August 2021, UT1-UTC=-0.1295768, Accumulated Leap Seconds=37
+  { 2459446.50, 69.312366 }, //20 August 2021, UT1-UTC=-0.1283665, Accumulated Leap Seconds=37
+  { 2459447.50, 69.311242 }, //21 August 2021, UT1-UTC=-0.1272417, Accumulated Leap Seconds=37
+  { 2459448.50, 69.310329 }, //22 August 2021, UT1-UTC=-0.1263287, Accumulated Leap Seconds=37
+  { 2459449.50, 69.309582 }, //23 August 2021, UT1-UTC=-0.1255817, Accumulated Leap Seconds=37
+  { 2459450.50, 69.308965 }, //24 August 2021, UT1-UTC=-0.1249651, Accumulated Leap Seconds=37
+  { 2459451.50, 69.308469 }, //25 August 2021, UT1-UTC=-0.1244694, Accumulated Leap Seconds=37
+  { 2459452.50, 69.308027 }, //26 August 2021, UT1-UTC=-0.1240270, Accumulated Leap Seconds=37
+  { 2459453.50, 69.307503 }, //27 August 2021, UT1-UTC=-0.1235033, Accumulated Leap Seconds=37
+  { 2459454.50, 69.306901 }, //28 August 2021, UT1-UTC=-0.1229011, Accumulated Leap Seconds=37
+  { 2459455.50, 69.306116 }, //29 August 2021, UT1-UTC=-0.1221164, Accumulated Leap Seconds=37
+  { 2459456.50, 69.305289 }, //30 August 2021, UT1-UTC=-0.1212885, Accumulated Leap Seconds=37
+  { 2459457.50, 69.304330 }, //31 August 2021, UT1-UTC=-0.1203297, Accumulated Leap Seconds=37
+  { 2459458.50, 69.303342 }, //01 September 2021, UT1-UTC=-0.1193421, Accumulated Leap Seconds=37
+  { 2459459.50, 69.302298 }, //02 September 2021, UT1-UTC=-0.1182978, Accumulated Leap Seconds=37
+  { 2459460.50, 69.301225 }, //03 September 2021, UT1-UTC=-0.1172249, Accumulated Leap Seconds=37
+  { 2459461.50, 69.300349 }, //04 September 2021, UT1-UTC=-0.1163486, Accumulated Leap Seconds=37
+  { 2459462.50, 69.299546 }, //05 September 2021, UT1-UTC=-0.1155460, Accumulated Leap Seconds=37
+  { 2459463.50, 69.298930 }, //06 September 2021, UT1-UTC=-0.1149296, Accumulated Leap Seconds=37
+  { 2459464.50, 69.298564 }, //07 September 2021, UT1-UTC=-0.1145640, Accumulated Leap Seconds=37
+  { 2459465.50, 69.298428 }, //08 September 2021, UT1-UTC=-0.1144284, Accumulated Leap Seconds=37
+  { 2459466.50, 69.298464 }, //09 September 2021, UT1-UTC=-0.1144641, Accumulated Leap Seconds=37
+  { 2459467.50, 69.298500 }, //10 September 2021, UT1-UTC=-0.1144997, Accumulated Leap Seconds=37
+  { 2459468.50, 69.298524 }, //11 September 2021, UT1-UTC=-0.1145235, Accumulated Leap Seconds=37
+  { 2459469.50, 69.298343 }, //12 September 2021, UT1-UTC=-0.1143427, Accumulated Leap Seconds=37
+  { 2459470.50, 69.297936 }, //13 September 2021, UT1-UTC=-0.1139356, Accumulated Leap Seconds=37
+  { 2459471.50, 69.297250 }, //14 September 2021, UT1-UTC=-0.1132503, Accumulated Leap Seconds=37
+  { 2459472.50, 69.296450 }, //15 September 2021, UT1-UTC=-0.1124497, Accumulated Leap Seconds=37
+  { 2459473.50, 69.295582 }, //16 September 2021, UT1-UTC=-0.1115819, Accumulated Leap Seconds=37
+  { 2459474.50, 69.294791 }, //17 September 2021, UT1-UTC=-0.1107914, Accumulated Leap Seconds=37
+  { 2459475.50, 69.294178 }, //18 September 2021, UT1-UTC=-0.1101777, Accumulated Leap Seconds=37
+  { 2459476.50, 69.293817 }, //19 September 2021, UT1-UTC=-0.1098169, Accumulated Leap Seconds=37
+  { 2459477.50, 69.293534 }, //20 September 2021, UT1-UTC=-0.1095342, Accumulated Leap Seconds=37
+  { 2459478.50, 69.293389 }, //21 September 2021, UT1-UTC=-0.1093892, Accumulated Leap Seconds=37
+  { 2459479.50, 69.293272 }, //22 September 2021, UT1-UTC=-0.1092721, Accumulated Leap Seconds=37
+  { 2459480.50, 69.293198 }, //23 September 2021, UT1-UTC=-0.1091983, Accumulated Leap Seconds=37
+  { 2459481.50, 69.293077 }, //24 September 2021, UT1-UTC=-0.1090766, Accumulated Leap Seconds=37
+  { 2459482.50, 69.292867 }, //25 September 2021, UT1-UTC=-0.1088675, Accumulated Leap Seconds=37
+  { 2459483.50, 69.292527 }, //26 September 2021, UT1-UTC=-0.1085268, Accumulated Leap Seconds=37
+  { 2459484.50, 69.292039 }, //27 September 2021, UT1-UTC=-0.1080394, Accumulated Leap Seconds=37
+  { 2459485.50, 69.291404 }, //28 September 2021, UT1-UTC=-0.1074037, Accumulated Leap Seconds=37
+  { 2459486.50, 69.290720 }, //29 September 2021, UT1-UTC=-0.1067197, Accumulated Leap Seconds=37
+  { 2459487.50, 69.289979 }, //30 September 2021, UT1-UTC=-0.1059785, Accumulated Leap Seconds=37
+  { 2459488.50, 69.289242 }, //01 October 2021, UT1-UTC=-0.1052424, Accumulated Leap Seconds=37
+  { 2459489.50, 69.288692 }, //02 October 2021, UT1-UTC=-0.1046917, Accumulated Leap Seconds=37
+  { 2459490.50, 69.288305 }, //03 October 2021, UT1-UTC=-0.1043054, Accumulated Leap Seconds=37
+  { 2459491.50, 69.288095 }, //04 October 2021, UT1-UTC=-0.1040955, Accumulated Leap Seconds=37
+  { 2459492.50, 69.288149 }, //05 October 2021, UT1-UTC=-0.1041487, Accumulated Leap Seconds=37
+  { 2459493.50, 69.288504 }, //06 October 2021, UT1-UTC=-0.1045040, Accumulated Leap Seconds=37
+  { 2459494.50, 69.289042 }, //07 October 2021, UT1-UTC=-0.1050416, Accumulated Leap Seconds=37
+  { 2459495.50, 69.289558 }, //08 October 2021, UT1-UTC=-0.1055579, Accumulated Leap Seconds=37
+  { 2459496.50, 69.289938 }, //09 October 2021, UT1-UTC=-0.1059383, Accumulated Leap Seconds=37
+  { 2459497.50, 69.290070 }, //10 October 2021, UT1-UTC=-0.1060701, Accumulated Leap Seconds=37
+  { 2459498.50, 69.289978 }, //11 October 2021, UT1-UTC=-0.1059780, Accumulated Leap Seconds=37
+  { 2459499.50, 69.289725 }, //12 October 2021, UT1-UTC=-0.1057250, Accumulated Leap Seconds=37
+  { 2459500.50, 69.289381 }, //13 October 2021, UT1-UTC=-0.1053813, Accumulated Leap Seconds=37
+  { 2459501.50, 69.289061 }, //14 October 2021, UT1-UTC=-0.1050614, Accumulated Leap Seconds=37
+  { 2459502.50, 69.288817 }, //15 October 2021, UT1-UTC=-0.1048167, Accumulated Leap Seconds=37
+  { 2459503.50, 69.288729 }, //16 October 2021, UT1-UTC=-0.1047288, Accumulated Leap Seconds=37
+  { 2459504.50, 69.288804 }, //17 October 2021, UT1-UTC=-0.1048035, Accumulated Leap Seconds=37
+  { 2459505.50, 69.288998 }, //18 October 2021, UT1-UTC=-0.1049980, Accumulated Leap Seconds=37
+  { 2459506.50, 69.289328 }, //19 October 2021, UT1-UTC=-0.1053281, Accumulated Leap Seconds=37
+  { 2459507.50, 69.289665 }, //20 October 2021, UT1-UTC=-0.1056655, Accumulated Leap Seconds=37
+  { 2459508.50, 69.289957 }, //21 October 2021, UT1-UTC=-0.1059571, Accumulated Leap Seconds=37
+  { 2459509.50, 69.290159 }, //22 October 2021, UT1-UTC=-0.1061588, Accumulated Leap Seconds=37
+  { 2459510.50, 69.290180 }, //23 October 2021, UT1-UTC=-0.1061799, Accumulated Leap Seconds=37
+  { 2459511.50, 69.289962 }, //24 October 2021, UT1-UTC=-0.1059622, Accumulated Leap Seconds=37
+  { 2459512.50, 69.289580 }, //25 October 2021, UT1-UTC=-0.1055795, Accumulated Leap Seconds=37
+  { 2459513.50, 69.289077 }, //26 October 2021, UT1-UTC=-0.1050768, Accumulated Leap Seconds=37
+  { 2459514.50, 69.288573 }, //27 October 2021, UT1-UTC=-0.1045726, Accumulated Leap Seconds=37
+  { 2459515.50, 69.288133 }, //28 October 2021, UT1-UTC=-0.1041327, Accumulated Leap Seconds=37
+  { 2459516.50, 69.287768 }, //29 October 2021, UT1-UTC=-0.1037682, Accumulated Leap Seconds=37
+  { 2459517.50, 69.287581 }, //30 October 2021, UT1-UTC=-0.1035808, Accumulated Leap Seconds=37
+  { 2459518.50, 69.287664 }, //31 October 2021, UT1-UTC=-0.1036639, Accumulated Leap Seconds=37
+  { 2459519.50, 69.288058 }, //01 November 2021, UT1-UTC=-0.1040585, Accumulated Leap Seconds=37
+  { 2459520.50, 69.288699 }, //02 November 2021, UT1-UTC=-0.1046989, Accumulated Leap Seconds=37
+  { 2459521.50, 69.289529 }, //03 November 2021, UT1-UTC=-0.1055290, Accumulated Leap Seconds=37
+  { 2459522.50, 69.290355 }, //04 November 2021, UT1-UTC=-0.1063546, Accumulated Leap Seconds=37
+  { 2459523.50, 69.291038 }, //05 November 2021, UT1-UTC=-0.1070385, Accumulated Leap Seconds=37
+  { 2459524.50, 69.291431 }, //06 November 2021, UT1-UTC=-0.1074313, Accumulated Leap Seconds=37
+  { 2459525.50, 69.291512 }, //07 November 2021, UT1-UTC=-0.1075120, Accumulated Leap Seconds=37
+  { 2459526.50, 69.291392 }, //08 November 2021, UT1-UTC=-0.1073922, Accumulated Leap Seconds=37
+  { 2459527.50, 69.291186 }, //09 November 2021, UT1-UTC=-0.1071865, Accumulated Leap Seconds=37
+  { 2459528.50, 69.290984 }, //10 November 2021, UT1-UTC=-0.1069843, Accumulated Leap Seconds=37
+  { 2459529.50, 69.290885 }, //11 November 2021, UT1-UTC=-0.1068851, Accumulated Leap Seconds=37
+  { 2459530.50, 69.290991 }, //12 November 2021, UT1-UTC=-0.1069909, Accumulated Leap Seconds=37
+  { 2459531.50, 69.291263 }, //13 November 2021, UT1-UTC=-0.1072628, Accumulated Leap Seconds=37
+  { 2459532.50, 69.291648 }, //14 November 2021, UT1-UTC=-0.1076479, Accumulated Leap Seconds=37
+  { 2459533.50, 69.292025 }, //15 November 2021, UT1-UTC=-0.1080248, Accumulated Leap Seconds=37
+  { 2459534.50, 69.292268 }, //16 November 2021, UT1-UTC=-0.1082685, Accumulated Leap Seconds=37
+  { 2459535.50, 69.292470 }, //17 November 2021, UT1-UTC=-0.1084696, Accumulated Leap Seconds=37
+  { 2459536.50, 69.292560 }, //18 November 2021, UT1-UTC=-0.1085597, Accumulated Leap Seconds=37
+  { 2459537.50, 69.292468 }, //19 November 2021, UT1-UTC=-0.1084680, Accumulated Leap Seconds=37
+  { 2459538.50, 69.292199 }, //20 November 2021, UT1-UTC=-0.1081988, Accumulated Leap Seconds=37
+  { 2459539.50, 69.291791 }, //21 November 2021, UT1-UTC=-0.1077913, Accumulated Leap Seconds=37
+  { 2459540.50, 69.291300 }, //22 November 2021, UT1-UTC=-0.1073005, Accumulated Leap Seconds=37
+  { 2459541.50, 69.290752 }, //23 November 2021, UT1-UTC=-0.1067521, Accumulated Leap Seconds=37
+  { 2459542.50, 69.290215 }, //24 November 2021, UT1-UTC=-0.1062149, Accumulated Leap Seconds=37
+  { 2459543.50, 69.289745 }, //25 November 2021, UT1-UTC=-0.1057449, Accumulated Leap Seconds=37
+  { 2459544.50, 69.289393 }, //26 November 2021, UT1-UTC=-0.1053930, Accumulated Leap Seconds=37
+  { 2459545.50, 69.289322 }, //27 November 2021, UT1-UTC=-0.1053216, Accumulated Leap Seconds=37
+  { 2459546.50, 69.289507 }, //28 November 2021, UT1-UTC=-0.1055073, Accumulated Leap Seconds=37
+  { 2459547.50, 69.289835 }, //29 November 2021, UT1-UTC=-0.1058347, Accumulated Leap Seconds=37
+  { 2459548.50, 69.290254 }, //30 November 2021, UT1-UTC=-0.1062537, Accumulated Leap Seconds=37
+  { 2459549.50, 69.290811 }, //01 December 2021, UT1-UTC=-0.1068110, Accumulated Leap Seconds=37
+  { 2459550.50, 69.291355 }, //02 December 2021, UT1-UTC=-0.1073553, Accumulated Leap Seconds=37
+  { 2459551.50, 69.291767 }, //03 December 2021, UT1-UTC=-0.1077674, Accumulated Leap Seconds=37
+  { 2459552.50, 69.291899 }, //04 December 2021, UT1-UTC=-0.1078987, Accumulated Leap Seconds=37
+  { 2459553.50, 69.291773 }, //05 December 2021, UT1-UTC=-0.1077731, Accumulated Leap Seconds=37
+  { 2459554.50, 69.291512 }, //06 December 2021, UT1-UTC=-0.1075124, Accumulated Leap Seconds=37
+  { 2459555.50, 69.291270 }, //07 December 2021, UT1-UTC=-0.1072705, Accumulated Leap Seconds=37
+  { 2459556.50, 69.291081 }, //08 December 2021, UT1-UTC=-0.1070812, Accumulated Leap Seconds=37
+  { 2459557.50, 69.291111 }, //09 December 2021, UT1-UTC=-0.1071108, Accumulated Leap Seconds=37
+  { 2459558.50, 69.291389 }, //10 December 2021, UT1-UTC=-0.1073893, Accumulated Leap Seconds=37
+  { 2459559.50, 69.291761 }, //11 December 2021, UT1-UTC=-0.1077608, Accumulated Leap Seconds=37
+  { 2459560.50, 69.292210 }, //12 December 2021, UT1-UTC=-0.1082100, Accumulated Leap Seconds=37
+  { 2459561.50, 69.292627 }, //13 December 2021, UT1-UTC=-0.1086269, Accumulated Leap Seconds=37
+  { 2459562.50, 69.292952 }, //14 December 2021, UT1-UTC=-0.1089523, Accumulated Leap Seconds=37
+  { 2459563.50, 69.293203 }, //15 December 2021, UT1-UTC=-0.1092029, Accumulated Leap Seconds=37
+  { 2459564.50, 69.293314 }, //16 December 2021, UT1-UTC=-0.1093137, Accumulated Leap Seconds=37
+  { 2459565.50, 69.293267 }, //17 December 2021, UT1-UTC=-0.1092674, Accumulated Leap Seconds=37
+  { 2459566.50, 69.293044 }, //18 December 2021, UT1-UTC=-0.1090445, Accumulated Leap Seconds=37
+  { 2459567.50, 69.292744 }, //19 December 2021, UT1-UTC=-0.1087445, Accumulated Leap Seconds=37
+  { 2459568.50, 69.292378 }, //20 December 2021, UT1-UTC=-0.1083780, Accumulated Leap Seconds=37
+  { 2459569.50, 69.291994 }, //21 December 2021, UT1-UTC=-0.1079939, Accumulated Leap Seconds=37
+  { 2459570.50, 69.291598 }, //22 December 2021, UT1-UTC=-0.1075984, Accumulated Leap Seconds=37
+  { 2459571.50, 69.291322 }, //23 December 2021, UT1-UTC=-0.1073220, Accumulated Leap Seconds=37
+  { 2459572.50, 69.291253 }, //24 December 2021, UT1-UTC=-0.1072533, Accumulated Leap Seconds=37
+  { 2459573.50, 69.291367 }, //25 December 2021, UT1-UTC=-0.1073673, Accumulated Leap Seconds=37
+  { 2459574.50, 69.291713 }, //26 December 2021, UT1-UTC=-0.1077126, Accumulated Leap Seconds=37
+  { 2459575.50, 69.292271 }, //27 December 2021, UT1-UTC=-0.1082711, Accumulated Leap Seconds=37
+  { 2459576.50, 69.292922 }, //28 December 2021, UT1-UTC=-0.1089221, Accumulated Leap Seconds=37
+  { 2459577.50, 69.293558 }, //29 December 2021, UT1-UTC=-0.1095581, Accumulated Leap Seconds=37
+  { 2459578.50, 69.294103 }, //30 December 2021, UT1-UTC=-0.1101027, Accumulated Leap Seconds=37
+  { 2459579.50, 69.294418 }, //31 December 2021, UT1-UTC=-0.1104179, Accumulated Leap Seconds=37
+  { 2459580.50, 69.294499 }, //01 January 2022, UT1-UTC=-0.1104988, Accumulated Leap Seconds=37
+  { 2459581.50, 69.294373 }, //02 January 2022, UT1-UTC=-0.1103729, Accumulated Leap Seconds=37
+  { 2459582.50, 69.294105 }, //03 January 2022, UT1-UTC=-0.1101047, Accumulated Leap Seconds=37
+  { 2459583.50, 69.293901 }, //04 January 2022, UT1-UTC=-0.1099008, Accumulated Leap Seconds=37
+  { 2459584.50, 69.293904 }, //05 January 2022, UT1-UTC=-0.1099040, Accumulated Leap Seconds=37
+  { 2459585.50, 69.294078 }, //06 January 2022, UT1-UTC=-0.1100781, Accumulated Leap Seconds=37
+  { 2459586.50, 69.294370 }, //07 January 2022, UT1-UTC=-0.1103701, Accumulated Leap Seconds=37
+  { 2459587.50, 69.294784 }, //08 January 2022, UT1-UTC=-0.1107840, Accumulated Leap Seconds=37
+  { 2459588.50, 69.295226 }, //09 January 2022, UT1-UTC=-0.1112265, Accumulated Leap Seconds=37
+  { 2459589.50, 69.295596 }, //10 January 2022, UT1-UTC=-0.1115956, Accumulated Leap Seconds=37
+  { 2459590.50, 69.295856 }, //11 January 2022, UT1-UTC=-0.1118561, Accumulated Leap Seconds=37
+  { 2459591.50, 69.295940 }, //12 January 2022, UT1-UTC=-0.1119402, Accumulated Leap Seconds=37
+  { 2459592.50, 69.295852 }, //13 January 2022, UT1-UTC=-0.1118519, Accumulated Leap Seconds=37
+  { 2459593.50, 69.295581 }, //14 January 2022, UT1-UTC=-0.1115808, Accumulated Leap Seconds=37
+  { 2459594.50, 69.295149 }, //15 January 2022, UT1-UTC=-0.1111492, Accumulated Leap Seconds=37
+  { 2459595.50, 69.294585 }, //16 January 2022, UT1-UTC=-0.1105848, Accumulated Leap Seconds=37
+  { 2459596.50, 69.294003 }, //17 January 2022, UT1-UTC=-0.1100033, Accumulated Leap Seconds=37
+  { 2459597.50, 69.293369 }, //18 January 2022, UT1-UTC=-0.1093690, Accumulated Leap Seconds=37
+  { 2459598.50, 69.292812 }, //19 January 2022, UT1-UTC=-0.1088123, Accumulated Leap Seconds=37
+  { 2459599.50, 69.292432 }, //20 January 2022, UT1-UTC=-0.1084318, Accumulated Leap Seconds=37
+  { 2459600.50, 69.292292 }, //21 January 2022, UT1-UTC=-0.1082918, Accumulated Leap Seconds=37
+  { 2459601.50, 69.292322 }, //22 January 2022, UT1-UTC=-0.1083222, Accumulated Leap Seconds=37
+  { 2459602.50, 69.292494 }, //23 January 2022, UT1-UTC=-0.1084942, Accumulated Leap Seconds=37
+  { 2459603.50, 69.292750 }, //24 January 2022, UT1-UTC=-0.1087496, Accumulated Leap Seconds=37
+  { 2459604.50, 69.293017 }, //25 January 2022, UT1-UTC=-0.1090171, Accumulated Leap Seconds=37
+  { 2459605.50, 69.293216 }, //26 January 2022, UT1-UTC=-0.1092155, Accumulated Leap Seconds=37
+  { 2459606.50, 69.293276 }, //27 January 2022, UT1-UTC=-0.1092761, Accumulated Leap Seconds=37
+  { 2459607.50, 69.293131 }, //28 January 2022, UT1-UTC=-0.1091307, Accumulated Leap Seconds=37
+  { 2459608.50, 69.292812 }, //29 January 2022, UT1-UTC=-0.1088120, Accumulated Leap Seconds=37
+  { 2459609.50, 69.292355 }, //30 January 2022, UT1-UTC=-0.1083554, Accumulated Leap Seconds=37
+  { 2459610.50, 69.291839 }, //31 January 2022, UT1-UTC=-0.1078395, Accumulated Leap Seconds=37
+  { 2459611.50, 69.291395 }, //01 February 2022, UT1-UTC=-0.1073953, Accumulated Leap Seconds=37
+  { 2459612.50, 69.291130 }, //02 February 2022, UT1-UTC=-0.1071299, Accumulated Leap Seconds=37
+  { 2459613.50, 69.291099 }, //03 February 2022, UT1-UTC=-0.1070988, Accumulated Leap Seconds=37
+  { 2459614.50, 69.291236 }, //04 February 2022, UT1-UTC=-0.1072359, Accumulated Leap Seconds=37
+  { 2459615.50, 69.291432 }, //05 February 2022, UT1-UTC=-0.1074324, Accumulated Leap Seconds=37
+  { 2459616.50, 69.291589 }, //06 February 2022, UT1-UTC=-0.1075893, Accumulated Leap Seconds=37
+  { 2459617.50, 69.291648 }, //07 February 2022, UT1-UTC=-0.1076479, Accumulated Leap Seconds=37
+  { 2459618.50, 69.291579 }, //08 February 2022, UT1-UTC=-0.1075786, Accumulated Leap Seconds=37
+  { 2459619.50, 69.291294 }, //09 February 2022, UT1-UTC=-0.1072942, Accumulated Leap Seconds=37
+  { 2459620.50, 69.290813 }, //10 February 2022, UT1-UTC=-0.1068126, Accumulated Leap Seconds=37
+  { 2459621.50, 69.290123 }, //11 February 2022, UT1-UTC=-0.1061234, Accumulated Leap Seconds=37
+  { 2459622.50, 69.289249 }, //12 February 2022, UT1-UTC=-0.1052494, Accumulated Leap Seconds=37
+  { 2459623.50, 69.288413 }, //13 February 2022, UT1-UTC=-0.1044131, Accumulated Leap Seconds=37
+  { 2459624.50, 69.287631 }, //14 February 2022, UT1-UTC=-0.1036308, Accumulated Leap Seconds=37
+  { 2459625.50, 69.286983 }, //15 February 2022, UT1-UTC=-0.1029828, Accumulated Leap Seconds=37
+  { 2459626.50, 69.286549 }, //16 February 2022, UT1-UTC=-0.1025493, Accumulated Leap Seconds=37
+  { 2459627.50, 69.286273 }, //17 February 2022, UT1-UTC=-0.1022728, Accumulated Leap Seconds=37
+  { 2459628.50, 69.286255 }, //18 February 2022, UT1-UTC=-0.1022552, Accumulated Leap Seconds=37
+  { 2459629.50, 69.286474 }, //19 February 2022, UT1-UTC=-0.1024744, Accumulated Leap Seconds=37
+  { 2459630.50, 69.286823 }, //20 February 2022, UT1-UTC=-0.1028227, Accumulated Leap Seconds=37
+  { 2459631.50, 69.287203 }, //21 February 2022, UT1-UTC=-0.1032029, Accumulated Leap Seconds=37
+  { 2459632.50, 69.287520 }, //22 February 2022, UT1-UTC=-0.1035198, Accumulated Leap Seconds=37
+  { 2459633.50, 69.287707 }, //23 February 2022, UT1-UTC=-0.1037067, Accumulated Leap Seconds=37
+  { 2459634.50, 69.287698 }, //24 February 2022, UT1-UTC=-0.1036979, Accumulated Leap Seconds=37
+  { 2459635.50, 69.287474 }, //25 February 2022, UT1-UTC=-0.1034735, Accumulated Leap Seconds=37
+  { 2459636.50, 69.287087 }, //26 February 2022, UT1-UTC=-0.1030872, Accumulated Leap Seconds=37
+  { 2459637.50, 69.286659 }, //27 February 2022, UT1-UTC=-0.1026591, Accumulated Leap Seconds=37
+  { 2459638.50, 69.286323 }, //28 February 2022, UT1-UTC=-0.1023234, Accumulated Leap Seconds=37
+  { 2459639.50, 69.286140 }, //01 March 2022, UT1-UTC=-0.1021399, Accumulated Leap Seconds=37
+  { 2459640.50, 69.286171 }, //02 March 2022, UT1-UTC=-0.1021706, Accumulated Leap Seconds=37
+  { 2459641.50, 69.286442 }, //03 March 2022, UT1-UTC=-0.1024422, Accumulated Leap Seconds=37
+  { 2459642.50, 69.286839 }, //04 March 2022, UT1-UTC=-0.1028386, Accumulated Leap Seconds=37
+  { 2459643.50, 69.287251 }, //05 March 2022, UT1-UTC=-0.1032508, Accumulated Leap Seconds=37
+  { 2459644.50, 69.287550 }, //06 March 2022, UT1-UTC=-0.1035497, Accumulated Leap Seconds=37
+  { 2459645.50, 69.287725 }, //07 March 2022, UT1-UTC=-0.1037253, Accumulated Leap Seconds=37
+  { 2459646.50, 69.287687 }, //08 March 2022, UT1-UTC=-0.1036867, Accumulated Leap Seconds=37
+  { 2459647.50, 69.287388 }, //09 March 2022, UT1-UTC=-0.1033883, Accumulated Leap Seconds=37
+  { 2459648.50, 69.286924 }, //10 March 2022, UT1-UTC=-0.1029238, Accumulated Leap Seconds=37
+  { 2459649.50, 69.286323 }, //11 March 2022, UT1-UTC=-0.1023234, Accumulated Leap Seconds=37
+  { 2459650.50, 69.285672 }, //12 March 2022, UT1-UTC=-0.1016717, Accumulated Leap Seconds=37
+  { 2459651.50, 69.285018 }, //13 March 2022, UT1-UTC=-0.1010181, Accumulated Leap Seconds=37
+  { 2459652.50, 69.284392 }, //14 March 2022, UT1-UTC=-0.1003917, Accumulated Leap Seconds=37
+  { 2459653.50, 69.283881 }, //15 March 2022, UT1-UTC=-0.0998809, Accumulated Leap Seconds=37
+  { 2459654.50, 69.283553 }, //16 March 2022, UT1-UTC=-0.0995535, Accumulated Leap Seconds=37
+  { 2459655.50, 69.283456 }, //17 March 2022, UT1-UTC=-0.0994564, Accumulated Leap Seconds=37
+  { 2459656.50, 69.283554 }, //18 March 2022, UT1-UTC=-0.0995545, Accumulated Leap Seconds=37
+  { 2459657.50, 69.283802 }, //19 March 2022, UT1-UTC=-0.0998023, Accumulated Leap Seconds=37
+  { 2459658.50, 69.284181 }, //20 March 2022, UT1-UTC=-0.1001813, Accumulated Leap Seconds=37
+  { 2459659.50, 69.284570 }, //21 March 2022, UT1-UTC=-0.1005703, Accumulated Leap Seconds=37
+  { 2459660.50, 69.284772 }, //22 March 2022, UT1-UTC=-0.1007722, Accumulated Leap Seconds=37
+  { 2459661.50, 69.284777 }, //23 March 2022, UT1-UTC=-0.1007766, Accumulated Leap Seconds=37
+  { 2459662.50, 69.284574 }, //24 March 2022, UT1-UTC=-0.1005739, Accumulated Leap Seconds=37
+  { 2459663.50, 69.284188 }, //25 March 2022, UT1-UTC=-0.1001880, Accumulated Leap Seconds=37
+  { 2459664.50, 69.283742 }, //26 March 2022, UT1-UTC=-0.0997422, Accumulated Leap Seconds=37
+  { 2459665.50, 69.283329 }, //27 March 2022, UT1-UTC=-0.0993293, Accumulated Leap Seconds=37
+  { 2459666.50, 69.283051 }, //28 March 2022, UT1-UTC=-0.0990507, Accumulated Leap Seconds=37
+  { 2459667.50, 69.282974 }, //29 March 2022, UT1-UTC=-0.0989745, Accumulated Leap Seconds=37
+  { 2459668.50, 69.283062 }, //30 March 2022, UT1-UTC=-0.0990621, Accumulated Leap Seconds=37
+  { 2459669.50, 69.283241 }, //31 March 2022, UT1-UTC=-0.0992408, Accumulated Leap Seconds=37
+  { 2459670.50, 69.283515 }, //01 April 2022, UT1-UTC=-0.0995152, Accumulated Leap Seconds=37
+  { 2459671.50, 69.283808 }, //02 April 2022, UT1-UTC=-0.0998077, Accumulated Leap Seconds=37
+  { 2459672.50, 69.284028 }, //03 April 2022, UT1-UTC=-0.1000285, Accumulated Leap Seconds=37
+  { 2459673.50, 69.284084 }, //04 April 2022, UT1-UTC=-0.1000837, Accumulated Leap Seconds=37
+  { 2459674.50, 69.283961 }, //05 April 2022, UT1-UTC=-0.0999612, Accumulated Leap Seconds=37
+  { 2459675.50, 69.283614 }, //06 April 2022, UT1-UTC=-0.0996137, Accumulated Leap Seconds=37
+  { 2459676.50, 69.283102 }, //07 April 2022, UT1-UTC=-0.0991024, Accumulated Leap Seconds=37
+  { 2459677.50, 69.282513 }, //08 April 2022, UT1-UTC=-0.0985133, Accumulated Leap Seconds=37
+  { 2459678.50, 69.281947 }, //09 April 2022, UT1-UTC=-0.0979471, Accumulated Leap Seconds=37
+  { 2459679.50, 69.281407 }, //10 April 2022, UT1-UTC=-0.0974066, Accumulated Leap Seconds=37
+  { 2459680.50, 69.280920 }, //11 April 2022, UT1-UTC=-0.0969204, Accumulated Leap Seconds=37
+  { 2459681.50, 69.280584 }, //12 April 2022, UT1-UTC=-0.0965844, Accumulated Leap Seconds=37
+  { 2459682.50, 69.280433 }, //13 April 2022, UT1-UTC=-0.0964330, Accumulated Leap Seconds=37
+  { 2459683.50, 69.280562 }, //14 April 2022, UT1-UTC=-0.0965616, Accumulated Leap Seconds=37
+  { 2459684.50, 69.280902 }, //15 April 2022, UT1-UTC=-0.0969019, Accumulated Leap Seconds=37
+  { 2459685.50, 69.281427 }, //16 April 2022, UT1-UTC=-0.0974266, Accumulated Leap Seconds=37
+  { 2459686.50, 69.281991 }, //17 April 2022, UT1-UTC=-0.0979911, Accumulated Leap Seconds=37
+  { 2459687.50, 69.282476 }, //18 April 2022, UT1-UTC=-0.0984761, Accumulated Leap Seconds=37
+  { 2459688.50, 69.282803 }, //19 April 2022, UT1-UTC=-0.0988025, Accumulated Leap Seconds=37
+  { 2459689.50, 69.282898 }, //20 April 2022, UT1-UTC=-0.0988976, Accumulated Leap Seconds=37
+  { 2459690.50, 69.282694 }, //21 April 2022, UT1-UTC=-0.0986939, Accumulated Leap Seconds=37
+  { 2459691.50, 69.282323 }, //22 April 2022, UT1-UTC=-0.0983227, Accumulated Leap Seconds=37
+  { 2459692.50, 69.281935 }, //23 April 2022, UT1-UTC=-0.0979347, Accumulated Leap Seconds=37
+  { 2459693.50, 69.281564 }, //24 April 2022, UT1-UTC=-0.0975643, Accumulated Leap Seconds=37
+  { 2459694.50, 69.281290 }, //25 April 2022, UT1-UTC=-0.0972900, Accumulated Leap Seconds=37
+  { 2459695.50, 69.281180 }, //26 April 2022, UT1-UTC=-0.0971796, Accumulated Leap Seconds=37
+  { 2459696.50, 69.281230 }, //27 April 2022, UT1-UTC=-0.0972299, Accumulated Leap Seconds=37
+  { 2459697.50, 69.281358 }, //28 April 2022, UT1-UTC=-0.0973576, Accumulated Leap Seconds=37
+  { 2459698.50, 69.281496 }, //29 April 2022, UT1-UTC=-0.0974959, Accumulated Leap Seconds=37
+  { 2459699.50, 69.281581 }, //30 April 2022, UT1-UTC=-0.0975807, Accumulated Leap Seconds=37
+  { 2459700.50, 69.281568 }, //01 May 2022, UT1-UTC=-0.0975681, Accumulated Leap Seconds=37
+  { 2459701.50, 69.281415 }, //02 May 2022, UT1-UTC=-0.0974149, Accumulated Leap Seconds=37
+  { 2459702.50, 69.281187 }, //03 May 2022, UT1-UTC=-0.0971873, Accumulated Leap Seconds=37
+  { 2459703.50, 69.280913 }, //04 May 2022, UT1-UTC=-0.0969128, Accumulated Leap Seconds=37
+  { 2459704.50, 69.280510 }, //05 May 2022, UT1-UTC=-0.0965103, Accumulated Leap Seconds=37
+  { 2459705.50, 69.280024 }, //06 May 2022, UT1-UTC=-0.0960238, Accumulated Leap Seconds=37
+  { 2459706.50, 69.279577 }, //07 May 2022, UT1-UTC=-0.0955768, Accumulated Leap Seconds=37
+  { 2459707.50, 69.279179 }, //08 May 2022, UT1-UTC=-0.0951795, Accumulated Leap Seconds=37
+  { 2459708.50, 69.278875 }, //09 May 2022, UT1-UTC=-0.0948755, Accumulated Leap Seconds=37
+  { 2459709.50, 69.278798 }, //10 May 2022, UT1-UTC=-0.0947980, Accumulated Leap Seconds=37
+  { 2459710.50, 69.278996 }, //11 May 2022, UT1-UTC=-0.0949959, Accumulated Leap Seconds=37
+  { 2459711.50, 69.279462 }, //12 May 2022, UT1-UTC=-0.0954625, Accumulated Leap Seconds=37
+  { 2459712.50, 69.280061 }, //13 May 2022, UT1-UTC=-0.0960613, Accumulated Leap Seconds=37
+  { 2459713.50, 69.280762 }, //14 May 2022, UT1-UTC=-0.0967616, Accumulated Leap Seconds=37
+  { 2459714.50, 69.281400 }, //15 May 2022, UT1-UTC=-0.0974001, Accumulated Leap Seconds=37
+  { 2459715.50, 69.281888 }, //16 May 2022, UT1-UTC=-0.0978880, Accumulated Leap Seconds=37
+  { 2459716.50, 69.282186 }, //17 May 2022, UT1-UTC=-0.0981858, Accumulated Leap Seconds=37
+  { 2459717.50, 69.282269 }, //18 May 2022, UT1-UTC=-0.0982687, Accumulated Leap Seconds=37
+  { 2459718.50, 69.282158 }, //19 May 2022, UT1-UTC=-0.0981576, Accumulated Leap Seconds=37
+  { 2459719.50, 69.281932 }, //20 May 2022, UT1-UTC=-0.0979316, Accumulated Leap Seconds=37
+  { 2459720.50, 69.281757 }, //21 May 2022, UT1-UTC=-0.0977566, Accumulated Leap Seconds=37
+  { 2459721.50, 69.281703 }, //22 May 2022, UT1-UTC=-0.0977032, Accumulated Leap Seconds=37
+  { 2459722.50, 69.281773 }, //23 May 2022, UT1-UTC=-0.0977735, Accumulated Leap Seconds=37
+  { 2459723.50, 69.281968 }, //24 May 2022, UT1-UTC=-0.0979683, Accumulated Leap Seconds=37
+  { 2459724.50, 69.282237 }, //25 May 2022, UT1-UTC=-0.0982372, Accumulated Leap Seconds=37
+  { 2459725.50, 69.282482 }, //26 May 2022, UT1-UTC=-0.0984824, Accumulated Leap Seconds=37
+  { 2459726.50, 69.282640 }, //27 May 2022, UT1-UTC=-0.0986396, Accumulated Leap Seconds=37
+  { 2459727.50, 69.282619 }, //28 May 2022, UT1-UTC=-0.0986187, Accumulated Leap Seconds=37
+  { 2459728.50, 69.282336 }, //29 May 2022, UT1-UTC=-0.0983361, Accumulated Leap Seconds=37
+  { 2459729.50, 69.281762 }, //30 May 2022, UT1-UTC=-0.0977616, Accumulated Leap Seconds=37
+  { 2459730.50, 69.280921 }, //31 May 2022, UT1-UTC=-0.0969215, Accumulated Leap Seconds=37
+  { 2459731.50, 69.279895 }, //01 June 2022, UT1-UTC=-0.0958951, Accumulated Leap Seconds=37
+  { 2459732.50, 69.278797 }, //02 June 2022, UT1-UTC=-0.0947972, Accumulated Leap Seconds=37
+  { 2459733.50, 69.277639 }, //03 June 2022, UT1-UTC=-0.0936390, Accumulated Leap Seconds=37
+  { 2459734.50, 69.276584 }, //04 June 2022, UT1-UTC=-0.0925843, Accumulated Leap Seconds=37
+  { 2459735.50, 69.275647 }, //05 June 2022, UT1-UTC=-0.0916470, Accumulated Leap Seconds=37
+  { 2459736.50, 69.274799 }, //06 June 2022, UT1-UTC=-0.0907993, Accumulated Leap Seconds=37
+  { 2459737.50, 69.274146 }, //07 June 2022, UT1-UTC=-0.0901458, Accumulated Leap Seconds=37
+  { 2459738.50, 69.273689 }, //08 June 2022, UT1-UTC=-0.0896892, Accumulated Leap Seconds=37
+  { 2459739.50, 69.273343 }, //09 June 2022, UT1-UTC=-0.0893428, Accumulated Leap Seconds=37
+  { 2459740.50, 69.273096 }, //10 June 2022, UT1-UTC=-0.0890964, Accumulated Leap Seconds=37
+  { 2459741.50, 69.272862 }, //11 June 2022, UT1-UTC=-0.0888622, Accumulated Leap Seconds=37
+  { 2459742.50, 69.272518 }, //12 June 2022, UT1-UTC=-0.0885178, Accumulated Leap Seconds=37
+  { 2459743.50, 69.271942 }, //13 June 2022, UT1-UTC=-0.0879416, Accumulated Leap Seconds=37
+  { 2459744.50, 69.271086 }, //14 June 2022, UT1-UTC=-0.0870864, Accumulated Leap Seconds=37
+  { 2459745.50, 69.269991 }, //15 June 2022, UT1-UTC=-0.0859913, Accumulated Leap Seconds=37
+  { 2459746.50, 69.268739 }, //16 June 2022, UT1-UTC=-0.0847395, Accumulated Leap Seconds=37
+  { 2459747.50, 69.267498 }, //17 June 2022, UT1-UTC=-0.0834976, Accumulated Leap Seconds=37
+  { 2459748.50, 69.266439 }, //18 June 2022, UT1-UTC=-0.0824386, Accumulated Leap Seconds=37
+  { 2459749.50, 69.265600 }, //19 June 2022, UT1-UTC=-0.0815999, Accumulated Leap Seconds=37
+  { 2459750.50, 69.264899 }, //20 June 2022, UT1-UTC=-0.0808990, Accumulated Leap Seconds=37
+  { 2459751.50, 69.264310 }, //21 June 2022, UT1-UTC=-0.0803101, Accumulated Leap Seconds=37
+  { 2459752.50, 69.263752 }, //22 June 2022, UT1-UTC=-0.0797518, Accumulated Leap Seconds=37
+  { 2459753.50, 69.263124 }, //23 June 2022, UT1-UTC=-0.0791238, Accumulated Leap Seconds=37
+  { 2459754.50, 69.262304 }, //24 June 2022, UT1-UTC=-0.0783037, Accumulated Leap Seconds=37
+  { 2459755.50, 69.261346 }, //25 June 2022, UT1-UTC=-0.0773458, Accumulated Leap Seconds=37
+  { 2459756.50, 69.260193 }, //26 June 2022, UT1-UTC=-0.0761929, Accumulated Leap Seconds=37
+  { 2459757.50, 69.258825 }, //27 June 2022, UT1-UTC=-0.0748245, Accumulated Leap Seconds=37
+  { 2459758.50, 69.257364 }, //28 June 2022, UT1-UTC=-0.0733636, Accumulated Leap Seconds=37
+  { 2459759.50, 69.255805 }, //29 June 2022, UT1-UTC=-0.0718046, Accumulated Leap Seconds=37
+  { 2459760.50, 69.254210 }, //30 June 2022, UT1-UTC=-0.0702097, Accumulated Leap Seconds=37
+  { 2459761.50, 69.252659 }, //01 July 2022, UT1-UTC=-0.0686589, Accumulated Leap Seconds=37
+  { 2459762.50, 69.251249 }, //02 July 2022, UT1-UTC=-0.0672487, Accumulated Leap Seconds=37
+  { 2459763.50, 69.249970 }, //03 July 2022, UT1-UTC=-0.0659704, Accumulated Leap Seconds=37
+  { 2459764.50, 69.248935 }, //04 July 2022, UT1-UTC=-0.0649346, Accumulated Leap Seconds=37
+  { 2459765.50, 69.248148 }, //05 July 2022, UT1-UTC=-0.0641485, Accumulated Leap Seconds=37
+  { 2459766.50, 69.247556 }, //06 July 2022, UT1-UTC=-0.0635560, Accumulated Leap Seconds=37
+  { 2459767.50, 69.247052 }, //07 July 2022, UT1-UTC=-0.0630522, Accumulated Leap Seconds=37
+  { 2459768.50, 69.246596 }, //08 July 2022, UT1-UTC=-0.0625958, Accumulated Leap Seconds=37
+  { 2459769.50, 69.246042 }, //09 July 2022, UT1-UTC=-0.0620422, Accumulated Leap Seconds=37
+  { 2459770.50, 69.245306 }, //10 July 2022, UT1-UTC=-0.0613057, Accumulated Leap Seconds=37
+  { 2459771.50, 69.244298 }, //11 July 2022, UT1-UTC=-0.0602983, Accumulated Leap Seconds=37
+  { 2459772.50, 69.243116 }, //12 July 2022, UT1-UTC=-0.0591157, Accumulated Leap Seconds=37
+  { 2459773.50, 69.241831 }, //13 July 2022, UT1-UTC=-0.0578313, Accumulated Leap Seconds=37
+  { 2459774.50, 69.240440 }, //14 July 2022, UT1-UTC=-0.0564398, Accumulated Leap Seconds=37
+  { 2459775.50, 69.239266 }, //15 July 2022, UT1-UTC=-0.0552659, Accumulated Leap Seconds=37
+  { 2459776.50, 69.238285 }, //16 July 2022, UT1-UTC=-0.0542851, Accumulated Leap Seconds=37
+  { 2459777.50, 69.237539 }, //17 July 2022, UT1-UTC=-0.0535386, Accumulated Leap Seconds=37
+  { 2459778.50, 69.236891 }, //18 July 2022, UT1-UTC=-0.0528908, Accumulated Leap Seconds=37
+  { 2459779.50, 69.236313 }, //19 July 2022, UT1-UTC=-0.0523130, Accumulated Leap Seconds=37
+  { 2459780.50, 69.235661 }, //20 July 2022, UT1-UTC=-0.0516611, Accumulated Leap Seconds=37
+  { 2459781.50, 69.234920 }, //21 July 2022, UT1-UTC=-0.0509196, Accumulated Leap Seconds=37
+  { 2459782.50, 69.233993 }, //22 July 2022, UT1-UTC=-0.0499927, Accumulated Leap Seconds=37
+  { 2459783.50, 69.232868 }, //23 July 2022, UT1-UTC=-0.0488680, Accumulated Leap Seconds=37
+  { 2459784.50, 69.231605 }, //24 July 2022, UT1-UTC=-0.0476049, Accumulated Leap Seconds=37
+  { 2459785.50, 69.230211 }, //25 July 2022, UT1-UTC=-0.0462108, Accumulated Leap Seconds=37
+  { 2459786.50, 69.228748 }, //26 July 2022, UT1-UTC=-0.0447478, Accumulated Leap Seconds=37
+  { 2459787.50, 69.227317 }, //27 July 2022, UT1-UTC=-0.0433170, Accumulated Leap Seconds=37
+  { 2459788.50, 69.225879 }, //28 July 2022, UT1-UTC=-0.0418792, Accumulated Leap Seconds=37
+  { 2459789.50, 69.224444 }, //29 July 2022, UT1-UTC=-0.0404440, Accumulated Leap Seconds=37
+  { 2459790.50, 69.223191 }, //30 July 2022, UT1-UTC=-0.0391908, Accumulated Leap Seconds=37
+  { 2459791.50, 69.222198 }, //31 July 2022, UT1-UTC=-0.0381980, Accumulated Leap Seconds=37
+  { 2459792.50, 69.221348 }, //01 August 2022, UT1-UTC=-0.0373483, Accumulated Leap Seconds=37
+  { 2459793.50, 69.220759 }, //02 August 2022, UT1-UTC=-0.0367589, Accumulated Leap Seconds=37
+  { 2459794.50, 69.220258 }, //03 August 2022, UT1-UTC=-0.0362580, Accumulated Leap Seconds=37
+  { 2459795.50, 69.219827 }, //04 August 2022, UT1-UTC=-0.0358269, Accumulated Leap Seconds=37
+  { 2459796.50, 69.219307 }, //05 August 2022, UT1-UTC=-0.0353074, Accumulated Leap Seconds=37
+  { 2459797.50, 69.218753 }, //06 August 2022, UT1-UTC=-0.0347531, Accumulated Leap Seconds=37
+  { 2459798.50, 69.217963 }, //07 August 2022, UT1-UTC=-0.0339632, Accumulated Leap Seconds=37
+  { 2459799.50, 69.216998 }, //08 August 2022, UT1-UTC=-0.0329984, Accumulated Leap Seconds=37
+  { 2459800.50, 69.215902 }, //09 August 2022, UT1-UTC=-0.0319015, Accumulated Leap Seconds=37
+  { 2459801.50, 69.214814 }, //10 August 2022, UT1-UTC=-0.0308142, Accumulated Leap Seconds=37
+  { 2459802.50, 69.213867 }, //11 August 2022, UT1-UTC=-0.0298669, Accumulated Leap Seconds=37
+  { 2459803.50, 69.213137 }, //12 August 2022, UT1-UTC=-0.0291365, Accumulated Leap Seconds=37
+  { 2459804.50, 69.212639 }, //13 August 2022, UT1-UTC=-0.0286395, Accumulated Leap Seconds=37
+  { 2459805.50, 69.212307 }, //14 August 2022, UT1-UTC=-0.0283067, Accumulated Leap Seconds=37
+  { 2459806.50, 69.211996 }, //15 August 2022, UT1-UTC=-0.0279962, Accumulated Leap Seconds=37
+  { 2459807.50, 69.211616 }, //16 August 2022, UT1-UTC=-0.0276156, Accumulated Leap Seconds=37
+  { 2459808.50, 69.211084 }, //17 August 2022, UT1-UTC=-0.0270840, Accumulated Leap Seconds=37
+  { 2459809.50, 69.210369 }, //18 August 2022, UT1-UTC=-0.0263694, Accumulated Leap Seconds=37
+  { 2459810.50, 69.209361 }, //19 August 2022, UT1-UTC=-0.0253613, Accumulated Leap Seconds=37
+  { 2459811.50, 69.208215 }, //20 August 2022, UT1-UTC=-0.0242146, Accumulated Leap Seconds=37
+  { 2459812.50, 69.206818 }, //21 August 2022, UT1-UTC=-0.0228183, Accumulated Leap Seconds=37
+  { 2459813.50, 69.205413 }, //22 August 2022, UT1-UTC=-0.0214130, Accumulated Leap Seconds=37
+  { 2459814.50, 69.204001 }, //23 August 2022, UT1-UTC=-0.0200007, Accumulated Leap Seconds=37
+  { 2459815.50, 69.202713 }, //24 August 2022, UT1-UTC=-0.0187128, Accumulated Leap Seconds=37
+  { 2459816.50, 69.201448 }, //25 August 2022, UT1-UTC=-0.0174483, Accumulated Leap Seconds=37
+  { 2459817.50, 69.200292 }, //26 August 2022, UT1-UTC=-0.0162920, Accumulated Leap Seconds=37
+  { 2459818.50, 69.199354 }, //27 August 2022, UT1-UTC=-0.0153544, Accumulated Leap Seconds=37
+  { 2459819.50, 69.198637 }, //28 August 2022, UT1-UTC=-0.0146370, Accumulated Leap Seconds=37
+  { 2459820.50, 69.198129 }, //29 August 2022, UT1-UTC=-0.0141295, Accumulated Leap Seconds=37
+  { 2459821.50, 69.197796 }, //30 August 2022, UT1-UTC=-0.0137965, Accumulated Leap Seconds=37
+  { 2459822.50, 69.197627 }, //31 August 2022, UT1-UTC=-0.0136267, Accumulated Leap Seconds=37
+  { 2459823.50, 69.197468 }, //01 September 2022, UT1-UTC=-0.0134685, Accumulated Leap Seconds=37
+  { 2459824.50, 69.197249 }, //02 September 2022, UT1-UTC=-0.0132489, Accumulated Leap Seconds=37
+  { 2459825.50, 69.196896 }, //03 September 2022, UT1-UTC=-0.0128962, Accumulated Leap Seconds=37
+  { 2459826.50, 69.196395 }, //04 September 2022, UT1-UTC=-0.0123955, Accumulated Leap Seconds=37
+  { 2459827.50, 69.195721 }, //05 September 2022, UT1-UTC=-0.0117211, Accumulated Leap Seconds=37
+  { 2459828.50, 69.195014 }, //06 September 2022, UT1-UTC=-0.0110140, Accumulated Leap Seconds=37
+  { 2459829.50, 69.194435 }, //07 September 2022, UT1-UTC=-0.0104350, Accumulated Leap Seconds=37
+  { 2459830.50, 69.193962 }, //08 September 2022, UT1-UTC=-0.0099623, Accumulated Leap Seconds=37
+  { 2459831.50, 69.193800 }, //09 September 2022, UT1-UTC=-0.0098005, Accumulated Leap Seconds=37
+  { 2459832.50, 69.193908 }, //10 September 2022, UT1-UTC=-0.0099085, Accumulated Leap Seconds=37
+  { 2459833.50, 69.194209 }, //11 September 2022, UT1-UTC=-0.0102085, Accumulated Leap Seconds=37
+  { 2459834.50, 69.194558 }, //12 September 2022, UT1-UTC=-0.0105579, Accumulated Leap Seconds=37
+  { 2459835.50, 69.194873 }, //13 September 2022, UT1-UTC=-0.0108729, Accumulated Leap Seconds=37
+  { 2459836.50, 69.194991 }, //14 September 2022, UT1-UTC=-0.0109907, Accumulated Leap Seconds=37
+  { 2459837.50, 69.194909 }, //15 September 2022, UT1-UTC=-0.0109090, Accumulated Leap Seconds=37
+  { 2459838.50, 69.194526 }, //16 September 2022, UT1-UTC=-0.0105258, Accumulated Leap Seconds=37
+  { 2459839.50, 69.194004 }, //17 September 2022, UT1-UTC=-0.0100043, Accumulated Leap Seconds=37
+  { 2459840.50, 69.193261 }, //18 September 2022, UT1-UTC=-0.0092607, Accumulated Leap Seconds=37
+  { 2459841.50, 69.192448 }, //19 September 2022, UT1-UTC=-0.0084480, Accumulated Leap Seconds=37
+  { 2459842.50, 69.191574 }, //20 September 2022, UT1-UTC=-0.0075738, Accumulated Leap Seconds=37
+  { 2459843.50, 69.190687 }, //21 September 2022, UT1-UTC=-0.0066870, Accumulated Leap Seconds=37
+  { 2459844.50, 69.189983 }, //22 September 2022, UT1-UTC=-0.0059827, Accumulated Leap Seconds=37
+  { 2459845.50, 69.189447 }, //23 September 2022, UT1-UTC=-0.0054466, Accumulated Leap Seconds=37
+  { 2459846.50, 69.189098 }, //24 September 2022, UT1-UTC=-0.0050975, Accumulated Leap Seconds=37
+  { 2459847.50, 69.188968 }, //25 September 2022, UT1-UTC=-0.0049683, Accumulated Leap Seconds=37
+  { 2459848.50, 69.188965 }, //26 September 2022, UT1-UTC=-0.0049655, Accumulated Leap Seconds=37
+  { 2459849.50, 69.189097 }, //27 September 2022, UT1-UTC=-0.0050974, Accumulated Leap Seconds=37
+  { 2459850.50, 69.189314 }, //28 September 2022, UT1-UTC=-0.0053144, Accumulated Leap Seconds=37
+  { 2459851.50, 69.189398 }, //29 September 2022, UT1-UTC=-0.0053982, Accumulated Leap Seconds=37
+  { 2459852.50, 69.189334 }, //30 September 2022, UT1-UTC=-0.0053336, Accumulated Leap Seconds=37
+  { 2459853.50, 69.189058 }, //01 October 2022, UT1-UTC=-0.0050583, Accumulated Leap Seconds=37
+  { 2459854.50, 69.188569 }, //02 October 2022, UT1-UTC=-0.0045691, Accumulated Leap Seconds=37
+  { 2459855.50, 69.188057 }, //03 October 2022, UT1-UTC=-0.0040573, Accumulated Leap Seconds=37
+  { 2459856.50, 69.187592 }, //04 October 2022, UT1-UTC=-0.0035919, Accumulated Leap Seconds=37
+  { 2459857.50, 69.187230 }, //05 October 2022, UT1-UTC=-0.0032304, Accumulated Leap Seconds=37
+  { 2459858.50, 69.187071 }, //06 October 2022, UT1-UTC=-0.0030710, Accumulated Leap Seconds=37
+  { 2459859.50, 69.187183 }, //07 October 2022, UT1-UTC=-0.0031829, Accumulated Leap Seconds=37
+  { 2459860.50, 69.187543 }, //08 October 2022, UT1-UTC=-0.0035431, Accumulated Leap Seconds=37
+  { 2459861.50, 69.188100 }, //09 October 2022, UT1-UTC=-0.0040999, Accumulated Leap Seconds=37
+  { 2459862.50, 69.188691 }, //10 October 2022, UT1-UTC=-0.0046909, Accumulated Leap Seconds=37
+  { 2459863.50, 69.189196 }, //11 October 2022, UT1-UTC=-0.0051964, Accumulated Leap Seconds=37
+  { 2459864.50, 69.189503 }, //12 October 2022, UT1-UTC=-0.0055025, Accumulated Leap Seconds=37
+  { 2459865.50, 69.189588 }, //13 October 2022, UT1-UTC=-0.0055882, Accumulated Leap Seconds=37
+  { 2459866.50, 69.189435 }, //14 October 2022, UT1-UTC=-0.0054348, Accumulated Leap Seconds=37
+  { 2459867.50, 69.189190 }, //15 October 2022, UT1-UTC=-0.0051902, Accumulated Leap Seconds=37
+  { 2459868.50, 69.188918 }, //16 October 2022, UT1-UTC=-0.0049179, Accumulated Leap Seconds=37
+  { 2459869.50, 69.188651 }, //17 October 2022, UT1-UTC=-0.0046510, Accumulated Leap Seconds=37
+  { 2459870.50, 69.188561 }, //18 October 2022, UT1-UTC=-0.0045607, Accumulated Leap Seconds=37
+  { 2459871.50, 69.188593 }, //19 October 2022, UT1-UTC=-0.0045926, Accumulated Leap Seconds=37
+  { 2459872.50, 69.188777 }, //20 October 2022, UT1-UTC=-0.0047767, Accumulated Leap Seconds=37
+  { 2459873.50, 69.189153 }, //21 October 2022, UT1-UTC=-0.0051528, Accumulated Leap Seconds=37
+  { 2459874.50, 69.189720 }, //22 October 2022, UT1-UTC=-0.0057198, Accumulated Leap Seconds=37
+  { 2459875.50, 69.190512 }, //23 October 2022, UT1-UTC=-0.0065123, Accumulated Leap Seconds=37
+  { 2459876.50, 69.191471 }, //24 October 2022, UT1-UTC=-0.0074710, Accumulated Leap Seconds=37
+  { 2459877.50, 69.192396 }, //25 October 2022, UT1-UTC=-0.0083956, Accumulated Leap Seconds=37
+  { 2459878.50, 69.193246 }, //26 October 2022, UT1-UTC=-0.0092457, Accumulated Leap Seconds=37
+  { 2459879.50, 69.193884 }, //27 October 2022, UT1-UTC=-0.0098836, Accumulated Leap Seconds=37
+  { 2459880.50, 69.194211 }, //28 October 2022, UT1-UTC=-0.0102110, Accumulated Leap Seconds=37
+  { 2459881.50, 69.194332 }, //29 October 2022, UT1-UTC=-0.0103322, Accumulated Leap Seconds=37
+  { 2459882.50, 69.194314 }, //30 October 2022, UT1-UTC=-0.0103138, Accumulated Leap Seconds=37
+  { 2459883.50, 69.194196 }, //31 October 2022, UT1-UTC=-0.0101959, Accumulated Leap Seconds=37
+  { 2459884.50, 69.194193 }, //01 November 2022, UT1-UTC=-0.0101934, Accumulated Leap Seconds=37
+  { 2459885.50, 69.194424 }, //02 November 2022, UT1-UTC=-0.0104236, Accumulated Leap Seconds=37
+  { 2459886.50, 69.194947 }, //03 November 2022, UT1-UTC=-0.0109470, Accumulated Leap Seconds=37
+  { 2459887.50, 69.195805 }, //04 November 2022, UT1-UTC=-0.0118051, Accumulated Leap Seconds=37
+  { 2459888.50, 69.196825 }, //05 November 2022, UT1-UTC=-0.0128251, Accumulated Leap Seconds=37
+  { 2459889.50, 69.197814 }, //06 November 2022, UT1-UTC=-0.0138143, Accumulated Leap Seconds=37
+  { 2459890.50, 69.198732 }, //07 November 2022, UT1-UTC=-0.0147324, Accumulated Leap Seconds=37
+  { 2459891.50, 69.199451 }, //08 November 2022, UT1-UTC=-0.0154511, Accumulated Leap Seconds=37
+  { 2459892.50, 69.199944 }, //09 November 2022, UT1-UTC=-0.0159442, Accumulated Leap Seconds=37
+  { 2459893.50, 69.200252 }, //10 November 2022, UT1-UTC=-0.0162517, Accumulated Leap Seconds=37
+  { 2459894.50, 69.200233 }, //11 November 2022, UT1-UTC=-0.0162332, Accumulated Leap Seconds=37
+  { 2459895.50, 69.200032 }, //12 November 2022, UT1-UTC=-0.0160316, Accumulated Leap Seconds=37
+  { 2459896.50, 69.199789 }, //13 November 2022, UT1-UTC=-0.0157892, Accumulated Leap Seconds=37
+  { 2459897.50, 69.199538 }, //14 November 2022, UT1-UTC=-0.0155378, Accumulated Leap Seconds=37
+  { 2459898.50, 69.199354 }, //15 November 2022, UT1-UTC=-0.0153539, Accumulated Leap Seconds=37
+  { 2459899.50, 69.199321 }, //16 November 2022, UT1-UTC=-0.0153214, Accumulated Leap Seconds=37
+  { 2459900.50, 69.199451 }, //17 November 2022, UT1-UTC=-0.0154506, Accumulated Leap Seconds=37
+  { 2459901.50, 69.199859 }, //18 November 2022, UT1-UTC=-0.0158589, Accumulated Leap Seconds=37
+  { 2459902.50, 69.200414 }, //19 November 2022, UT1-UTC=-0.0164143, Accumulated Leap Seconds=37
+  { 2459903.50, 69.201043 }, //20 November 2022, UT1-UTC=-0.0170428, Accumulated Leap Seconds=37
+  { 2459904.50, 69.201891 }, //21 November 2022, UT1-UTC=-0.0178912, Accumulated Leap Seconds=37
+  { 2459905.50, 69.202667 }, //22 November 2022, UT1-UTC=-0.0186669, Accumulated Leap Seconds=37
+  { 2459906.50, 69.203277 }, //23 November 2022, UT1-UTC=-0.0192766, Accumulated Leap Seconds=37
+  { 2459907.50, 69.203683 }, //24 November 2022, UT1-UTC=-0.0196827, Accumulated Leap Seconds=37
+  { 2459908.50, 69.203811 }, //25 November 2022, UT1-UTC=-0.0198111, Accumulated Leap Seconds=37
+  { 2459909.50, 69.203742 }, //26 November 2022, UT1-UTC=-0.0197418, Accumulated Leap Seconds=37
+  { 2459910.50, 69.203524 }, //27 November 2022, UT1-UTC=-0.0195235, Accumulated Leap Seconds=37
+  { 2459911.50, 69.203300 }, //28 November 2022, UT1-UTC=-0.0192998, Accumulated Leap Seconds=37
+  { 2459912.50, 69.203226 }, //29 November 2022, UT1-UTC=-0.0192255, Accumulated Leap Seconds=37
+  { 2459913.50, 69.203320 }, //30 November 2022, UT1-UTC=-0.0193201, Accumulated Leap Seconds=37
+  { 2459914.50, 69.203590 }, //01 December 2022, UT1-UTC=-0.0195901, Accumulated Leap Seconds=37
+  { 2459915.50, 69.204032 }, //02 December 2022, UT1-UTC=-0.0200318, Accumulated Leap Seconds=37
+  { 2459916.50, 69.204433 }, //03 December 2022, UT1-UTC=-0.0204331, Accumulated Leap Seconds=37
+  { 2459917.50, 69.204820 }, //04 December 2022, UT1-UTC=-0.0208201, Accumulated Leap Seconds=37
+  { 2459918.50, 69.205030 }, //05 December 2022, UT1-UTC=-0.0210300, Accumulated Leap Seconds=37
+  { 2459919.50, 69.205051 }, //06 December 2022, UT1-UTC=-0.0210506, Accumulated Leap Seconds=37
+  { 2459920.50, 69.204855 }, //07 December 2022, UT1-UTC=-0.0208548, Accumulated Leap Seconds=37
+  { 2459921.50, 69.204483 }, //08 December 2022, UT1-UTC=-0.0204831, Accumulated Leap Seconds=37
+  { 2459922.50, 69.203977 }, //09 December 2022, UT1-UTC=-0.0199769, Accumulated Leap Seconds=37
+  { 2459923.50, 69.203367 }, //10 December 2022, UT1-UTC=-0.0193674, Accumulated Leap Seconds=37
+  { 2459924.50, 69.202703 }, //11 December 2022, UT1-UTC=-0.0187029, Accumulated Leap Seconds=37
+  { 2459925.50, 69.202099 }, //12 December 2022, UT1-UTC=-0.0180986, Accumulated Leap Seconds=37
+  { 2459926.50, 69.201642 }, //13 December 2022, UT1-UTC=-0.0176422, Accumulated Leap Seconds=37
+  { 2459927.50, 69.201286 }, //14 December 2022, UT1-UTC=-0.0172863, Accumulated Leap Seconds=37
+  { 2459928.50, 69.201111 }, //15 December 2022, UT1-UTC=-0.0171108, Accumulated Leap Seconds=37
+  { 2459929.50, 69.201086 }, //16 December 2022, UT1-UTC=-0.0170862, Accumulated Leap Seconds=37
+  { 2459930.50, 69.201303 }, //17 December 2022, UT1-UTC=-0.0173035, Accumulated Leap Seconds=37
+  { 2459931.50, 69.201552 }, //18 December 2022, UT1-UTC=-0.0175525, Accumulated Leap Seconds=37
+  { 2459932.50, 69.201792 }, //19 December 2022, UT1-UTC=-0.0177921, Accumulated Leap Seconds=37
+  { 2459933.50, 69.201971 }, //20 December 2022, UT1-UTC=-0.0179712, Accumulated Leap Seconds=37
+  { 2459934.50, 69.202084 }, //21 December 2022, UT1-UTC=-0.0180841, Accumulated Leap Seconds=37
+  { 2459935.50, 69.202099 }, //22 December 2022, UT1-UTC=-0.0180991, Accumulated Leap Seconds=37
+  { 2459936.50, 69.201914 }, //23 December 2022, UT1-UTC=-0.0179138, Accumulated Leap Seconds=37
+  { 2459937.50, 69.201609 }, //24 December 2022, UT1-UTC=-0.0176092, Accumulated Leap Seconds=37
+  { 2459938.50, 69.201369 }, //25 December 2022, UT1-UTC=-0.0173692, Accumulated Leap Seconds=37
+  { 2459939.50, 69.201253 }, //26 December 2022, UT1-UTC=-0.0172531, Accumulated Leap Seconds=37
+  { 2459940.50, 69.201477 }, //27 December 2022, UT1-UTC=-0.0174768, Accumulated Leap Seconds=37
+  { 2459941.50, 69.201921 }, //28 December 2022, UT1-UTC=-0.0179214, Accumulated Leap Seconds=37
+  { 2459942.50, 69.202455 }, //29 December 2022, UT1-UTC=-0.0184549, Accumulated Leap Seconds=37
+  { 2459943.50, 69.203002 }, //30 December 2022, UT1-UTC=-0.0190022, Accumulated Leap Seconds=37
+  { 2459944.50, 69.203489 }, //31 December 2022, UT1-UTC=-0.0194890, Accumulated Leap Seconds=37
+  { 2459945.50, 69.203868 }, //01 January 2023, UT1-UTC=-0.0198682, Accumulated Leap Seconds=37
+  { 2459946.50, 69.203933 }, //02 January 2023, UT1-UTC=-0.0199331, Accumulated Leap Seconds=37
+  { 2459947.50, 69.203853 }, //03 January 2023, UT1-UTC=-0.0198530, Accumulated Leap Seconds=37
+  { 2459948.50, 69.203510 }, //04 January 2023, UT1-UTC=-0.0195102, Accumulated Leap Seconds=37
+  { 2459949.50, 69.203034 }, //05 January 2023, UT1-UTC=-0.0190344, Accumulated Leap Seconds=37
+  { 2459950.50, 69.202526 }, //06 January 2023, UT1-UTC=-0.0185256, Accumulated Leap Seconds=37
+  { 2459951.50, 69.201984 }, //07 January 2023, UT1-UTC=-0.0179842, Accumulated Leap Seconds=37
+  { 2459952.50, 69.201495 }, //08 January 2023, UT1-UTC=-0.0174954, Accumulated Leap Seconds=37
+  { 2459953.50, 69.201133 }, //09 January 2023, UT1-UTC=-0.0171331, Accumulated Leap Seconds=37
+  { 2459954.50, 69.200964 }, //10 January 2023, UT1-UTC=-0.0169645, Accumulated Leap Seconds=37
+  { 2459955.50, 69.200952 }, //11 January 2023, UT1-UTC=-0.0169516, Accumulated Leap Seconds=37
+  { 2459956.50, 69.201084 }, //12 January 2023, UT1-UTC=-0.0170839, Accumulated Leap Seconds=37
+  { 2459957.50, 69.201213 }, //13 January 2023, UT1-UTC=-0.0172129, Accumulated Leap Seconds=37
+  { 2459958.50, 69.201391 }, //14 January 2023, UT1-UTC=-0.0173915, Accumulated Leap Seconds=37
+  { 2459959.50, 69.201549 }, //15 January 2023, UT1-UTC=-0.0175491, Accumulated Leap Seconds=37
+  { 2459960.50, 69.201714 }, //16 January 2023, UT1-UTC=-0.0177137, Accumulated Leap Seconds=37
+  { 2459961.50, 69.201750 }, //17 January 2023, UT1-UTC=-0.0177502, Accumulated Leap Seconds=37
+  { 2459962.50, 69.201566 }, //18 January 2023, UT1-UTC=-0.0175661, Accumulated Leap Seconds=37
+  { 2459963.50, 69.201181 }, //19 January 2023, UT1-UTC=-0.0171811, Accumulated Leap Seconds=37
+  { 2459964.50, 69.200761 }, //20 January 2023, UT1-UTC=-0.0167614, Accumulated Leap Seconds=37
+  { 2459965.50, 69.200180 }, //21 January 2023, UT1-UTC=-0.0161801, Accumulated Leap Seconds=37
+  { 2459966.50, 69.199633 }, //22 January 2023, UT1-UTC=-0.0156326, Accumulated Leap Seconds=37
+  { 2459967.50, 69.199284 }, //23 January 2023, UT1-UTC=-0.0152837, Accumulated Leap Seconds=37
+  { 2459968.50, 69.199200 }, //24 January 2023, UT1-UTC=-0.0152003, Accumulated Leap Seconds=37
+  { 2459969.50, 69.199414 }, //25 January 2023, UT1-UTC=-0.0154144, Accumulated Leap Seconds=37
+  { 2459970.50, 69.199701 }, //26 January 2023, UT1-UTC=-0.0157010, Accumulated Leap Seconds=37
+  { 2459971.50, 69.199891 }, //27 January 2023, UT1-UTC=-0.0158913, Accumulated Leap Seconds=37
+  { 2459972.50, 69.199996 }, //28 January 2023, UT1-UTC=-0.0159956, Accumulated Leap Seconds=37
+  { 2459973.50, 69.199889 }, //29 January 2023, UT1-UTC=-0.0158886, Accumulated Leap Seconds=37
+  { 2459974.50, 69.199660 }, //30 January 2023, UT1-UTC=-0.0156599, Accumulated Leap Seconds=37
+  { 2459975.50, 69.199233 }, //31 January 2023, UT1-UTC=-0.0152327, Accumulated Leap Seconds=37
+  { 2459976.50, 69.198626 }, //01 February 2023, UT1-UTC=-0.0146257, Accumulated Leap Seconds=37
+  { 2459977.50, 69.197910 }, //02 February 2023, UT1-UTC=-0.0139102, Accumulated Leap Seconds=37
+  { 2459978.50, 69.197128 }, //03 February 2023, UT1-UTC=-0.0131284, Accumulated Leap Seconds=37
+  { 2459979.50, 69.196397 }, //04 February 2023, UT1-UTC=-0.0123974, Accumulated Leap Seconds=37
+  { 2459980.50, 69.195881 }, //05 February 2023, UT1-UTC=-0.0118811, Accumulated Leap Seconds=37
+  { 2459981.50, 69.195506 }, //06 February 2023, UT1-UTC=-0.0115057, Accumulated Leap Seconds=37
+  { 2459982.50, 69.195279 }, //07 February 2023, UT1-UTC=-0.0112791, Accumulated Leap Seconds=37
+  { 2459983.50, 69.195189 }, //08 February 2023, UT1-UTC=-0.0111890, Accumulated Leap Seconds=37
+  { 2459984.50, 69.195237 }, //09 February 2023, UT1-UTC=-0.0112366, Accumulated Leap Seconds=37
+  { 2459985.50, 69.195457 }, //10 February 2023, UT1-UTC=-0.0114572, Accumulated Leap Seconds=37
+  { 2459986.50, 69.195801 }, //11 February 2023, UT1-UTC=-0.0118011, Accumulated Leap Seconds=37
+  { 2459987.50, 69.196134 }, //12 February 2023, UT1-UTC=-0.0121337, Accumulated Leap Seconds=37
+  { 2459988.50, 69.196406 }, //13 February 2023, UT1-UTC=-0.0124063, Accumulated Leap Seconds=37
+  { 2459989.50, 69.196463 }, //14 February 2023, UT1-UTC=-0.0124630, Accumulated Leap Seconds=37
+  { 2459990.50, 69.196340 }, //15 February 2023, UT1-UTC=-0.0123404, Accumulated Leap Seconds=37
+  { 2459991.50, 69.196057 }, //16 February 2023, UT1-UTC=-0.0120575, Accumulated Leap Seconds=37
+  { 2459992.50, 69.195687 }, //17 February 2023, UT1-UTC=-0.0116874, Accumulated Leap Seconds=37
+  { 2459993.50, 69.195357 }, //18 February 2023, UT1-UTC=-0.0113574, Accumulated Leap Seconds=37
+  { 2459994.50, 69.195318 }, //19 February 2023, UT1-UTC=-0.0113179, Accumulated Leap Seconds=37
+  { 2459995.50, 69.195576 }, //20 February 2023, UT1-UTC=-0.0115756, Accumulated Leap Seconds=37
+  { 2459996.50, 69.196153 }, //21 February 2023, UT1-UTC=-0.0121528, Accumulated Leap Seconds=37
+  { 2459997.50, 69.196955 }, //22 February 2023, UT1-UTC=-0.0129547, Accumulated Leap Seconds=37
+  { 2459998.50, 69.197730 }, //23 February 2023, UT1-UTC=-0.0137296, Accumulated Leap Seconds=37
+  { 2459999.50, 69.198500 }, //24 February 2023, UT1-UTC=-0.0145001, Accumulated Leap Seconds=37
+  { 2460000.50, 69.199147 }, //25 February 2023, UT1-UTC=-0.0151470, Accumulated Leap Seconds=37
+  { 2460001.50, 69.199560 }, //26 February 2023, UT1-UTC=-0.0155598, Accumulated Leap Seconds=37
+  { 2460002.50, 69.199652 }, //27 February 2023, UT1-UTC=-0.0156520, Accumulated Leap Seconds=37
+  { 2460003.50, 69.199507 }, //28 February 2023, UT1-UTC=-0.0155073, Accumulated Leap Seconds=37
+  { 2460004.50, 69.199285 }, //01 March 2023, UT1-UTC=-0.0152853, Accumulated Leap Seconds=37
+  { 2460005.50, 69.199115 }, //02 March 2023, UT1-UTC=-0.0151155, Accumulated Leap Seconds=37
+  { 2460006.50, 69.198853 }, //03 March 2023, UT1-UTC=-0.0148525, Accumulated Leap Seconds=37
+  { 2460007.50, 69.198688 }, //04 March 2023, UT1-UTC=-0.0146877, Accumulated Leap Seconds=37
+  { 2460008.50, 69.198676 }, //05 March 2023, UT1-UTC=-0.0146756, Accumulated Leap Seconds=37
+  { 2460009.50, 69.198926 }, //06 March 2023, UT1-UTC=-0.0149259, Accumulated Leap Seconds=37
+  { 2460010.50, 69.199373 }, //07 March 2023, UT1-UTC=-0.0153731, Accumulated Leap Seconds=37
+  { 2460011.50, 69.200010 }, //08 March 2023, UT1-UTC=-0.0160102, Accumulated Leap Seconds=37
+  { 2460012.50, 69.200780 }, //09 March 2023, UT1-UTC=-0.0167801, Accumulated Leap Seconds=37
+  { 2460013.50, 69.201621 }, //10 March 2023, UT1-UTC=-0.0176210, Accumulated Leap Seconds=37
+  { 2460014.50, 69.202407 }, //11 March 2023, UT1-UTC=-0.0184072, Accumulated Leap Seconds=37
+  { 2460015.50, 69.203096 }, //12 March 2023, UT1-UTC=-0.0190960, Accumulated Leap Seconds=37
+  { 2460016.50, 69.203603 }, //13 March 2023, UT1-UTC=-0.0196027, Accumulated Leap Seconds=37
+  { 2460017.50, 69.203905 }, //14 March 2023, UT1-UTC=-0.0199052, Accumulated Leap Seconds=37
+  { 2460018.50, 69.204120 }, //15 March 2023, UT1-UTC=-0.0201196, Accumulated Leap Seconds=37
+  { 2460019.50, 69.204076 }, //16 March 2023, UT1-UTC=-0.0200763, Accumulated Leap Seconds=37
+  { 2460020.50, 69.204034 }, //17 March 2023, UT1-UTC=-0.0200343, Accumulated Leap Seconds=37
+  { 2460021.50, 69.204124 }, //18 March 2023, UT1-UTC=-0.0201240, Accumulated Leap Seconds=37
+  { 2460022.50, 69.204489 }, //19 March 2023, UT1-UTC=-0.0204889, Accumulated Leap Seconds=37
+  { 2460023.50, 69.205155 }, //20 March 2023, UT1-UTC=-0.0211554, Accumulated Leap Seconds=37
+  { 2460024.50, 69.206002 }, //21 March 2023, UT1-UTC=-0.0220019, Accumulated Leap Seconds=37
+  { 2460025.50, 69.206976 }, //22 March 2023, UT1-UTC=-0.0229764, Accumulated Leap Seconds=37
+  { 2460026.50, 69.207890 }, //23 March 2023, UT1-UTC=-0.0238902, Accumulated Leap Seconds=37
+  { 2460027.50, 69.208680 }, //24 March 2023, UT1-UTC=-0.0246804, Accumulated Leap Seconds=37
+  { 2460028.50, 69.209231 }, //25 March 2023, UT1-UTC=-0.0252312, Accumulated Leap Seconds=37
+  { 2460029.50, 69.209440 }, //26 March 2023, UT1-UTC=-0.0254402, Accumulated Leap Seconds=37
+  { 2460030.50, 69.209381 }, //27 March 2023, UT1-UTC=-0.0253812, Accumulated Leap Seconds=37
+  { 2460031.50, 69.209194 }, //28 March 2023, UT1-UTC=-0.0251942, Accumulated Leap Seconds=37
+  { 2460032.50, 69.208876 }, //29 March 2023, UT1-UTC=-0.0248756, Accumulated Leap Seconds=37
+  { 2460033.50, 69.208603 }, //30 March 2023, UT1-UTC=-0.0246029, Accumulated Leap Seconds=37
+  { 2460034.50, 69.208406 }, //31 March 2023, UT1-UTC=-0.0244064, Accumulated Leap Seconds=37
+  { 2460035.50, 69.208356 }, //01 April 2023, UT1-UTC=-0.0243562, Accumulated Leap Seconds=37
+  { 2460036.50, 69.208459 }, //02 April 2023, UT1-UTC=-0.0244586, Accumulated Leap Seconds=37
+  { 2460037.50, 69.208765 }, //03 April 2023, UT1-UTC=-0.0247645, Accumulated Leap Seconds=37
+  { 2460038.50, 69.209225 }, //04 April 2023, UT1-UTC=-0.0252246, Accumulated Leap Seconds=37
+  { 2460039.50, 69.209846 }, //05 April 2023, UT1-UTC=-0.0258463, Accumulated Leap Seconds=37
+  { 2460040.50, 69.210528 }, //06 April 2023, UT1-UTC=-0.0265279, Accumulated Leap Seconds=37
+  { 2460041.50, 69.211222 }, //07 April 2023, UT1-UTC=-0.0272224, Accumulated Leap Seconds=37
+  { 2460042.50, 69.211876 }, //08 April 2023, UT1-UTC=-0.0278761, Accumulated Leap Seconds=37
+  { 2460043.50, 69.212424 }, //09 April 2023, UT1-UTC=-0.0284239, Accumulated Leap Seconds=37
+  { 2460044.50, 69.212828 }, //10 April 2023, UT1-UTC=-0.0288276, Accumulated Leap Seconds=37
+  { 2460045.50, 69.213027 }, //11 April 2023, UT1-UTC=-0.0290272, Accumulated Leap Seconds=37
+  { 2460046.50, 69.213034 }, //12 April 2023, UT1-UTC=-0.0290338, Accumulated Leap Seconds=37
+  { 2460047.50, 69.212987 }, //13 April 2023, UT1-UTC=-0.0289872, Accumulated Leap Seconds=37
+  { 2460048.50, 69.213001 }, //14 April 2023, UT1-UTC=-0.0290013, Accumulated Leap Seconds=37
+  { 2460049.50, 69.213251 }, //15 April 2023, UT1-UTC=-0.0292515, Accumulated Leap Seconds=37
+  { 2460050.50, 69.213761 }, //16 April 2023, UT1-UTC=-0.0297608, Accumulated Leap Seconds=37
+  { 2460051.50, 69.214628 }, //17 April 2023, UT1-UTC=-0.0306277, Accumulated Leap Seconds=37
+  { 2460052.50, 69.215600 }, //18 April 2023, UT1-UTC=-0.0316004, Accumulated Leap Seconds=37
+  { 2460053.50, 69.216568 }, //19 April 2023, UT1-UTC=-0.0325682, Accumulated Leap Seconds=37
+  { 2460054.50, 69.217357 }, //20 April 2023, UT1-UTC=-0.0333569, Accumulated Leap Seconds=37
+  { 2460055.50, 69.217959 }, //21 April 2023, UT1-UTC=-0.0339589, Accumulated Leap Seconds=37
+  { 2460056.50, 69.218265 }, //22 April 2023, UT1-UTC=-0.0342654, Accumulated Leap Seconds=37
+  { 2460057.50, 69.218379 }, //23 April 2023, UT1-UTC=-0.0343794, Accumulated Leap Seconds=37
+  { 2460058.50, 69.218272 }, //24 April 2023, UT1-UTC=-0.0342718, Accumulated Leap Seconds=37
+  { 2460059.50, 69.218064 }, //25 April 2023, UT1-UTC=-0.0340645, Accumulated Leap Seconds=37
+  { 2460060.50, 69.217828 }, //26 April 2023, UT1-UTC=-0.0338276, Accumulated Leap Seconds=37
+  { 2460061.50, 69.217624 }, //27 April 2023, UT1-UTC=-0.0336239, Accumulated Leap Seconds=37
+  { 2460062.50, 69.217493 }, //28 April 2023, UT1-UTC=-0.0334926, Accumulated Leap Seconds=37
+  { 2460063.50, 69.217547 }, //29 April 2023, UT1-UTC=-0.0335471, Accumulated Leap Seconds=37
+  { 2460064.50, 69.217798 }, //30 April 2023, UT1-UTC=-0.0337980, Accumulated Leap Seconds=37
+  { 2460065.50, 69.218261 }, //01 May 2023, UT1-UTC=-0.0342607, Accumulated Leap Seconds=37
+  { 2460066.50, 69.218853 }, //02 May 2023, UT1-UTC=-0.0348528, Accumulated Leap Seconds=37
+  { 2460067.50, 69.219457 }, //03 May 2023, UT1-UTC=-0.0354571, Accumulated Leap Seconds=37
+  { 2460068.50, 69.220146 }, //04 May 2023, UT1-UTC=-0.0361458, Accumulated Leap Seconds=37
+  { 2460069.50, 69.220814 }, //05 May 2023, UT1-UTC=-0.0368137, Accumulated Leap Seconds=37
+  { 2460070.50, 69.221334 }, //06 May 2023, UT1-UTC=-0.0373337, Accumulated Leap Seconds=37
+  { 2460071.50, 69.221777 }, //07 May 2023, UT1-UTC=-0.0377772, Accumulated Leap Seconds=37
+  { 2460072.50, 69.221948 }, //08 May 2023, UT1-UTC=-0.0379479, Accumulated Leap Seconds=37
+  { 2460073.50, 69.222083 }, //09 May 2023, UT1-UTC=-0.0380827, Accumulated Leap Seconds=37
+  { 2460074.50, 69.222142 }, //10 May 2023, UT1-UTC=-0.0381417, Accumulated Leap Seconds=37
+  { 2460075.50, 69.222366 }, //11 May 2023, UT1-UTC=-0.0383659, Accumulated Leap Seconds=37
+  { 2460076.50, 69.222839 }, //12 May 2023, UT1-UTC=-0.0388389, Accumulated Leap Seconds=37
+  { 2460077.50, 69.223537 }, //13 May 2023, UT1-UTC=-0.0395370, Accumulated Leap Seconds=37
+  { 2460078.50, 69.224522 }, //14 May 2023, UT1-UTC=-0.0405224, Accumulated Leap Seconds=37
+  { 2460079.50, 69.225786 }, //15 May 2023, UT1-UTC=-0.0417858, Accumulated Leap Seconds=37
+  { 2460080.50, 69.227101 }, //16 May 2023, UT1-UTC=-0.0431008, Accumulated Leap Seconds=37
+  { 2460081.50, 69.228312 }, //17 May 2023, UT1-UTC=-0.0443123, Accumulated Leap Seconds=37
+  { 2460082.50, 69.229276 }, //18 May 2023, UT1-UTC=-0.0452763, Accumulated Leap Seconds=37
+  { 2460083.50, 69.229953 }, //19 May 2023, UT1-UTC=-0.0459527, Accumulated Leap Seconds=37
+  { 2460084.50, 69.230278 }, //20 May 2023, UT1-UTC=-0.0462785, Accumulated Leap Seconds=37
+  { 2460085.50, 69.230389 }, //21 May 2023, UT1-UTC=-0.0463887, Accumulated Leap Seconds=37
+  { 2460086.50, 69.230236 }, //22 May 2023, UT1-UTC=-0.0462362, Accumulated Leap Seconds=37
+  { 2460087.50, 69.229975 }, //23 May 2023, UT1-UTC=-0.0459753, Accumulated Leap Seconds=37
+  { 2460088.50, 69.229671 }, //24 May 2023, UT1-UTC=-0.0456713, Accumulated Leap Seconds=37
+  { 2460089.50, 69.229354 }, //25 May 2023, UT1-UTC=-0.0453536, Accumulated Leap Seconds=37
+  { 2460090.50, 69.229086 }, //26 May 2023, UT1-UTC=-0.0450865, Accumulated Leap Seconds=37
+  { 2460091.50, 69.228941 }, //27 May 2023, UT1-UTC=-0.0449415, Accumulated Leap Seconds=37
+  { 2460092.50, 69.228995 }, //28 May 2023, UT1-UTC=-0.0449951, Accumulated Leap Seconds=37
+  { 2460093.50, 69.229174 }, //29 May 2023, UT1-UTC=-0.0451735, Accumulated Leap Seconds=37
+  { 2460094.50, 69.229441 }, //30 May 2023, UT1-UTC=-0.0454412, Accumulated Leap Seconds=37
+  { 2460095.50, 69.229772 }, //31 May 2023, UT1-UTC=-0.0457725, Accumulated Leap Seconds=37
+  { 2460096.50, 69.230022 }, //01 June 2023, UT1-UTC=-0.0460216, Accumulated Leap Seconds=37
+  { 2460097.50, 69.230194 }, //02 June 2023, UT1-UTC=-0.0461939, Accumulated Leap Seconds=37
+  { 2460098.50, 69.230171 }, //03 June 2023, UT1-UTC=-0.0461712, Accumulated Leap Seconds=37
+  { 2460099.50, 69.229931 }, //04 June 2023, UT1-UTC=-0.0459314, Accumulated Leap Seconds=37
+  { 2460100.50, 69.229438 }, //05 June 2023, UT1-UTC=-0.0454375, Accumulated Leap Seconds=37
+  { 2460101.50, 69.228907 }, //06 June 2023, UT1-UTC=-0.0449068, Accumulated Leap Seconds=37
+  { 2460102.50, 69.228428 }, //07 June 2023, UT1-UTC=-0.0444282, Accumulated Leap Seconds=37
+  { 2460103.50, 69.228058 }, //08 June 2023, UT1-UTC=-0.0440579, Accumulated Leap Seconds=37
+  { 2460104.50, 69.227938 }, //09 June 2023, UT1-UTC=-0.0439377, Accumulated Leap Seconds=37
+  { 2460105.50, 69.228015 }, //10 June 2023, UT1-UTC=-0.0440155, Accumulated Leap Seconds=37
+  { 2460106.50, 69.228319 }, //11 June 2023, UT1-UTC=-0.0443185, Accumulated Leap Seconds=37
+  { 2460107.50, 69.228586 }, //12 June 2023, UT1-UTC=-0.0445858, Accumulated Leap Seconds=37
+  { 2460108.50, 69.228786 }, //13 June 2023, UT1-UTC=-0.0447864, Accumulated Leap Seconds=37
+  { 2460109.50, 69.228824 }, //14 June 2023, UT1-UTC=-0.0448237, Accumulated Leap Seconds=37
+  { 2460110.50, 69.228657 }, //15 June 2023, UT1-UTC=-0.0446568, Accumulated Leap Seconds=37
+  { 2460111.50, 69.228256 }, //16 June 2023, UT1-UTC=-0.0442558, Accumulated Leap Seconds=37
+  { 2460112.50, 69.227579 }, //17 June 2023, UT1-UTC=-0.0435792, Accumulated Leap Seconds=37
+  { 2460113.50, 69.226797 }, //18 June 2023, UT1-UTC=-0.0427973, Accumulated Leap Seconds=37
+  { 2460114.50, 69.225977 }, //19 June 2023, UT1-UTC=-0.0419766, Accumulated Leap Seconds=37
+  { 2460115.50, 69.225148 }, //20 June 2023, UT1-UTC=-0.0411476, Accumulated Leap Seconds=37
+  { 2460116.50, 69.224344 }, //21 June 2023, UT1-UTC=-0.0403442, Accumulated Leap Seconds=37
+  { 2460117.50, 69.223597 }, //22 June 2023, UT1-UTC=-0.0395966, Accumulated Leap Seconds=37
+  { 2460118.50, 69.222977 }, //23 June 2023, UT1-UTC=-0.0389775, Accumulated Leap Seconds=37
+  { 2460119.50, 69.222445 }, //24 June 2023, UT1-UTC=-0.0384454, Accumulated Leap Seconds=37
+  { 2460120.50, 69.222085 }, //25 June 2023, UT1-UTC=-0.0380847, Accumulated Leap Seconds=37
+  { 2460121.50, 69.221752 }, //26 June 2023, UT1-UTC=-0.0377517, Accumulated Leap Seconds=37
+  { 2460122.50, 69.221496 }, //27 June 2023, UT1-UTC=-0.0374962, Accumulated Leap Seconds=37
+  { 2460123.50, 69.221267 }, //28 June 2023, UT1-UTC=-0.0372669, Accumulated Leap Seconds=37
+  { 2460124.50, 69.221021 }, //29 June 2023, UT1-UTC=-0.0370206, Accumulated Leap Seconds=37
+  { 2460125.50, 69.220652 }, //30 June 2023, UT1-UTC=-0.0366520, Accumulated Leap Seconds=37
+  { 2460126.50, 69.220142 }, //01 July 2023, UT1-UTC=-0.0361418, Accumulated Leap Seconds=37
+  { 2460127.50, 69.219410 }, //02 July 2023, UT1-UTC=-0.0354103, Accumulated Leap Seconds=37
+  { 2460128.50, 69.218461 }, //03 July 2023, UT1-UTC=-0.0344606, Accumulated Leap Seconds=37
+  { 2460129.50, 69.217490 }, //04 July 2023, UT1-UTC=-0.0334896, Accumulated Leap Seconds=37
+  { 2460130.50, 69.216609 }, //05 July 2023, UT1-UTC=-0.0326093, Accumulated Leap Seconds=37
+  { 2460131.50, 69.215871 }, //06 July 2023, UT1-UTC=-0.0318706, Accumulated Leap Seconds=37
+  { 2460132.50, 69.215418 }, //07 July 2023, UT1-UTC=-0.0314185, Accumulated Leap Seconds=37
+  { 2460133.50, 69.215159 }, //08 July 2023, UT1-UTC=-0.0311586, Accumulated Leap Seconds=37
+  { 2460134.50, 69.214968 }, //09 July 2023, UT1-UTC=-0.0309682, Accumulated Leap Seconds=37
+  { 2460135.50, 69.214680 }, //10 July 2023, UT1-UTC=-0.0306799, Accumulated Leap Seconds=37
+  { 2460136.50, 69.214305 }, //11 July 2023, UT1-UTC=-0.0303052, Accumulated Leap Seconds=37
+  { 2460137.50, 69.213712 }, //12 July 2023, UT1-UTC=-0.0297122, Accumulated Leap Seconds=37
+  { 2460138.50, 69.212942 }, //13 July 2023, UT1-UTC=-0.0289416, Accumulated Leap Seconds=37
+  { 2460139.50, 69.211802 }, //14 July 2023, UT1-UTC=-0.0278018, Accumulated Leap Seconds=37
+  { 2460140.50, 69.210611 }, //15 July 2023, UT1-UTC=-0.0266109, Accumulated Leap Seconds=37
+  { 2460141.50, 69.209346 }, //16 July 2023, UT1-UTC=-0.0253465, Accumulated Leap Seconds=37
+  { 2460142.50, 69.208033 }, //17 July 2023, UT1-UTC=-0.0240328, Accumulated Leap Seconds=37
+  { 2460143.50, 69.206850 }, //18 July 2023, UT1-UTC=-0.0228499, Accumulated Leap Seconds=37
+  { 2460144.50, 69.205804 }, //19 July 2023, UT1-UTC=-0.0218042, Accumulated Leap Seconds=37
+  { 2460145.50, 69.204973 }, //20 July 2023, UT1-UTC=-0.0209728, Accumulated Leap Seconds=37
+  { 2460146.50, 69.204426 }, //21 July 2023, UT1-UTC=-0.0204258, Accumulated Leap Seconds=37
+  { 2460147.50, 69.204029 }, //22 July 2023, UT1-UTC=-0.0200288, Accumulated Leap Seconds=37
+  { 2460148.50, 69.203768 }, //23 July 2023, UT1-UTC=-0.0197679, Accumulated Leap Seconds=37
+  { 2460149.50, 69.203587 }, //24 July 2023, UT1-UTC=-0.0195874, Accumulated Leap Seconds=37
+  { 2460150.50, 69.203368 }, //25 July 2023, UT1-UTC=-0.0193676, Accumulated Leap Seconds=37
+  { 2460151.50, 69.203105 }, //26 July 2023, UT1-UTC=-0.0191049, Accumulated Leap Seconds=37
+  { 2460152.50, 69.202732 }, //27 July 2023, UT1-UTC=-0.0187321, Accumulated Leap Seconds=37
+  { 2460153.50, 69.202146 }, //28 July 2023, UT1-UTC=-0.0181456, Accumulated Leap Seconds=37
+  { 2460154.50, 69.201382 }, //29 July 2023, UT1-UTC=-0.0173825, Accumulated Leap Seconds=37
+  { 2460155.50, 69.200467 }, //30 July 2023, UT1-UTC=-0.0164666, Accumulated Leap Seconds=37
+  { 2460156.50, 69.199568 }, //31 July 2023, UT1-UTC=-0.0155675, Accumulated Leap Seconds=37
+  { 2460157.50, 69.198787 }, //01 August 2023, UT1-UTC=-0.0147873, Accumulated Leap Seconds=37
+  { 2460158.50, 69.198199 }, //02 August 2023, UT1-UTC=-0.0141988, Accumulated Leap Seconds=37
+  { 2460159.50, 69.197893 }, //03 August 2023, UT1-UTC=-0.0138935, Accumulated Leap Seconds=37
+  { 2460160.50, 69.197873 }, //04 August 2023, UT1-UTC=-0.0138734, Accumulated Leap Seconds=37
+  { 2460161.50, 69.198031 }, //05 August 2023, UT1-UTC=-0.0140306, Accumulated Leap Seconds=37
+  { 2460162.50, 69.198214 }, //06 August 2023, UT1-UTC=-0.0142145, Accumulated Leap Seconds=37
+  { 2460163.50, 69.198184 }, //07 August 2023, UT1-UTC=-0.0141840, Accumulated Leap Seconds=37
+  { 2460164.50, 69.197916 }, //08 August 2023, UT1-UTC=-0.0139156, Accumulated Leap Seconds=37
+  { 2460165.50, 69.197447 }, //09 August 2023, UT1-UTC=-0.0134473, Accumulated Leap Seconds=37
+  { 2460166.50, 69.196705 }, //10 August 2023, UT1-UTC=-0.0127055, Accumulated Leap Seconds=37
+  { 2460167.50, 69.195719 }, //11 August 2023, UT1-UTC=-0.0117195, Accumulated Leap Seconds=37
+  { 2460168.50, 69.194555 }, //12 August 2023, UT1-UTC=-0.0105551, Accumulated Leap Seconds=37
+  { 2460169.50, 69.193358 }, //13 August 2023, UT1-UTC=-0.0093577, Accumulated Leap Seconds=37
+  { 2460170.50, 69.192222 }, //14 August 2023, UT1-UTC=-0.0082219, Accumulated Leap Seconds=37
+  { 2460171.50, 69.191151 }, //15 August 2023, UT1-UTC=-0.0071510, Accumulated Leap Seconds=37
+  { 2460172.50, 69.190254 }, //16 August 2023, UT1-UTC=-0.0062540, Accumulated Leap Seconds=37
+  { 2460173.50, 69.189553 }, //17 August 2023, UT1-UTC=-0.0055530, Accumulated Leap Seconds=37
+  { 2460174.50, 69.189001 }, //18 August 2023, UT1-UTC=-0.0050012, Accumulated Leap Seconds=37
+  { 2460175.50, 69.188604 }, //19 August 2023, UT1-UTC=-0.0046041, Accumulated Leap Seconds=37
+  { 2460176.50, 69.188250 }, //20 August 2023, UT1-UTC=-0.0042496, Accumulated Leap Seconds=37
+  { 2460177.50, 69.187835 }, //21 August 2023, UT1-UTC=-0.0038346, Accumulated Leap Seconds=37
+  { 2460178.50, 69.187359 }, //22 August 2023, UT1-UTC=-0.0033591, Accumulated Leap Seconds=37
+  { 2460179.50, 69.186817 }, //23 August 2023, UT1-UTC=-0.0028166, Accumulated Leap Seconds=37
+  { 2460180.50, 69.186133 }, //24 August 2023, UT1-UTC=-0.0021335, Accumulated Leap Seconds=37
+  { 2460181.50, 69.185258 }, //25 August 2023, UT1-UTC=-0.0012577, Accumulated Leap Seconds=37
+  { 2460182.50, 69.184252 }, //26 August 2023, UT1-UTC=-0.0002515, Accumulated Leap Seconds=37
+  { 2460183.50, 69.183226 }, //27 August 2023, UT1-UTC= 0.0007736, Accumulated Leap Seconds=37
+  { 2460184.50, 69.182287 }, //28 August 2023, UT1-UTC= 0.0017132, Accumulated Leap Seconds=37
+  { 2460185.50, 69.181539 }, //29 August 2023, UT1-UTC= 0.0024615, Accumulated Leap Seconds=37
+  { 2460186.50, 69.181146 }, //30 August 2023, UT1-UTC= 0.0028542, Accumulated Leap Seconds=37
+  { 2460187.50, 69.181174 }, //31 August 2023, UT1-UTC= 0.0028256, Accumulated Leap Seconds=37
+  { 2460188.50, 69.181414 }, //01 September 2023, UT1-UTC= 0.0025857, Accumulated Leap Seconds=37
+  { 2460189.50, 69.181825 }, //02 September 2023, UT1-UTC= 0.0021748, Accumulated Leap Seconds=37
+  { 2460190.50, 69.182117 }, //03 September 2023, UT1-UTC= 0.0018834, Accumulated Leap Seconds=37
+  { 2460191.50, 69.182210 }, //04 September 2023, UT1-UTC= 0.0017903, Accumulated Leap Seconds=37
+  { 2460192.50, 69.181954 }, //05 September 2023, UT1-UTC= 0.0020459, Accumulated Leap Seconds=37
+  { 2460193.50, 69.181323 }, //06 September 2023, UT1-UTC= 0.0026768, Accumulated Leap Seconds=37
+  { 2460194.50, 69.180535 }, //07 September 2023, UT1-UTC= 0.0034649, Accumulated Leap Seconds=37
+  { 2460195.50, 69.179617 }, //08 September 2023, UT1-UTC= 0.0043828, Accumulated Leap Seconds=37
+  { 2460196.50, 69.178641 }, //09 September 2023, UT1-UTC= 0.0053595, Accumulated Leap Seconds=37
+  { 2460197.50, 69.177665 }, //10 September 2023, UT1-UTC= 0.0063350, Accumulated Leap Seconds=37
+  { 2460198.50, 69.176755 }, //11 September 2023, UT1-UTC= 0.0072445, Accumulated Leap Seconds=37
+  { 2460199.50, 69.176034 }, //12 September 2023, UT1-UTC= 0.0079658, Accumulated Leap Seconds=37
+  { 2460200.50, 69.175450 }, //13 September 2023, UT1-UTC= 0.0085499, Accumulated Leap Seconds=37
+  { 2460201.50, 69.175118 }, //14 September 2023, UT1-UTC= 0.0088819, Accumulated Leap Seconds=37
+  { 2460202.50, 69.174881 }, //15 September 2023, UT1-UTC= 0.0091191, Accumulated Leap Seconds=37
+  { 2460203.50, 69.174753 }, //16 September 2023, UT1-UTC= 0.0092469, Accumulated Leap Seconds=37
+  { 2460204.50, 69.174682 }, //17 September 2023, UT1-UTC= 0.0093177, Accumulated Leap Seconds=37
+  { 2460205.50, 69.174572 }, //18 September 2023, UT1-UTC= 0.0094281, Accumulated Leap Seconds=37
+  { 2460206.50, 69.174301 }, //19 September 2023, UT1-UTC= 0.0096992, Accumulated Leap Seconds=37
+  { 2460207.50, 69.173920 }, //20 September 2023, UT1-UTC= 0.0100802, Accumulated Leap Seconds=37
+  { 2460208.50, 69.173457 }, //21 September 2023, UT1-UTC= 0.0105431, Accumulated Leap Seconds=37
+  { 2460209.50, 69.172809 }, //22 September 2023, UT1-UTC= 0.0111907, Accumulated Leap Seconds=37
+  { 2460210.50, 69.172062 }, //23 September 2023, UT1-UTC= 0.0119383, Accumulated Leap Seconds=37
+  { 2460211.50, 69.171273 }, //24 September 2023, UT1-UTC= 0.0127268, Accumulated Leap Seconds=37
+  { 2460212.50, 69.170625 }, //25 September 2023, UT1-UTC= 0.0133746, Accumulated Leap Seconds=37
+  { 2460213.50, 69.170208 }, //26 September 2023, UT1-UTC= 0.0137917, Accumulated Leap Seconds=37
+  { 2460214.50, 69.170099 }, //27 September 2023, UT1-UTC= 0.0139010, Accumulated Leap Seconds=37
+  { 2460215.50, 69.170396 }, //28 September 2023, UT1-UTC= 0.0136037, Accumulated Leap Seconds=37
+  { 2460216.50, 69.170966 }, //29 September 2023, UT1-UTC= 0.0130342, Accumulated Leap Seconds=37
+  { 2460217.50, 69.171686 }, //30 September 2023, UT1-UTC= 0.0123138, Accumulated Leap Seconds=37
+  { 2460218.50, 69.172289 }, //01 October 2023, UT1-UTC= 0.0117108, Accumulated Leap Seconds=37
+  { 2460219.50, 69.172650 }, //02 October 2023, UT1-UTC= 0.0113502, Accumulated Leap Seconds=37
+  { 2460220.50, 69.172693 }, //03 October 2023, UT1-UTC= 0.0113072, Accumulated Leap Seconds=37
+  { 2460221.50, 69.172406 }, //04 October 2023, UT1-UTC= 0.0115944, Accumulated Leap Seconds=37
+  { 2460222.50, 69.171911 }, //05 October 2023, UT1-UTC= 0.0120893, Accumulated Leap Seconds=37
+  { 2460223.50, 69.171282 }, //06 October 2023, UT1-UTC= 0.0127181, Accumulated Leap Seconds=37
+  { 2460224.50, 69.170607 }, //07 October 2023, UT1-UTC= 0.0133928, Accumulated Leap Seconds=37
+  { 2460225.50, 69.170052 }, //08 October 2023, UT1-UTC= 0.0139478, Accumulated Leap Seconds=37
+  { 2460226.50, 69.169630 }, //09 October 2023, UT1-UTC= 0.0143696, Accumulated Leap Seconds=37
+  { 2460227.50, 69.169368 }, //10 October 2023, UT1-UTC= 0.0146321, Accumulated Leap Seconds=37
+  { 2460228.50, 69.169312 }, //11 October 2023, UT1-UTC= 0.0146879, Accumulated Leap Seconds=37
+  { 2460229.50, 69.169474 }, //12 October 2023, UT1-UTC= 0.0145260, Accumulated Leap Seconds=37
+  { 2460230.50, 69.169718 }, //13 October 2023, UT1-UTC= 0.0142818, Accumulated Leap Seconds=37
+  { 2460231.50, 69.170046 }, //14 October 2023, UT1-UTC= 0.0139540, Accumulated Leap Seconds=37
+  { 2460232.50, 69.170369 }, //15 October 2023, UT1-UTC= 0.0136312, Accumulated Leap Seconds=37
+  { 2460233.50, 69.170598 }, //16 October 2023, UT1-UTC= 0.0134015, Accumulated Leap Seconds=37
+  { 2460234.50, 69.170707 }, //17 October 2023, UT1-UTC= 0.0132931, Accumulated Leap Seconds=37
+  { 2460235.50, 69.170643 }, //18 October 2023, UT1-UTC= 0.0133572, Accumulated Leap Seconds=37
+  { 2460236.50, 69.170391 }, //19 October 2023, UT1-UTC= 0.0136094, Accumulated Leap Seconds=37
+  { 2460237.50, 69.170080 }, //20 October 2023, UT1-UTC= 0.0139203, Accumulated Leap Seconds=37
+  { 2460238.50, 69.169773 }, //21 October 2023, UT1-UTC= 0.0142272, Accumulated Leap Seconds=37
+  { 2460239.50, 69.169548 }, //22 October 2023, UT1-UTC= 0.0144520, Accumulated Leap Seconds=37
+  { 2460240.50, 69.169500 }, //23 October 2023, UT1-UTC= 0.0145004, Accumulated Leap Seconds=37
+  { 2460241.50, 69.169734 }, //24 October 2023, UT1-UTC= 0.0142656, Accumulated Leap Seconds=37
+  { 2460242.50, 69.170262 }, //25 October 2023, UT1-UTC= 0.0137379, Accumulated Leap Seconds=37
+  { 2460243.50, 69.170966 }, //26 October 2023, UT1-UTC= 0.0130336, Accumulated Leap Seconds=37
+  { 2460244.50, 69.171798 }, //27 October 2023, UT1-UTC= 0.0122022, Accumulated Leap Seconds=37
+  { 2460245.50, 69.172539 }, //28 October 2023, UT1-UTC= 0.0114608, Accumulated Leap Seconds=37
+  { 2460246.50, 69.172989 }, //29 October 2023, UT1-UTC= 0.0110110, Accumulated Leap Seconds=37
+  { 2460247.50, 69.173114 }, //30 October 2023, UT1-UTC= 0.0108859, Accumulated Leap Seconds=37
+  { 2460248.50, 69.172988 }, //31 October 2023, UT1-UTC= 0.0110119, Accumulated Leap Seconds=37
+  { 2460249.50, 69.172676 }, //01 November 2023, UT1-UTC= 0.0113237, Accumulated Leap Seconds=37
+  { 2460250.50, 69.172251 }, //02 November 2023, UT1-UTC= 0.0117490, Accumulated Leap Seconds=37
+  { 2460251.50, 69.171744 }, //03 November 2023, UT1-UTC= 0.0122562, Accumulated Leap Seconds=37
+  { 2460252.50, 69.171290 }, //04 November 2023, UT1-UTC= 0.0127099, Accumulated Leap Seconds=37
+  { 2460253.50, 69.170977 }, //05 November 2023, UT1-UTC= 0.0130232, Accumulated Leap Seconds=37
+  { 2460254.50, 69.170868 }, //06 November 2023, UT1-UTC= 0.0131320, Accumulated Leap Seconds=37
+  { 2460255.50, 69.170956 }, //07 November 2023, UT1-UTC= 0.0130441, Accumulated Leap Seconds=37
+  { 2460256.50, 69.171229 }, //08 November 2023, UT1-UTC= 0.0127712, Accumulated Leap Seconds=37
+  { 2460257.50, 69.171574 }, //09 November 2023, UT1-UTC= 0.0124263, Accumulated Leap Seconds=37
+  { 2460258.50, 69.172047 }, //10 November 2023, UT1-UTC= 0.0119526, Accumulated Leap Seconds=37
+  { 2460259.50, 69.172599 }, //11 November 2023, UT1-UTC= 0.0114014, Accumulated Leap Seconds=37
+  { 2460260.50, 69.173075 }, //12 November 2023, UT1-UTC= 0.0109249, Accumulated Leap Seconds=37
+  { 2460261.50, 69.173398 }, //13 November 2023, UT1-UTC= 0.0106024, Accumulated Leap Seconds=37
+  { 2460262.50, 69.173601 }, //14 November 2023, UT1-UTC= 0.0103987, Accumulated Leap Seconds=37
+  { 2460263.50, 69.173580 }, //15 November 2023, UT1-UTC= 0.0104195, Accumulated Leap Seconds=37
+  { 2460264.50, 69.173405 }, //16 November 2023, UT1-UTC= 0.0105947, Accumulated Leap Seconds=37
+  { 2460265.50, 69.173144 }, //17 November 2023, UT1-UTC= 0.0108558, Accumulated Leap Seconds=37
+  { 2460266.50, 69.172890 }, //18 November 2023, UT1-UTC= 0.0111099, Accumulated Leap Seconds=37
+  { 2460267.50, 69.172700 }, //19 November 2023, UT1-UTC= 0.0112996, Accumulated Leap Seconds=37
+  { 2460268.50, 69.172711 }, //20 November 2023, UT1-UTC= 0.0112892, Accumulated Leap Seconds=37
+  { 2460269.50, 69.172903 }, //21 November 2023, UT1-UTC= 0.0110968, Accumulated Leap Seconds=37
+  { 2460270.50, 69.173260 }, //22 November 2023, UT1-UTC= 0.0107398, Accumulated Leap Seconds=37
+  { 2460271.50, 69.173679 }, //23 November 2023, UT1-UTC= 0.0103208, Accumulated Leap Seconds=37
+  { 2460272.50, 69.174094 }, //24 November 2023, UT1-UTC= 0.0099061, Accumulated Leap Seconds=37
+  { 2460273.50, 69.174471 }, //25 November 2023, UT1-UTC= 0.0095291, Accumulated Leap Seconds=37
+  { 2460274.50, 69.174627 }, //26 November 2023, UT1-UTC= 0.0093725, Accumulated Leap Seconds=37
+  { 2460275.50, 69.174509 }, //27 November 2023, UT1-UTC= 0.0094908, Accumulated Leap Seconds=37
+  { 2460276.50, 69.174179 }, //28 November 2023, UT1-UTC= 0.0098205, Accumulated Leap Seconds=37
+  { 2460277.50, 69.173635 }, //29 November 2023, UT1-UTC= 0.0103653, Accumulated Leap Seconds=37
+  { 2460278.50, 69.173005 }, //30 November 2023, UT1-UTC= 0.0109949, Accumulated Leap Seconds=37
+  { 2460279.50, 69.172432 }, //01 December 2023, UT1-UTC= 0.0115685, Accumulated Leap Seconds=37
+  { 2460280.50, 69.171988 }, //02 December 2023, UT1-UTC= 0.0120123, Accumulated Leap Seconds=37
+  { 2460281.50, 69.171691 }, //03 December 2023, UT1-UTC= 0.0123091, Accumulated Leap Seconds=37
+  { 2460282.50, 69.171565 }, //04 December 2023, UT1-UTC= 0.0124352, Accumulated Leap Seconds=37
+  { 2460283.50, 69.171560 }, //05 December 2023, UT1-UTC= 0.0124403, Accumulated Leap Seconds=37
+  { 2460284.50, 69.171721 }, //06 December 2023, UT1-UTC= 0.0122791, Accumulated Leap Seconds=37
+  { 2460285.50, 69.172017 }, //07 December 2023, UT1-UTC= 0.0119831, Accumulated Leap Seconds=37
+  { 2460286.50, 69.172339 }, //08 December 2023, UT1-UTC= 0.0116609, Accumulated Leap Seconds=37
+  { 2460287.50, 69.172612 }, //09 December 2023, UT1-UTC= 0.0113878, Accumulated Leap Seconds=37
+  { 2460288.50, 69.172749 }, //10 December 2023, UT1-UTC= 0.0112512, Accumulated Leap Seconds=37
+  { 2460289.50, 69.172757 }, //11 December 2023, UT1-UTC= 0.0112434, Accumulated Leap Seconds=37
+  { 2460290.50, 69.172609 }, //12 December 2023, UT1-UTC= 0.0113914, Accumulated Leap Seconds=37
+  { 2460291.50, 69.172335 }, //13 December 2023, UT1-UTC= 0.0116654, Accumulated Leap Seconds=37
+  { 2460292.50, 69.171954 }, //14 December 2023, UT1-UTC= 0.0120461, Accumulated Leap Seconds=37
+  { 2460293.50, 69.171543 }, //15 December 2023, UT1-UTC= 0.0124573, Accumulated Leap Seconds=37
+  { 2460294.50, 69.171302 }, //16 December 2023, UT1-UTC= 0.0126981, Accumulated Leap Seconds=37
+  { 2460295.50, 69.171353 }, //17 December 2023, UT1-UTC= 0.0126467, Accumulated Leap Seconds=37
+  { 2460296.50, 69.171689 }, //18 December 2023, UT1-UTC= 0.0123109, Accumulated Leap Seconds=37
+  { 2460297.50, 69.172255 }, //19 December 2023, UT1-UTC= 0.0117447, Accumulated Leap Seconds=37
+  { 2460298.50, 69.173029 }, //20 December 2023, UT1-UTC= 0.0109710, Accumulated Leap Seconds=37
+  { 2460299.50, 69.173857 }, //21 December 2023, UT1-UTC= 0.0101428, Accumulated Leap Seconds=37
+  { 2460300.50, 69.174642 }, //22 December 2023, UT1-UTC= 0.0093580, Accumulated Leap Seconds=37
+  { 2460301.50, 69.175247 }, //23 December 2023, UT1-UTC= 0.0087535, Accumulated Leap Seconds=37
+  { 2460302.50, 69.175622 }, //24 December 2023, UT1-UTC= 0.0083783, Accumulated Leap Seconds=37
+  { 2460303.50, 69.175734 }, //25 December 2023, UT1-UTC= 0.0082663, Accumulated Leap Seconds=37
+  { 2460304.50, 69.175641 }, //26 December 2023, UT1-UTC= 0.0083595, Accumulated Leap Seconds=37
+  { 2460305.50, 69.175511 }, //27 December 2023, UT1-UTC= 0.0084886, Accumulated Leap Seconds=37
+  { 2460306.50, 69.175351 }, //28 December 2023, UT1-UTC= 0.0086486, Accumulated Leap Seconds=37
+  { 2460307.50, 69.175145 }, //29 December 2023, UT1-UTC= 0.0088546, Accumulated Leap Seconds=37
+  { 2460308.50, 69.175013 }, //30 December 2023, UT1-UTC= 0.0089870, Accumulated Leap Seconds=37
+  { 2460309.50, 69.175040 }, //31 December 2023, UT1-UTC= 0.0089604, Accumulated Leap Seconds=37
+  { 2460310.50, 69.175216 }, //01 January 2024, UT1-UTC= 0.0087837, Accumulated Leap Seconds=37
+  { 2460311.50, 69.175504 }, //02 January 2024, UT1-UTC= 0.0084956, Accumulated Leap Seconds=37
+  { 2460312.50, 69.175878 }, //03 January 2024, UT1-UTC= 0.0081219, Accumulated Leap Seconds=37
+  { 2460313.50, 69.176299 }, //04 January 2024, UT1-UTC= 0.0077010, Accumulated Leap Seconds=37
+  { 2460314.50, 69.176732 }, //05 January 2024, UT1-UTC= 0.0072681, Accumulated Leap Seconds=37
+  { 2460315.50, 69.177053 }, //06 January 2024, UT1-UTC= 0.0069473, Accumulated Leap Seconds=37
+  { 2460316.50, 69.177235 }, //07 January 2024, UT1-UTC= 0.0067651, Accumulated Leap Seconds=37
+  { 2460317.50, 69.177210 }, //08 January 2024, UT1-UTC= 0.0067901, Accumulated Leap Seconds=37
+  { 2460318.50, 69.176951 }, //09 January 2024, UT1-UTC= 0.0070491, Accumulated Leap Seconds=37
+  { 2460319.50, 69.176564 }, //10 January 2024, UT1-UTC= 0.0074360, Accumulated Leap Seconds=37
+  { 2460320.50, 69.176158 }, //11 January 2024, UT1-UTC= 0.0078418, Accumulated Leap Seconds=37
+  { 2460321.50, 69.175822 }, //12 January 2024, UT1-UTC= 0.0081782, Accumulated Leap Seconds=37
+  { 2460322.50, 69.175702 }, //13 January 2024, UT1-UTC= 0.0082983, Accumulated Leap Seconds=37
+  { 2460323.50, 69.175843 }, //14 January 2024, UT1-UTC= 0.0081575, Accumulated Leap Seconds=37
+  { 2460324.50, 69.176224 }, //15 January 2024, UT1-UTC= 0.0077759, Accumulated Leap Seconds=37
+  { 2460325.50, 69.176791 }, //16 January 2024, UT1-UTC= 0.0072093, Accumulated Leap Seconds=37
+  { 2460326.50, 69.177430 }, //17 January 2024, UT1-UTC= 0.0065697, Accumulated Leap Seconds=37
+  { 2460327.50, 69.177980 }, //18 January 2024, UT1-UTC= 0.0060196, Accumulated Leap Seconds=37
+  { 2460328.50, 69.178335 }, //19 January 2024, UT1-UTC= 0.0056647, Accumulated Leap Seconds=37
+  { 2460329.50, 69.178440 }, //20 January 2024, UT1-UTC= 0.0055601, Accumulated Leap Seconds=37
+  { 2460330.50, 69.178355 }, //21 January 2024, UT1-UTC= 0.0056454, Accumulated Leap Seconds=37
+  { 2460331.50, 69.178102 }, //22 January 2024, UT1-UTC= 0.0058978, Accumulated Leap Seconds=37
+  { 2460332.50, 69.177762 }, //23 January 2024, UT1-UTC= 0.0062377, Accumulated Leap Seconds=37
+  { 2460333.50, 69.177446 }, //24 January 2024, UT1-UTC= 0.0065538, Accumulated Leap Seconds=37
+  { 2460334.50, 69.177249 }, //25 January 2024, UT1-UTC= 0.0067511, Accumulated Leap Seconds=37
+  { 2460335.50, 69.177144 }, //26 January 2024, UT1-UTC= 0.0068557, Accumulated Leap Seconds=37
+  { 2460336.50, 69.177218 }, //27 January 2024, UT1-UTC= 0.0067817, Accumulated Leap Seconds=37
+  { 2460337.50, 69.177461 }, //28 January 2024, UT1-UTC= 0.0065393, Accumulated Leap Seconds=37
+  { 2460338.50, 69.177950 }, //29 January 2024, UT1-UTC= 0.0060503, Accumulated Leap Seconds=37
+  { 2460339.50, 69.178489 }, //30 January 2024, UT1-UTC= 0.0055114, Accumulated Leap Seconds=37
+  { 2460340.50, 69.179128 }, //31 January 2024, UT1-UTC= 0.0048723, Accumulated Leap Seconds=37
+  { 2460341.50, 69.179733 }, //01 February 2024, UT1-UTC= 0.0042667, Accumulated Leap Seconds=37
+  { 2460342.50, 69.180261 }, //02 February 2024, UT1-UTC= 0.0037387, Accumulated Leap Seconds=37
+  { 2460343.50, 69.180641 }, //03 February 2024, UT1-UTC= 0.0033587, Accumulated Leap Seconds=37
+  { 2460344.50, 69.180819 }, //04 February 2024, UT1-UTC= 0.0031807, Accumulated Leap Seconds=37
+  { 2460345.50, 69.180798 }, //05 February 2024, UT1-UTC= 0.0032021, Accumulated Leap Seconds=37
+  { 2460346.50, 69.180672 }, //06 February 2024, UT1-UTC= 0.0033281, Accumulated Leap Seconds=37
+  { 2460347.50, 69.180499 }, //07 February 2024, UT1-UTC= 0.0035006, Accumulated Leap Seconds=37
+  { 2460348.50, 69.180411 }, //08 February 2024, UT1-UTC= 0.0035892, Accumulated Leap Seconds=37
+  { 2460349.50, 69.180473 }, //09 February 2024, UT1-UTC= 0.0035273, Accumulated Leap Seconds=37
+  { 2460350.50, 69.180840 }, //10 February 2024, UT1-UTC= 0.0031602, Accumulated Leap Seconds=37
+  { 2460351.50, 69.181584 }, //11 February 2024, UT1-UTC= 0.0024162, Accumulated Leap Seconds=37
+  { 2460352.50, 69.182617 }, //12 February 2024, UT1-UTC= 0.0013827, Accumulated Leap Seconds=37
+  { 2460353.50, 69.183748 }, //13 February 2024, UT1-UTC= 0.0002522, Accumulated Leap Seconds=37
+  { 2460354.50, 69.184823 }, //14 February 2024, UT1-UTC=-0.0008228, Accumulated Leap Seconds=37
+  { 2460355.50, 69.185741 }, //15 February 2024, UT1-UTC=-0.0017412, Accumulated Leap Seconds=37
+  { 2460356.50, 69.186409 }, //16 February 2024, UT1-UTC=-0.0024093, Accumulated Leap Seconds=37
+  { 2460357.50, 69.186806 }, //17 February 2024, UT1-UTC=-0.0028061, Accumulated Leap Seconds=37
+  { 2460358.50, 69.186901 }, //18 February 2024, UT1-UTC=-0.0029008, Accumulated Leap Seconds=37
+  { 2460359.50, 69.186773 }, //19 February 2024, UT1-UTC=-0.0027733, Accumulated Leap Seconds=37
+  { 2460360.50, 69.186512 }, //20 February 2024, UT1-UTC=-0.0025121, Accumulated Leap Seconds=37
+  { 2460361.50, 69.186230 }, //21 February 2024, UT1-UTC=-0.0022297, Accumulated Leap Seconds=37
+  { 2460362.50, 69.185961 }, //22 February 2024, UT1-UTC=-0.0019607, Accumulated Leap Seconds=37
+  { 2460363.50, 69.185769 }, //23 February 2024, UT1-UTC=-0.0017695, Accumulated Leap Seconds=37
+  { 2460364.50, 69.185727 }, //24 February 2024, UT1-UTC=-0.0017267, Accumulated Leap Seconds=37
+  { 2460365.50, 69.185843 }, //25 February 2024, UT1-UTC=-0.0018432, Accumulated Leap Seconds=37
+  { 2460366.50, 69.186116 }, //26 February 2024, UT1-UTC=-0.0021159, Accumulated Leap Seconds=37
+  { 2460367.50, 69.186460 }, //27 February 2024, UT1-UTC=-0.0024601, Accumulated Leap Seconds=37
+  { 2460368.50, 69.186831 }, //28 February 2024, UT1-UTC=-0.0028310, Accumulated Leap Seconds=37
+  { 2460369.50, 69.187149 }, //29 February 2024, UT1-UTC=-0.0031494, Accumulated Leap Seconds=37
+  { 2460370.50, 69.187356 }, //01 March 2024, UT1-UTC=-0.0033560, Accumulated Leap Seconds=37
+  { 2460371.50, 69.187480 }, //02 March 2024, UT1-UTC=-0.0034805, Accumulated Leap Seconds=37
+  { 2460372.50, 69.187497 }, //03 March 2024, UT1-UTC=-0.0034967, Accumulated Leap Seconds=37
+  { 2460373.50, 69.187328 }, //04 March 2024, UT1-UTC=-0.0033277, Accumulated Leap Seconds=37
+  { 2460374.50, 69.186971 }, //05 March 2024, UT1-UTC=-0.0029707, Accumulated Leap Seconds=37
+  { 2460375.50, 69.186645 }, //06 March 2024, UT1-UTC=-0.0026447, Accumulated Leap Seconds=37
+  { 2460376.50, 69.186515 }, //07 March 2024, UT1-UTC=-0.0025154, Accumulated Leap Seconds=37
+  { 2460377.50, 69.186669 }, //08 March 2024, UT1-UTC=-0.0026692, Accumulated Leap Seconds=37
+  { 2460378.50, 69.187229 }, //09 March 2024, UT1-UTC=-0.0032292, Accumulated Leap Seconds=37
+  { 2460379.50, 69.188158 }, //10 March 2024, UT1-UTC=-0.0041582, Accumulated Leap Seconds=37
+  { 2460380.50, 69.189365 }, //11 March 2024, UT1-UTC=-0.0053652, Accumulated Leap Seconds=37
+  { 2460381.50, 69.190633 }, //12 March 2024, UT1-UTC=-0.0066328, Accumulated Leap Seconds=37
+  { 2460382.50, 69.191752 }, //13 March 2024, UT1-UTC=-0.0077523, Accumulated Leap Seconds=37
+  { 2460383.50, 69.192577 }, //14 March 2024, UT1-UTC=-0.0085771, Accumulated Leap Seconds=37
+  { 2460384.50, 69.193059 }, //15 March 2024, UT1-UTC=-0.0090590, Accumulated Leap Seconds=37
+  { 2460385.50, 69.193253 }, //16 March 2024, UT1-UTC=-0.0092530, Accumulated Leap Seconds=37
+  { 2460386.50, 69.193236 }, //17 March 2024, UT1-UTC=-0.0092365, Accumulated Leap Seconds=37
+  { 2460387.50, 69.193135 }, //18 March 2024, UT1-UTC=-0.0091353, Accumulated Leap Seconds=37
+  { 2460388.50, 69.193074 }, //19 March 2024, UT1-UTC=-0.0090743, Accumulated Leap Seconds=37
+  { 2460389.50, 69.193166 }, //20 March 2024, UT1-UTC=-0.0091657, Accumulated Leap Seconds=37
+  { 2460390.50, 69.193399 }, //21 March 2024, UT1-UTC=-0.0093990, Accumulated Leap Seconds=37
+  { 2460391.50, 69.193754 }, //22 March 2024, UT1-UTC=-0.0097540, Accumulated Leap Seconds=37
+  { 2460392.50, 69.194265 }, //23 March 2024, UT1-UTC=-0.0102653, Accumulated Leap Seconds=37
+  { 2460393.50, 69.194899 }, //24 March 2024, UT1-UTC=-0.0108995, Accumulated Leap Seconds=37
+  { 2460394.50, 69.195658 }, //25 March 2024, UT1-UTC=-0.0116584, Accumulated Leap Seconds=37
+  { 2460395.50, 69.196441 }, //26 March 2024, UT1-UTC=-0.0124410, Accumulated Leap Seconds=37
+  { 2460396.50, 69.197182 }, //27 March 2024, UT1-UTC=-0.0131823, Accumulated Leap Seconds=37
+  { 2460397.50, 69.197780 }, //28 March 2024, UT1-UTC=-0.0137797, Accumulated Leap Seconds=37
+  { 2460398.50, 69.198195 }, //29 March 2024, UT1-UTC=-0.0141950, Accumulated Leap Seconds=37
+  { 2460399.50, 69.198434 }, //30 March 2024, UT1-UTC=-0.0144341, Accumulated Leap Seconds=37
+  { 2460400.50, 69.198451 }, //31 March 2024, UT1-UTC=-0.0144506, Accumulated Leap Seconds=37
+  { 2460401.50, 69.198281 }, //01 April 2024, UT1-UTC=-0.0142806, Accumulated Leap Seconds=37
+  { 2460402.50, 69.197990 }, //02 April 2024, UT1-UTC=-0.0139904, Accumulated Leap Seconds=37
+  { 2460403.50, 69.197703 }, //03 April 2024, UT1-UTC=-0.0137032, Accumulated Leap Seconds=37
+  { 2460404.50, 69.197537 }, //04 April 2024, UT1-UTC=-0.0135373, Accumulated Leap Seconds=37
+  { 2460405.50, 69.197670 }, //05 April 2024, UT1-UTC=-0.0136700, Accumulated Leap Seconds=37
+  { 2460406.50, 69.198153 }, //06 April 2024, UT1-UTC=-0.0141534, Accumulated Leap Seconds=37
+  { 2460407.50, 69.198933 }, //07 April 2024, UT1-UTC=-0.0149326, Accumulated Leap Seconds=37
+  { 2460408.50, 69.199872 }, //08 April 2024, UT1-UTC=-0.0158724, Accumulated Leap Seconds=37
+  { 2460409.50, 69.200788 }, //09 April 2024, UT1-UTC=-0.0167880, Accumulated Leap Seconds=37
+  { 2460410.50, 69.201483 }, //10 April 2024, UT1-UTC=-0.0174832, Accumulated Leap Seconds=37
+  { 2460411.50, 69.201886 }, //11 April 2024, UT1-UTC=-0.0178856, Accumulated Leap Seconds=37
+  { 2460412.50, 69.201959 }, //12 April 2024, UT1-UTC=-0.0179594, Accumulated Leap Seconds=37
+  { 2460413.50, 69.201841 }, //13 April 2024, UT1-UTC=-0.0178409, Accumulated Leap Seconds=37
+  { 2460414.50, 69.201552 }, //14 April 2024, UT1-UTC=-0.0175516, Accumulated Leap Seconds=37
+  { 2460415.50, 69.201221 }, //15 April 2024, UT1-UTC=-0.0172207, Accumulated Leap Seconds=37
+  { 2460416.50, 69.200936 }, //16 April 2024, UT1-UTC=-0.0169362, Accumulated Leap Seconds=37
+  { 2460417.50, 69.200684 }, //17 April 2024, UT1-UTC=-0.0166840, Accumulated Leap Seconds=37
+  { 2460418.50, 69.200652 }, //18 April 2024, UT1-UTC=-0.0166517, Accumulated Leap Seconds=37
+  { 2460419.50, 69.200778 }, //19 April 2024, UT1-UTC=-0.0167784, Accumulated Leap Seconds=37
+  { 2460420.50, 69.201093 }, //20 April 2024, UT1-UTC=-0.0170929, Accumulated Leap Seconds=37
+  { 2460421.50, 69.201528 }, //21 April 2024, UT1-UTC=-0.0175283, Accumulated Leap Seconds=37
+  { 2460422.50, 69.202023 }, //22 April 2024, UT1-UTC=-0.0180226, Accumulated Leap Seconds=37
+  { 2460423.50, 69.202511 }, //23 April 2024, UT1-UTC=-0.0185106, Accumulated Leap Seconds=37
+  { 2460424.50, 69.202907 }, //24 April 2024, UT1-UTC=-0.0189075, Accumulated Leap Seconds=37
+  { 2460425.50, 69.203156 }, //25 April 2024, UT1-UTC=-0.0191558, Accumulated Leap Seconds=37
+  { 2460426.50, 69.203250 }, //26 April 2024, UT1-UTC=-0.0192498, Accumulated Leap Seconds=37
+  { 2460427.50, 69.203106 }, //27 April 2024, UT1-UTC=-0.0191058, Accumulated Leap Seconds=37
+  { 2460428.50, 69.202792 }, //28 April 2024, UT1-UTC=-0.0187921, Accumulated Leap Seconds=37
+  { 2460429.50, 69.202372 }, //29 April 2024, UT1-UTC=-0.0183718, Accumulated Leap Seconds=37
+  { 2460430.50, 69.202030 }, //30 April 2024, UT1-UTC=-0.0180302, Accumulated Leap Seconds=37
+  { 2460431.50, 69.201821 }, //01 May 2024, UT1-UTC=-0.0178212, Accumulated Leap Seconds=37
+  { 2460432.50, 69.201783 }, //02 May 2024, UT1-UTC=-0.0177834, Accumulated Leap Seconds=37
+  { 2460433.50, 69.202058 }, //03 May 2024, UT1-UTC=-0.0180584, Accumulated Leap Seconds=37
+  { 2460434.50, 69.202654 }, //04 May 2024, UT1-UTC=-0.0186539, Accumulated Leap Seconds=37
+  { 2460435.50, 69.203490 }, //05 May 2024, UT1-UTC=-0.0194895, Accumulated Leap Seconds=37
+  { 2460436.50, 69.204373 }, //06 May 2024, UT1-UTC=-0.0203732, Accumulated Leap Seconds=37
+  { 2460437.50, 69.205103 }, //07 May 2024, UT1-UTC=-0.0211029, Accumulated Leap Seconds=37
+  { 2460438.50, 69.205524 }, //08 May 2024, UT1-UTC=-0.0215242, Accumulated Leap Seconds=37
+  { 2460439.50, 69.205618 }, //09 May 2024, UT1-UTC=-0.0216175, Accumulated Leap Seconds=37
+  { 2460440.50, 69.205394 }, //10 May 2024, UT1-UTC=-0.0213943, Accumulated Leap Seconds=37
+  { 2460441.50, 69.204997 }, //11 May 2024, UT1-UTC=-0.0209972, Accumulated Leap Seconds=37
+  { 2460442.50, 69.204592 }, //12 May 2024, UT1-UTC=-0.0205921, Accumulated Leap Seconds=37
+  { 2460443.50, 69.204239 }, //13 May 2024, UT1-UTC=-0.0202385, Accumulated Leap Seconds=37
+  { 2460444.50, 69.203995 }, //14 May 2024, UT1-UTC=-0.0199954, Accumulated Leap Seconds=37
+  { 2460445.50, 69.203922 }, //15 May 2024, UT1-UTC=-0.0199221, Accumulated Leap Seconds=37
+  { 2460446.50, 69.203983 }, //16 May 2024, UT1-UTC=-0.0199832, Accumulated Leap Seconds=37
+  { 2460447.50, 69.204115 }, //17 May 2024, UT1-UTC=-0.0201153, Accumulated Leap Seconds=37
+  { 2460448.50, 69.204353 }, //18 May 2024, UT1-UTC=-0.0203534, Accumulated Leap Seconds=37
+  { 2460449.50, 69.204634 }, //19 May 2024, UT1-UTC=-0.0206336, Accumulated Leap Seconds=37
+  { 2460450.50, 69.204921 }, //20 May 2024, UT1-UTC=-0.0209206, Accumulated Leap Seconds=37
+  { 2460451.50, 69.205177 }, //21 May 2024, UT1-UTC=-0.0211768, Accumulated Leap Seconds=37
+  { 2460452.50, 69.205335 }, //22 May 2024, UT1-UTC=-0.0213353, Accumulated Leap Seconds=37
+  { 2460453.50, 69.205318 }, //23 May 2024, UT1-UTC=-0.0213183, Accumulated Leap Seconds=37
+  { 2460454.50, 69.205105 }, //24 May 2024, UT1-UTC=-0.0211052, Accumulated Leap Seconds=37
+  { 2460455.50, 69.204702 }, //25 May 2024, UT1-UTC=-0.0207023, Accumulated Leap Seconds=37
+  { 2460456.50, 69.204233 }, //26 May 2024, UT1-UTC=-0.0202334, Accumulated Leap Seconds=37
+  { 2460457.50, 69.203776 }, //27 May 2024, UT1-UTC=-0.0197756, Accumulated Leap Seconds=37
+  { 2460458.50, 69.203426 }, //28 May 2024, UT1-UTC=-0.0194260, Accumulated Leap Seconds=37
+  { 2460459.50, 69.203325 }, //29 May 2024, UT1-UTC=-0.0193250, Accumulated Leap Seconds=37
+  { 2460460.50, 69.203477 }, //30 May 2024, UT1-UTC=-0.0194775, Accumulated Leap Seconds=37
+  { 2460461.50, 69.203865 }, //31 May 2024, UT1-UTC=-0.0198650, Accumulated Leap Seconds=37
+  { 2460462.50, 69.204440 }, //01 June 2024, UT1-UTC=-0.0204404, Accumulated Leap Seconds=37
+  { 2460463.50, 69.205063 }, //02 June 2024, UT1-UTC=-0.0210632, Accumulated Leap Seconds=37
+  { 2460464.50, 69.205559 }, //03 June 2024, UT1-UTC=-0.0215592, Accumulated Leap Seconds=37
+  { 2460465.50, 69.205885 }, //04 June 2024, UT1-UTC=-0.0218848, Accumulated Leap Seconds=37
+  { 2460466.50, 69.205939 }, //05 June 2024, UT1-UTC=-0.0219394, Accumulated Leap Seconds=37
+  { 2460467.50, 69.205644 }, //06 June 2024, UT1-UTC=-0.0216440, Accumulated Leap Seconds=37
+  { 2460468.50, 69.205052 }, //07 June 2024, UT1-UTC=-0.0210517, Accumulated Leap Seconds=37
+  { 2460469.50, 69.204342 }, //08 June 2024, UT1-UTC=-0.0203424, Accumulated Leap Seconds=37
+  { 2460470.50, 69.203591 }, //09 June 2024, UT1-UTC=-0.0195906, Accumulated Leap Seconds=37
+  { 2460471.50, 69.202863 }, //10 June 2024, UT1-UTC=-0.0188634, Accumulated Leap Seconds=37
+  { 2460472.50, 69.202256 }, //11 June 2024, UT1-UTC=-0.0182557, Accumulated Leap Seconds=37
+  { 2460473.50, 69.201827 }, //12 June 2024, UT1-UTC=-0.0178272, Accumulated Leap Seconds=37
+  { 2460474.50, 69.201471 }, //13 June 2024, UT1-UTC=-0.0174714, Accumulated Leap Seconds=37
+  { 2460475.50, 69.201027 }, //14 June 2024, UT1-UTC=-0.0170272, Accumulated Leap Seconds=37
+  { 2460476.50, 69.200583 }, //15 June 2024, UT1-UTC=-0.0165832, Accumulated Leap Seconds=37
+  { 2460477.50, 69.200168 }, //16 June 2024, UT1-UTC=-0.0161680, Accumulated Leap Seconds=37
+  { 2460478.50, 69.199665 }, //17 June 2024, UT1-UTC=-0.0156654, Accumulated Leap Seconds=37
+  { 2460479.50, 69.198978 }, //18 June 2024, UT1-UTC=-0.0149779, Accumulated Leap Seconds=37
+  { 2460480.50, 69.198042 }, //19 June 2024, UT1-UTC=-0.0140422, Accumulated Leap Seconds=37
+  { 2460481.50, 69.196931 }, //20 June 2024, UT1-UTC=-0.0129307, Accumulated Leap Seconds=37
+  { 2460482.50, 69.195655 }, //21 June 2024, UT1-UTC=-0.0116547, Accumulated Leap Seconds=37
+  { 2460483.50, 69.194323 }, //22 June 2024, UT1-UTC=-0.0103235, Accumulated Leap Seconds=37
+  { 2460484.50, 69.192982 }, //23 June 2024, UT1-UTC=-0.0089815, Accumulated Leap Seconds=37
+  { 2460485.50, 69.191686 }, //24 June 2024, UT1-UTC=-0.0076861, Accumulated Leap Seconds=37
+  { 2460486.50, 69.190602 }, //25 June 2024, UT1-UTC=-0.0066017, Accumulated Leap Seconds=37
+  { 2460487.50, 69.189818 }, //26 June 2024, UT1-UTC=-0.0058176, Accumulated Leap Seconds=37
+  { 2460488.50, 69.189284 }, //27 June 2024, UT1-UTC=-0.0052843, Accumulated Leap Seconds=37
+  { 2460489.50, 69.188939 }, //28 June 2024, UT1-UTC=-0.0049392, Accumulated Leap Seconds=37
+  { 2460490.50, 69.188740 }, //29 June 2024, UT1-UTC=-0.0047398, Accumulated Leap Seconds=37
+  { 2460491.50, 69.188446 }, //30 June 2024, UT1-UTC=-0.0044457, Accumulated Leap Seconds=37
+  { 2460492.50, 69.187885 }, //01 July 2024, UT1-UTC=-0.0038851, Accumulated Leap Seconds=37
+  { 2460493.50, 69.187026 }, //02 July 2024, UT1-UTC=-0.0030263, Accumulated Leap Seconds=37
+  { 2460494.50, 69.185915 }, //03 July 2024, UT1-UTC=-0.0019154, Accumulated Leap Seconds=37
+  { 2460495.50, 69.184508 }, //04 July 2024, UT1-UTC=-0.0005082, Accumulated Leap Seconds=37
+  { 2460496.50, 69.182928 }, //05 July 2024, UT1-UTC= 0.0010719, Accumulated Leap Seconds=37
+  { 2460497.50, 69.181261 }, //06 July 2024, UT1-UTC= 0.0027385, Accumulated Leap Seconds=37
+  { 2460498.50, 69.179744 }, //07 July 2024, UT1-UTC= 0.0042562, Accumulated Leap Seconds=37
+  { 2460499.50, 69.178289 }, //08 July 2024, UT1-UTC= 0.0057108, Accumulated Leap Seconds=37
+  { 2460500.50, 69.177022 }, //09 July 2024, UT1-UTC= 0.0069776, Accumulated Leap Seconds=37
+  { 2460501.50, 69.175937 }, //10 July 2024, UT1-UTC= 0.0080633, Accumulated Leap Seconds=37
+  { 2460502.50, 69.175003 }, //11 July 2024, UT1-UTC= 0.0089966, Accumulated Leap Seconds=37
+  { 2460503.50, 69.174162 }, //12 July 2024, UT1-UTC= 0.0098382, Accumulated Leap Seconds=37
+  { 2460504.50, 69.173406 }, //13 July 2024, UT1-UTC= 0.0105944, Accumulated Leap Seconds=37
+  { 2460505.50, 69.172751 }, //14 July 2024, UT1-UTC= 0.0112492, Accumulated Leap Seconds=37
+  { 2460506.50, 69.171991 }, //15 July 2024, UT1-UTC= 0.0120088, Accumulated Leap Seconds=37
+  { 2460507.50, 69.171127 }, //16 July 2024, UT1-UTC= 0.0128729, Accumulated Leap Seconds=37
+  { 2460508.50, 69.170147 }, //17 July 2024, UT1-UTC= 0.0138535, Accumulated Leap Seconds=37
+  { 2460509.50, 69.169057 }, //18 July 2024, UT1-UTC= 0.0149430, Accumulated Leap Seconds=37
+  { 2460510.50, 69.167794 }, //19 July 2024, UT1-UTC= 0.0162059, Accumulated Leap Seconds=37
+  { 2460511.50, 69.166545 }, //20 July 2024, UT1-UTC= 0.0174545, Accumulated Leap Seconds=37
+  { 2460512.50, 69.165347 }, //21 July 2024, UT1-UTC= 0.0186530, Accumulated Leap Seconds=37
+  { 2460513.50, 69.164284 }, //22 July 2024, UT1-UTC= 0.0197161, Accumulated Leap Seconds=37
+  { 2460514.50, 69.163549 }, //23 July 2024, UT1-UTC= 0.0204508, Accumulated Leap Seconds=37
+  { 2460515.50, 69.163139 }, //24 July 2024, UT1-UTC= 0.0208607, Accumulated Leap Seconds=37
+  { 2460516.50, 69.162948 }, //25 July 2024, UT1-UTC= 0.0210522, Accumulated Leap Seconds=37
+  { 2460517.50, 69.162840 }, //26 July 2024, UT1-UTC= 0.0211600, Accumulated Leap Seconds=37
+  { 2460518.50, 69.162723 }, //27 July 2024, UT1-UTC= 0.0212767, Accumulated Leap Seconds=37
+  { 2460519.50, 69.162445 }, //28 July 2024, UT1-UTC= 0.0215550, Accumulated Leap Seconds=37
+  { 2460520.50, 69.161867 }, //29 July 2024, UT1-UTC= 0.0221326, Accumulated Leap Seconds=37
+  { 2460521.50, 69.161008 }, //30 July 2024, UT1-UTC= 0.0229924, Accumulated Leap Seconds=37
+  { 2460522.50, 69.159974 }, //31 July 2024, UT1-UTC= 0.0240263, Accumulated Leap Seconds=37
+  { 2460523.50, 69.158794 }, //01 August 2024, UT1-UTC= 0.0252061, Accumulated Leap Seconds=37
+  { 2460524.50, 69.157454 }, //02 August 2024, UT1-UTC= 0.0265460, Accumulated Leap Seconds=37
+  { 2460525.50, 69.156105 }, //03 August 2024, UT1-UTC= 0.0278945, Accumulated Leap Seconds=37
+  { 2460526.50, 69.154894 }, //04 August 2024, UT1-UTC= 0.0291058, Accumulated Leap Seconds=37
+  { 2460527.50, 69.153754 }, //05 August 2024, UT1-UTC= 0.0302461, Accumulated Leap Seconds=37
+  { 2460528.50, 69.152783 }, //06 August 2024, UT1-UTC= 0.0312169, Accumulated Leap Seconds=37
+  { 2460529.50, 69.151962 }, //07 August 2024, UT1-UTC= 0.0320377, Accumulated Leap Seconds=37
+  { 2460530.50, 69.151271 }, //08 August 2024, UT1-UTC= 0.0327287, Accumulated Leap Seconds=37
+  { 2460531.50, 69.150617 }, //09 August 2024, UT1-UTC= 0.0333825, Accumulated Leap Seconds=37
+  { 2460532.50, 69.149986 }, //10 August 2024, UT1-UTC= 0.0340138, Accumulated Leap Seconds=37
+  { 2460533.50, 69.149203 }, //11 August 2024, UT1-UTC= 0.0347967, Accumulated Leap Seconds=37
+  { 2460534.50, 69.148291 }, //12 August 2024, UT1-UTC= 0.0357092, Accumulated Leap Seconds=37
+  { 2460535.50, 69.147198 }, //13 August 2024, UT1-UTC= 0.0368019, Accumulated Leap Seconds=37
+  { 2460536.50, 69.146034 }, //14 August 2024, UT1-UTC= 0.0379662, Accumulated Leap Seconds=37
+  { 2460537.50, 69.144694 }, //15 August 2024, UT1-UTC= 0.0393064, Accumulated Leap Seconds=37
+  { 2460538.50, 69.143291 }, //16 August 2024, UT1-UTC= 0.0407087, Accumulated Leap Seconds=37
+  { 2460539.50, 69.141960 }, //17 August 2024, UT1-UTC= 0.0420401, Accumulated Leap Seconds=37
+  { 2460540.50, 69.140854 }, //18 August 2024, UT1-UTC= 0.0431462, Accumulated Leap Seconds=37
+  { 2460541.50, 69.140029 }, //19 August 2024, UT1-UTC= 0.0439714, Accumulated Leap Seconds=37
+  { 2460542.50, 69.139556 }, //20 August 2024, UT1-UTC= 0.0444441, Accumulated Leap Seconds=37
+  { 2460543.50, 69.139427 }, //21 August 2024, UT1-UTC= 0.0445729, Accumulated Leap Seconds=37
+  { 2460544.50, 69.139477 }, //22 August 2024, UT1-UTC= 0.0445232, Accumulated Leap Seconds=37
+  { 2460545.50, 69.139540 }, //23 August 2024, UT1-UTC= 0.0444595, Accumulated Leap Seconds=37
+  { 2460546.50, 69.139454 }, //24 August 2024, UT1-UTC= 0.0445464, Accumulated Leap Seconds=37
+  { 2460547.50, 69.139073 }, //25 August 2024, UT1-UTC= 0.0449273, Accumulated Leap Seconds=37
+  { 2460548.50, 69.138414 }, //26 August 2024, UT1-UTC= 0.0455861, Accumulated Leap Seconds=37
+  { 2460549.50, 69.137424 }, //27 August 2024, UT1-UTC= 0.0465758, Accumulated Leap Seconds=37
+  { 2460550.50, 69.136355 }, //28 August 2024, UT1-UTC= 0.0476446, Accumulated Leap Seconds=37
+  { 2460551.50, 69.135178 }, //29 August 2024, UT1-UTC= 0.0488219, Accumulated Leap Seconds=37
+  { 2460552.50, 69.133999 }, //30 August 2024, UT1-UTC= 0.0500008, Accumulated Leap Seconds=37
+  { 2460553.50, 69.132993 }, //31 August 2024, UT1-UTC= 0.0510070, Accumulated Leap Seconds=37
+  { 2460554.50, 69.132170 }, //01 September 2024, UT1-UTC= 0.0518305, Accumulated Leap Seconds=37
+  { 2460555.50, 69.131566 }, //02 September 2024, UT1-UTC= 0.0524343, Accumulated Leap Seconds=37
+  { 2460556.50, 69.131092 }, //03 September 2024, UT1-UTC= 0.0529082, Accumulated Leap Seconds=37
+  { 2460557.50, 69.130706 }, //04 September 2024, UT1-UTC= 0.0532942, Accumulated Leap Seconds=37
+  { 2460558.50, 69.130439 }, //05 September 2024, UT1-UTC= 0.0535605, Accumulated Leap Seconds=37
+  { 2460559.50, 69.130186 }, //06 September 2024, UT1-UTC= 0.0538143, Accumulated Leap Seconds=37
+  { 2460560.50, 69.129977 }, //07 September 2024, UT1-UTC= 0.0540226, Accumulated Leap Seconds=37
+  { 2460561.50, 69.129603 }, //08 September 2024, UT1-UTC= 0.0543969, Accumulated Leap Seconds=37
+  { 2460562.50, 69.129057 }, //09 September 2024, UT1-UTC= 0.0549429, Accumulated Leap Seconds=37
+  { 2460563.50, 69.128367 }, //10 September 2024, UT1-UTC= 0.0556329, Accumulated Leap Seconds=37
+  { 2460564.50, 69.127569 }, //11 September 2024, UT1-UTC= 0.0564307, Accumulated Leap Seconds=37
+  { 2460565.50, 69.126753 }, //12 September 2024, UT1-UTC= 0.0572473, Accumulated Leap Seconds=37
+  { 2460566.50, 69.125887 }, //13 September 2024, UT1-UTC= 0.0581131, Accumulated Leap Seconds=37
+  { 2460567.50, 69.125194 }, //14 September 2024, UT1-UTC= 0.0588057, Accumulated Leap Seconds=37
+  { 2460568.50, 69.124744 }, //15 September 2024, UT1-UTC= 0.0592557, Accumulated Leap Seconds=37
+  { 2460569.50, 69.124627 }, //16 September 2024, UT1-UTC= 0.0593726, Accumulated Leap Seconds=37
+  { 2460570.50, 69.124835 }, //17 September 2024, UT1-UTC= 0.0591649, Accumulated Leap Seconds=37
+  { 2460571.50, 69.125432 }, //18 September 2024, UT1-UTC= 0.0585680, Accumulated Leap Seconds=37
+  { 2460572.50, 69.126083 }, //19 September 2024, UT1-UTC= 0.0579166, Accumulated Leap Seconds=37
+  { 2460573.50, 69.126717 }, //20 September 2024, UT1-UTC= 0.0572831, Accumulated Leap Seconds=37
+  { 2460574.50, 69.127114 }, //21 September 2024, UT1-UTC= 0.0568857, Accumulated Leap Seconds=37
+  { 2460575.50, 69.127260 }, //22 September 2024, UT1-UTC= 0.0567402, Accumulated Leap Seconds=37
+  { 2460576.50, 69.127089 }, //23 September 2024, UT1-UTC= 0.0569108, Accumulated Leap Seconds=37
+  { 2460577.50, 69.126683 }, //24 September 2024, UT1-UTC= 0.0573169, Accumulated Leap Seconds=37
+  { 2460578.50, 69.126216 }, //25 September 2024, UT1-UTC= 0.0577839, Accumulated Leap Seconds=37
+  { 2460579.50, 69.125733 }, //26 September 2024, UT1-UTC= 0.0582671, Accumulated Leap Seconds=37
+  { 2460580.50, 69.125344 }, //27 September 2024, UT1-UTC= 0.0586559, Accumulated Leap Seconds=37
+  { 2460581.50, 69.125102 }, //28 September 2024, UT1-UTC= 0.0588979, Accumulated Leap Seconds=37
+  { 2460582.50, 69.124962 }, //29 September 2024, UT1-UTC= 0.0590378, Accumulated Leap Seconds=37
+  { 2460583.50, 69.124938 }, //30 September 2024, UT1-UTC= 0.0590625, Accumulated Leap Seconds=37
+  { 2460584.50, 69.124980 }, //01 October 2024, UT1-UTC= 0.0590197, Accumulated Leap Seconds=37
+  { 2460585.50, 69.125020 }, //02 October 2024, UT1-UTC= 0.0589803, Accumulated Leap Seconds=37
+  { 2460586.50, 69.125164 }, //03 October 2024, UT1-UTC= 0.0588359, Accumulated Leap Seconds=37
+  { 2460587.50, 69.125261 }, //04 October 2024, UT1-UTC= 0.0587388, Accumulated Leap Seconds=37
+  { 2460588.50, 69.125307 }, //05 October 2024, UT1-UTC= 0.0586926, Accumulated Leap Seconds=37
+  { 2460589.50, 69.125283 }, //06 October 2024, UT1-UTC= 0.0587170, Accumulated Leap Seconds=37
+  { 2460590.50, 69.125099 }, //07 October 2024, UT1-UTC= 0.0589010, Accumulated Leap Seconds=37
+  { 2460591.50, 69.124801 }, //08 October 2024, UT1-UTC= 0.0591987, Accumulated Leap Seconds=37
+  { 2460592.50, 69.124455 }, //09 October 2024, UT1-UTC= 0.0595450, Accumulated Leap Seconds=37
+  { 2460593.50, 69.124049 }, //10 October 2024, UT1-UTC= 0.0599505, Accumulated Leap Seconds=37
+  { 2460594.50, 69.123658 }, //11 October 2024, UT1-UTC= 0.0603417, Accumulated Leap Seconds=37
+  { 2460595.50, 69.123457 }, //12 October 2024, UT1-UTC= 0.0605430, Accumulated Leap Seconds=37
+  { 2460596.50, 69.123591 }, //13 October 2024, UT1-UTC= 0.0604088, Accumulated Leap Seconds=37
+  { 2460597.50, 69.124059 }, //14 October 2024, UT1-UTC= 0.0599407, Accumulated Leap Seconds=37
+  { 2460598.50, 69.124983 }, //15 October 2024, UT1-UTC= 0.0590172, Accumulated Leap Seconds=37
+  { 2460599.50, 69.126164 }, //16 October 2024, UT1-UTC= 0.0578362, Accumulated Leap Seconds=37
+  { 2460600.50, 69.127387 }, //17 October 2024, UT1-UTC= 0.0566125, Accumulated Leap Seconds=37
+  { 2460601.50, 69.128370 }, //18 October 2024, UT1-UTC= 0.0556300, Accumulated Leap Seconds=37
+  { 2460602.50, 69.129039 }, //19 October 2024, UT1-UTC= 0.0549607, Accumulated Leap Seconds=37
+  { 2460603.50, 69.129309 }, //20 October 2024, UT1-UTC= 0.0546913, Accumulated Leap Seconds=37
+  { 2460604.50, 69.129255 }, //21 October 2024, UT1-UTC= 0.0547455, Accumulated Leap Seconds=37
+  { 2460605.50, 69.128959 }, //22 October 2024, UT1-UTC= 0.0550409, Accumulated Leap Seconds=37
+  { 2460606.50, 69.128659 }, //23 October 2024, UT1-UTC= 0.0553405, Accumulated Leap Seconds=37
+  { 2460607.50, 69.128396 }, //24 October 2024, UT1-UTC= 0.0556042, Accumulated Leap Seconds=37
+  { 2460608.50, 69.128172 }, //25 October 2024, UT1-UTC= 0.0558279, Accumulated Leap Seconds=37
+  { 2460609.50, 69.128143 }, //26 October 2024, UT1-UTC= 0.0558570, Accumulated Leap Seconds=37
+  { 2460610.50, 69.128314 }, //27 October 2024, UT1-UTC= 0.0556859, Accumulated Leap Seconds=37
+  { 2460611.50, 69.128639 }, //28 October 2024, UT1-UTC= 0.0553612, Accumulated Leap Seconds=37
+  { 2460612.50, 69.129102 }, //29 October 2024, UT1-UTC= 0.0548978, Accumulated Leap Seconds=37
+  { 2460613.50, 69.129657 }, //30 October 2024, UT1-UTC= 0.0543433, Accumulated Leap Seconds=37
+  { 2460614.50, 69.130090 }, //31 October 2024, UT1-UTC= 0.0539099, Accumulated Leap Seconds=37
+  { 2460615.50, 69.130377 }, //01 November 2024, UT1-UTC= 0.0536234, Accumulated Leap Seconds=37
+  { 2460616.50, 69.130505 }, //02 November 2024, UT1-UTC= 0.0534948, Accumulated Leap Seconds=37
+  { 2460617.50, 69.130443 }, //03 November 2024, UT1-UTC= 0.0535572, Accumulated Leap Seconds=37
+  { 2460618.50, 69.130231 }, //04 November 2024, UT1-UTC= 0.0537686, Accumulated Leap Seconds=37
+  { 2460619.50, 69.129862 }, //05 November 2024, UT1-UTC= 0.0541382, Accumulated Leap Seconds=37
+  { 2460620.50, 69.129419 }, //06 November 2024, UT1-UTC= 0.0545806, Accumulated Leap Seconds=37
+  { 2460621.50, 69.129023 }, //07 November 2024, UT1-UTC= 0.0549773, Accumulated Leap Seconds=37
+  { 2460622.50, 69.128719 }, //08 November 2024, UT1-UTC= 0.0552809, Accumulated Leap Seconds=37
+  { 2460623.50, 69.128677 }, //09 November 2024, UT1-UTC= 0.0553231, Accumulated Leap Seconds=37
+  { 2460624.50, 69.128925 }, //10 November 2024, UT1-UTC= 0.0550745, Accumulated Leap Seconds=37
+  { 2460625.50, 69.129469 }, //11 November 2024, UT1-UTC= 0.0545309, Accumulated Leap Seconds=37
+  { 2460626.50, 69.130181 }, //12 November 2024, UT1-UTC= 0.0538190, Accumulated Leap Seconds=37
+  { 2460627.50, 69.131056 }, //13 November 2024, UT1-UTC= 0.0529441, Accumulated Leap Seconds=37
+  { 2460628.50, 69.131866 }, //14 November 2024, UT1-UTC= 0.0521344, Accumulated Leap Seconds=37
+  { 2460629.50, 69.132399 }, //15 November 2024, UT1-UTC= 0.0516005, Accumulated Leap Seconds=37
+  { 2460630.50, 69.132661 }, //16 November 2024, UT1-UTC= 0.0513388, Accumulated Leap Seconds=37
+  { 2460631.50, 69.132667 }, //17 November 2024, UT1-UTC= 0.0513329, Accumulated Leap Seconds=37
+  { 2460632.50, 69.132435 }, //18 November 2024, UT1-UTC= 0.0515649, Accumulated Leap Seconds=37
+  { 2460633.50, 69.132093 }, //19 November 2024, UT1-UTC= 0.0519065, Accumulated Leap Seconds=37
+  { 2460634.50, 69.131780 }, //20 November 2024, UT1-UTC= 0.0522203, Accumulated Leap Seconds=37
+  { 2460635.50, 69.131640 }, //21 November 2024, UT1-UTC= 0.0523603, Accumulated Leap Seconds=37
+  { 2460636.50, 69.131718 }, //22 November 2024, UT1-UTC= 0.0522818, Accumulated Leap Seconds=37
+  { 2460637.50, 69.131965 }, //23 November 2024, UT1-UTC= 0.0520347, Accumulated Leap Seconds=37
+  { 2460638.50, 69.132418 }, //24 November 2024, UT1-UTC= 0.0515822, Accumulated Leap Seconds=37
+  { 2460639.50, 69.132953 }, //25 November 2024, UT1-UTC= 0.0510474, Accumulated Leap Seconds=37
+  { 2460640.50, 69.133459 }, //26 November 2024, UT1-UTC= 0.0505410, Accumulated Leap Seconds=37
+  { 2460641.50, 69.133978 }, //27 November 2024, UT1-UTC= 0.0500218, Accumulated Leap Seconds=37
+  { 2460642.50, 69.134370 }, //28 November 2024, UT1-UTC= 0.0496303, Accumulated Leap Seconds=37
+  { 2460643.50, 69.134577 }, //29 November 2024, UT1-UTC= 0.0494232, Accumulated Leap Seconds=37
+  { 2460644.50, 69.134607 }, //30 November 2024, UT1-UTC= 0.0493933, Accumulated Leap Seconds=37
+  { 2460645.50, 69.134475 }, //01 December 2024, UT1-UTC= 0.0495247, Accumulated Leap Seconds=37
+  { 2460646.50, 69.134216 }, //02 December 2024, UT1-UTC= 0.0497840, Accumulated Leap Seconds=37
+  { 2460647.50, 69.133821 }, //03 December 2024, UT1-UTC= 0.0501791, Accumulated Leap Seconds=37
+  { 2460648.50, 69.133407 }, //04 December 2024, UT1-UTC= 0.0505928, Accumulated Leap Seconds=37
+  { 2460649.50, 69.133066 }, //05 December 2024, UT1-UTC= 0.0509343, Accumulated Leap Seconds=37
+  { 2460650.50, 69.132852 }, //06 December 2024, UT1-UTC= 0.0511482, Accumulated Leap Seconds=37
+  { 2460651.50, 69.132859 }, //07 December 2024, UT1-UTC= 0.0511405, Accumulated Leap Seconds=37
+  { 2460652.50, 69.133139 }, //08 December 2024, UT1-UTC= 0.0508605, Accumulated Leap Seconds=37
+  { 2460653.50, 69.133685 }, //09 December 2024, UT1-UTC= 0.0503146, Accumulated Leap Seconds=37
+  { 2460654.50, 69.134332 }, //10 December 2024, UT1-UTC= 0.0496681, Accumulated Leap Seconds=37
+  { 2460655.50, 69.135067 }, //11 December 2024, UT1-UTC= 0.0489325, Accumulated Leap Seconds=37
+  { 2460656.50, 69.135642 }, //12 December 2024, UT1-UTC= 0.0483583, Accumulated Leap Seconds=37
+  { 2460657.50, 69.135947 }, //13 December 2024, UT1-UTC= 0.0480534, Accumulated Leap Seconds=37
+  { 2460658.50, 69.136049 }, //14 December 2024, UT1-UTC= 0.0479505, Accumulated Leap Seconds=37
+  { 2460659.50, 69.135893 }, //15 December 2024, UT1-UTC= 0.0481073, Accumulated Leap Seconds=37
+  { 2460660.50, 69.135634 }, //16 December 2024, UT1-UTC= 0.0483659, Accumulated Leap Seconds=37
+  { 2460661.50, 69.135325 }, //17 December 2024, UT1-UTC= 0.0486749, Accumulated Leap Seconds=37
+  { 2460662.50, 69.135177 }, //18 December 2024, UT1-UTC= 0.0488232, Accumulated Leap Seconds=37
+  { 2460663.50, 69.135203 }, //19 December 2024, UT1-UTC= 0.0487966, Accumulated Leap Seconds=37
+  { 2460664.50, 69.135476 }, //20 December 2024, UT1-UTC= 0.0485236, Accumulated Leap Seconds=37
+  { 2460665.50, 69.135959 }, //21 December 2024, UT1-UTC= 0.0480413, Accumulated Leap Seconds=37
+  { 2460666.50, 69.136522 }, //22 December 2024, UT1-UTC= 0.0474784, Accumulated Leap Seconds=37
+  { 2460667.50, 69.137128 }, //23 December 2024, UT1-UTC= 0.0468719, Accumulated Leap Seconds=37
+  { 2460668.50, 69.137716 }, //24 December 2024, UT1-UTC= 0.0462839, Accumulated Leap Seconds=37
+  { 2460669.50, 69.138199 }, //25 December 2024, UT1-UTC= 0.0458006, Accumulated Leap Seconds=37
+  { 2460670.50, 69.138533 }, //26 December 2024, UT1-UTC= 0.0454669, Accumulated Leap Seconds=37
+  { 2460671.50, 69.138721 }, //27 December 2024, UT1-UTC= 0.0452790, Accumulated Leap Seconds=37
+  { 2460672.50, 69.138753 }, //28 December 2024, UT1-UTC= 0.0452471, Accumulated Leap Seconds=37
+  { 2460673.50, 69.138581 }, //29 December 2024, UT1-UTC= 0.0454190, Accumulated Leap Seconds=37
+  { 2460674.50, 69.138318 }, //30 December 2024, UT1-UTC= 0.0456819, Accumulated Leap Seconds=37
+  { 2460675.50, 69.138006 }, //31 December 2024, UT1-UTC= 0.0459943, Accumulated Leap Seconds=37
+  { 2460676.50, 69.137733 }, //01 January 2025, UT1-UTC= 0.0462673, Accumulated Leap Seconds=37
+  { 2460677.50, 69.137596 }, //02 January 2025, UT1-UTC= 0.0464040, Accumulated Leap Seconds=37
+  { 2460678.50, 69.137666 }, //03 January 2025, UT1-UTC= 0.0463344, Accumulated Leap Seconds=37
+  { 2460679.50, 69.138095 }, //04 January 2025, UT1-UTC= 0.0459051, Accumulated Leap Seconds=37
+  { 2460680.50, 69.138731 }, //05 January 2025, UT1-UTC= 0.0452691, Accumulated Leap Seconds=37
+  { 2460681.50, 69.139566 }, //06 January 2025, UT1-UTC= 0.0444337, Accumulated Leap Seconds=37
+  { 2460682.50, 69.140418 }, //07 January 2025, UT1-UTC= 0.0435819, Accumulated Leap Seconds=37
+  { 2460683.50, 69.141073 }, //08 January 2025, UT1-UTC= 0.0429268, Accumulated Leap Seconds=37
+  { 2460684.50, 69.141469 }, //09 January 2025, UT1-UTC= 0.0425308, Accumulated Leap Seconds=37
+  { 2460685.50, 69.141537 }, //10 January 2025, UT1-UTC= 0.0424629, Accumulated Leap Seconds=37
+  { 2460686.50, 69.141339 }, //11 January 2025, UT1-UTC= 0.0426615, Accumulated Leap Seconds=37
+  { 2460687.50, 69.140982 }, //12 January 2025, UT1-UTC= 0.0430183, Accumulated Leap Seconds=37
+  { 2460688.50, 69.140514 }, //13 January 2025, UT1-UTC= 0.0434857, Accumulated Leap Seconds=37
+  { 2460689.50, 69.140010 }, //14 January 2025, UT1-UTC= 0.0439896, Accumulated Leap Seconds=37
+  { 2460690.50, 69.139644 }, //15 January 2025, UT1-UTC= 0.0443560, Accumulated Leap Seconds=37
+  { 2460691.50, 69.139445 }, //16 January 2025, UT1-UTC= 0.0445550, Accumulated Leap Seconds=37
+  { 2460692.50, 69.139412 }, //17 January 2025, UT1-UTC= 0.0445879, Accumulated Leap Seconds=37
+  { 2460693.50, 69.139503 }, //18 January 2025, UT1-UTC= 0.0444969, Accumulated Leap Seconds=37
+  { 2460694.50, 69.139652 }, //19 January 2025, UT1-UTC= 0.0443484, Accumulated Leap Seconds=37
+  { 2460695.50, 69.139829 }, //20 January 2025, UT1-UTC= 0.0441706, Accumulated Leap Seconds=37
+  { 2460696.50, 69.139902 }, //21 January 2025, UT1-UTC= 0.0440976, Accumulated Leap Seconds=37
+  { 2460697.50, 69.139871 }, //22 January 2025, UT1-UTC= 0.0441289, Accumulated Leap Seconds=37
+  { 2460698.50, 69.139636 }, //23 January 2025, UT1-UTC= 0.0443637, Accumulated Leap Seconds=37
+  { 2460699.50, 69.139203 }, //24 January 2025, UT1-UTC= 0.0447968, Accumulated Leap Seconds=37
+  { 2460700.50, 69.138530 }, //25 January 2025, UT1-UTC= 0.0454701, Accumulated Leap Seconds=37
+  { 2460701.50, 69.137822 }, //26 January 2025, UT1-UTC= 0.0461783, Accumulated Leap Seconds=37
+  { 2460702.50, 69.137069 }, //27 January 2025, UT1-UTC= 0.0469314, Accumulated Leap Seconds=37
+  { 2460703.50, 69.136447 }, //28 January 2025, UT1-UTC= 0.0475530, Accumulated Leap Seconds=37
+  { 2460704.50, 69.136100 }, //29 January 2025, UT1-UTC= 0.0479003, Accumulated Leap Seconds=37
+  { 2460705.50, 69.135956 }, //30 January 2025, UT1-UTC= 0.0480437, Accumulated Leap Seconds=37
+  { 2460706.50, 69.136089 }, //31 January 2025, UT1-UTC= 0.0479105, Accumulated Leap Seconds=37
+  { 2460707.50, 69.136553 }, //01 February 2025, UT1-UTC= 0.0474465, Accumulated Leap Seconds=37
+  { 2460708.50, 69.137186 }, //02 February 2025, UT1-UTC= 0.0468143, Accumulated Leap Seconds=37
+  { 2460709.50, 69.137805 }, //03 February 2025, UT1-UTC= 0.0461952, Accumulated Leap Seconds=37
+  { 2460710.50, 69.138303 }, //04 February 2025, UT1-UTC= 0.0456971, Accumulated Leap Seconds=37
+  { 2460711.50, 69.138589 }, //05 February 2025, UT1-UTC= 0.0454107, Accumulated Leap Seconds=37
+  { 2460712.50, 69.138568 }, //06 February 2025, UT1-UTC= 0.0454315, Accumulated Leap Seconds=37
+  { 2460713.50, 69.138276 }, //07 February 2025, UT1-UTC= 0.0457240, Accumulated Leap Seconds=37
+  { 2460714.50, 69.137852 }, //08 February 2025, UT1-UTC= 0.0461476, Accumulated Leap Seconds=37
+  { 2460715.50, 69.137366 }, //09 February 2025, UT1-UTC= 0.0466340, Accumulated Leap Seconds=37
+  { 2460716.50, 69.137019 }, //10 February 2025, UT1-UTC= 0.0469810, Accumulated Leap Seconds=37
+  { 2460717.50, 69.136828 }, //11 February 2025, UT1-UTC= 0.0471723, Accumulated Leap Seconds=37
+  { 2460718.50, 69.136771 }, //12 February 2025, UT1-UTC= 0.0472286, Accumulated Leap Seconds=37
+  { 2460719.50, 69.136927 }, //13 February 2025, UT1-UTC= 0.0470728, Accumulated Leap Seconds=37
+  { 2460720.50, 69.137226 }, //14 February 2025, UT1-UTC= 0.0467736, Accumulated Leap Seconds=37
+  { 2460721.50, 69.137693 }, //15 February 2025, UT1-UTC= 0.0463069, Accumulated Leap Seconds=37
+  { 2460722.50, 69.138084 }, //16 February 2025, UT1-UTC= 0.0459161, Accumulated Leap Seconds=37
+  { 2460723.50, 69.138393 }, //17 February 2025, UT1-UTC= 0.0456069, Accumulated Leap Seconds=37
+  { 2460724.50, 69.138560 }, //18 February 2025, UT1-UTC= 0.0454397, Accumulated Leap Seconds=37
+  { 2460725.50, 69.138533 }, //19 February 2025, UT1-UTC= 0.0454665, Accumulated Leap Seconds=37
+  { 2460726.50, 69.138357 }, //20 February 2025, UT1-UTC= 0.0456433, Accumulated Leap Seconds=37
+  { 2460727.50, 69.138081 }, //21 February 2025, UT1-UTC= 0.0459189, Accumulated Leap Seconds=37
+  { 2460728.50, 69.137704 }, //22 February 2025, UT1-UTC= 0.0462958, Accumulated Leap Seconds=37
+  { 2460729.50, 69.137263 }, //23 February 2025, UT1-UTC= 0.0467373, Accumulated Leap Seconds=37
+  { 2460730.50, 69.136839 }, //24 February 2025, UT1-UTC= 0.0471608, Accumulated Leap Seconds=37
+  { 2460731.50, 69.136584 }, //25 February 2025, UT1-UTC= 0.0474162, Accumulated Leap Seconds=37
+  { 2460732.50, 69.136619 }, //26 February 2025, UT1-UTC= 0.0473812, Accumulated Leap Seconds=37
+  { 2460733.50, 69.136926 }, //27 February 2025, UT1-UTC= 0.0470745, Accumulated Leap Seconds=37
+  { 2460734.50, 69.137519 }, //28 February 2025, UT1-UTC= 0.0464809, Accumulated Leap Seconds=37
+  { 2460735.50, 69.138364 }, //01 March 2025, UT1-UTC= 0.0456357, Accumulated Leap Seconds=37
+  { 2460736.50, 69.139262 }, //02 March 2025, UT1-UTC= 0.0447383, Accumulated Leap Seconds=37
+  { 2460737.50, 69.140086 }, //03 March 2025, UT1-UTC= 0.0439141, Accumulated Leap Seconds=37
+  { 2460738.50, 69.140685 }, //04 March 2025, UT1-UTC= 0.0433147, Accumulated Leap Seconds=37
+  { 2460739.50, 69.140886 }, //05 March 2025, UT1-UTC= 0.0431139, Accumulated Leap Seconds=37
+  { 2460740.50, 69.140819 }, //06 March 2025, UT1-UTC= 0.0431809, Accumulated Leap Seconds=37
+  { 2460741.50, 69.140626 }, //07 March 2025, UT1-UTC= 0.0433737, Accumulated Leap Seconds=37
+  { 2460742.50, 69.140325 }, //08 March 2025, UT1-UTC= 0.0436746, Accumulated Leap Seconds=37
+  { 2460743.50, 69.139967 }, //09 March 2025, UT1-UTC= 0.0440331, Accumulated Leap Seconds=37
+  { 2460744.50, 69.139743 }, //10 March 2025, UT1-UTC= 0.0442572, Accumulated Leap Seconds=37
+  { 2460745.50, 69.139692 }, //11 March 2025, UT1-UTC= 0.0443077, Accumulated Leap Seconds=37
+  { 2460746.50, 69.139823 }, //12 March 2025, UT1-UTC= 0.0441771, Accumulated Leap Seconds=37
+  { 2460747.50, 69.140145 }, //13 March 2025, UT1-UTC= 0.0438553, Accumulated Leap Seconds=37
+  { 2460748.50, 69.140605 }, //14 March 2025, UT1-UTC= 0.0433951, Accumulated Leap Seconds=37
+  { 2460749.50, 69.141122 }, //15 March 2025, UT1-UTC= 0.0428780, Accumulated Leap Seconds=37
+  { 2460750.50, 69.141630 }, //16 March 2025, UT1-UTC= 0.0423703, Accumulated Leap Seconds=37
+  { 2460751.50, 69.142008 }, //17 March 2025, UT1-UTC= 0.0419917, Accumulated Leap Seconds=37
+  { 2460752.50, 69.142301 }, //18 March 2025, UT1-UTC= 0.0416988, Accumulated Leap Seconds=37
+  { 2460753.50, 69.142463 }, //19 March 2025, UT1-UTC= 0.0415366, Accumulated Leap Seconds=37
+  { 2460754.50, 69.142495 }, //20 March 2025, UT1-UTC= 0.0415048, Accumulated Leap Seconds=37
+  { 2460755.50, 69.142344 }, //21 March 2025, UT1-UTC= 0.0416559, Accumulated Leap Seconds=37
+  { 2460756.50, 69.142154 }, //22 March 2025, UT1-UTC= 0.0418462, Accumulated Leap Seconds=37
+  { 2460757.50, 69.141939 }, //23 March 2025, UT1-UTC= 0.0420613, Accumulated Leap Seconds=37
+  { 2460758.50, 69.141784 }, //24 March 2025, UT1-UTC= 0.0422162, Accumulated Leap Seconds=37
+  { 2460759.50, 69.141789 }, //25 March 2025, UT1-UTC= 0.0422110, Accumulated Leap Seconds=37
+  { 2460760.50, 69.142066 }, //26 March 2025, UT1-UTC= 0.0419335, Accumulated Leap Seconds=37
+  { 2460761.50, 69.142642 }, //27 March 2025, UT1-UTC= 0.0413583, Accumulated Leap Seconds=37
+  { 2460762.50, 69.143488 }, //28 March 2025, UT1-UTC= 0.0405118, Accumulated Leap Seconds=37
+  { 2460763.50, 69.144564 }, //29 March 2025, UT1-UTC= 0.0394363, Accumulated Leap Seconds=37
+  { 2460764.50, 69.145640 }, //30 March 2025, UT1-UTC= 0.0383605, Accumulated Leap Seconds=37
+  { 2460765.50, 69.146512 }, //31 March 2025, UT1-UTC= 0.0374881, Accumulated Leap Seconds=37
+  { 2460766.50, 69.147075 }, //01 April 2025, UT1-UTC= 0.0369248, Accumulated Leap Seconds=37
+  { 2460767.50, 69.147316 }, //02 April 2025, UT1-UTC= 0.0366841, Accumulated Leap Seconds=37
+  { 2460768.50, 69.147212 }, //03 April 2025, UT1-UTC= 0.0367877, Accumulated Leap Seconds=37
+  { 2460769.50, 69.146984 }, //04 April 2025, UT1-UTC= 0.0370160, Accumulated Leap Seconds=37
+  { 2460770.50, 69.146764 }, //05 April 2025, UT1-UTC= 0.0372362, Accumulated Leap Seconds=37
+  { 2460771.50, 69.146663 }, //06 April 2025, UT1-UTC= 0.0373366, Accumulated Leap Seconds=37
+  { 2460772.50, 69.146749 }, //07 April 2025, UT1-UTC= 0.0372508, Accumulated Leap Seconds=37
+  { 2460773.50, 69.147053 }, //08 April 2025, UT1-UTC= 0.0369471, Accumulated Leap Seconds=37
+  { 2460774.50, 69.147539 }, //09 April 2025, UT1-UTC= 0.0364610, Accumulated Leap Seconds=37
+  { 2460775.50, 69.148158 }, //10 April 2025, UT1-UTC= 0.0358415, Accumulated Leap Seconds=37
+  { 2460776.50, 69.148804 }, //11 April 2025, UT1-UTC= 0.0351960, Accumulated Leap Seconds=37
+  { 2460777.50, 69.149449 }, //12 April 2025, UT1-UTC= 0.0345506, Accumulated Leap Seconds=37
+  { 2460778.50, 69.150019 }, //13 April 2025, UT1-UTC= 0.0339808, Accumulated Leap Seconds=37
+  { 2460779.50, 69.150435 }, //14 April 2025, UT1-UTC= 0.0335647, Accumulated Leap Seconds=37
+  { 2460780.50, 69.150656 }, //15 April 2025, UT1-UTC= 0.0333442, Accumulated Leap Seconds=37
+  { 2460781.50, 69.150708 }, //16 April 2025, UT1-UTC= 0.0332918, Accumulated Leap Seconds=37
+  { 2460782.50, 69.150556 }, //17 April 2025, UT1-UTC= 0.0334435, Accumulated Leap Seconds=37
+  { 2460783.50, 69.150249 }, //18 April 2025, UT1-UTC= 0.0337515, Accumulated Leap Seconds=37
+  { 2460784.50, 69.149945 }, //19 April 2025, UT1-UTC= 0.0340553, Accumulated Leap Seconds=37
+  { 2460785.50, 69.149691 }, //20 April 2025, UT1-UTC= 0.0343090, Accumulated Leap Seconds=37
+  { 2460786.50, 69.149562 }, //21 April 2025, UT1-UTC= 0.0344385, Accumulated Leap Seconds=37
+  { 2460787.50, 69.149643 }, //22 April 2025, UT1-UTC= 0.0343565, Accumulated Leap Seconds=37
+  { 2460788.50, 69.149959 }, //23 April 2025, UT1-UTC= 0.0340409, Accumulated Leap Seconds=37
+  { 2460789.50, 69.150544 }, //24 April 2025, UT1-UTC= 0.0334557, Accumulated Leap Seconds=37
+  { 2460790.50, 69.151386 }, //25 April 2025, UT1-UTC= 0.0326140, Accumulated Leap Seconds=37
+  { 2460791.50, 69.152380 }, //26 April 2025, UT1-UTC= 0.0316202, Accumulated Leap Seconds=37
+  { 2460792.50, 69.153276 }, //27 April 2025, UT1-UTC= 0.0307244, Accumulated Leap Seconds=37
+  { 2460793.50, 69.153954 }, //28 April 2025, UT1-UTC= 0.0300455, Accumulated Leap Seconds=37
+  { 2460794.50, 69.154347 }, //29 April 2025, UT1-UTC= 0.0296529, Accumulated Leap Seconds=37
+  { 2460795.50, 69.154431 }, //30 April 2025, UT1-UTC= 0.0295695, Accumulated Leap Seconds=37
+  { 2460796.50, 69.154217 }, //01 May 2025, UT1-UTC= 0.0297827, Accumulated Leap Seconds=37
+  { 2460797.50, 69.153907 }, //02 May 2025, UT1-UTC= 0.0300933, Accumulated Leap Seconds=37
+  { 2460798.50, 69.153708 }, //03 May 2025, UT1-UTC= 0.0302921, Accumulated Leap Seconds=37
+  { 2460799.50, 69.153630 }, //04 May 2025, UT1-UTC= 0.0303696, Accumulated Leap Seconds=37
+  { 2460800.50, 69.153695 }, //05 May 2025, UT1-UTC= 0.0303047, Accumulated Leap Seconds=37
+  { 2460801.50, 69.153932 }, //06 May 2025, UT1-UTC= 0.0300678, Accumulated Leap Seconds=37
+  { 2460802.50, 69.154311 }, //07 May 2025, UT1-UTC= 0.0296892, Accumulated Leap Seconds=37
+  { 2460803.50, 69.154685 }, //08 May 2025, UT1-UTC= 0.0293147, Accumulated Leap Seconds=37
+  { 2460804.50, 69.155019 }, //09 May 2025, UT1-UTC= 0.0289807, Accumulated Leap Seconds=37
+  { 2460805.50, 69.155278 }, //10 May 2025, UT1-UTC= 0.0287222, Accumulated Leap Seconds=37
+  { 2460806.50, 69.155453 }, //11 May 2025, UT1-UTC= 0.0285467, Accumulated Leap Seconds=37
+  { 2460807.50, 69.155528 }, //12 May 2025, UT1-UTC= 0.0284718, Accumulated Leap Seconds=37
+  { 2460808.50, 69.155439 }, //13 May 2025, UT1-UTC= 0.0285607, Accumulated Leap Seconds=37
+  { 2460809.50, 69.155231 }, //14 May 2025, UT1-UTC= 0.0287687, Accumulated Leap Seconds=37
+  { 2460810.50, 69.154865 }, //15 May 2025, UT1-UTC= 0.0291352, Accumulated Leap Seconds=37
+  { 2460811.50, 69.154431 }, //16 May 2025, UT1-UTC= 0.0295694, Accumulated Leap Seconds=37
+  { 2460812.50, 69.154003 }, //17 May 2025, UT1-UTC= 0.0299968, Accumulated Leap Seconds=37
+  { 2460813.50, 69.153664 }, //18 May 2025, UT1-UTC= 0.0303362, Accumulated Leap Seconds=37
+  { 2460814.50, 69.153466 }, //19 May 2025, UT1-UTC= 0.0305341, Accumulated Leap Seconds=37
+  { 2460815.50, 69.153407 }, //20 May 2025, UT1-UTC= 0.0305926, Accumulated Leap Seconds=37
+  { 2460816.50, 69.153574 }, //21 May 2025, UT1-UTC= 0.0304257, Accumulated Leap Seconds=37
+  { 2460817.50, 69.154051 }, //22 May 2025, UT1-UTC= 0.0299494, Accumulated Leap Seconds=37
+  { 2460818.50, 69.154674 }, //23 May 2025, UT1-UTC= 0.0293263, Accumulated Leap Seconds=37
+  { 2460819.50, 69.155455 }, //24 May 2025, UT1-UTC= 0.0285448, Accumulated Leap Seconds=37
+  { 2460820.50, 69.156114 }, //25 May 2025, UT1-UTC= 0.0278859, Accumulated Leap Seconds=37
+  { 2460821.50, 69.156486 }, //26 May 2025, UT1-UTC= 0.0275137, Accumulated Leap Seconds=37
+  { 2460822.50, 69.156549 }, //27 May 2025, UT1-UTC= 0.0274509, Accumulated Leap Seconds=37
+  { 2460823.50, 69.156290 }, //28 May 2025, UT1-UTC= 0.0277099, Accumulated Leap Seconds=37
+  { 2460824.50, 69.155887 }, //29 May 2025, UT1-UTC= 0.0281134, Accumulated Leap Seconds=37
+  { 2460825.50, 69.155489 }, //30 May 2025, UT1-UTC= 0.0285111, Accumulated Leap Seconds=37
+  { 2460826.50, 69.155201 }, //31 May 2025, UT1-UTC= 0.0287994, Accumulated Leap Seconds=37
+  { 2460827.50, 69.155013 }, //01 June 2025, UT1-UTC= 0.0289868, Accumulated Leap Seconds=37
+  { 2460828.50, 69.154970 }, //02 June 2025, UT1-UTC= 0.0290301, Accumulated Leap Seconds=37
+  { 2460829.50, 69.155024 }, //03 June 2025, UT1-UTC= 0.0289761, Accumulated Leap Seconds=37
+  { 2460830.50, 69.155150 }, //04 June 2025, UT1-UTC= 0.0288497, Accumulated Leap Seconds=37
+  { 2460831.50, 69.155270 }, //05 June 2025, UT1-UTC= 0.0287299, Accumulated Leap Seconds=37
+  { 2460832.50, 69.155326 }, //06 June 2025, UT1-UTC= 0.0286740, Accumulated Leap Seconds=37
+  { 2460833.50, 69.155301 }, //07 June 2025, UT1-UTC= 0.0286988, Accumulated Leap Seconds=37
+  { 2460834.50, 69.155121 }, //08 June 2025, UT1-UTC= 0.0288788, Accumulated Leap Seconds=37
+  { 2460835.50, 69.154664 }, //09 June 2025, UT1-UTC= 0.0293356, Accumulated Leap Seconds=37
+  { 2460836.50, 69.153971 }, //10 June 2025, UT1-UTC= 0.0300291, Accumulated Leap Seconds=37
+  { 2460837.50, 69.153157 }, //11 June 2025, UT1-UTC= 0.0308434, Accumulated Leap Seconds=37
+  { 2460838.50, 69.152232 }, //12 June 2025, UT1-UTC= 0.0317679, Accumulated Leap Seconds=37
+  { 2460839.50, 69.151279 }, //13 June 2025, UT1-UTC= 0.0327215, Accumulated Leap Seconds=37
+  { 2460840.50, 69.150393 }, //14 June 2025, UT1-UTC= 0.0336073, Accumulated Leap Seconds=37
+  { 2460841.50, 69.149726 }, //15 June 2025, UT1-UTC= 0.0342743, Accumulated Leap Seconds=37
+  { 2460842.50, 69.149208 }, //16 June 2025, UT1-UTC= 0.0347921, Accumulated Leap Seconds=37
+  { 2460843.50, 69.148942 }, //17 June 2025, UT1-UTC= 0.0350584, Accumulated Leap Seconds=37
+  { 2460844.50, 69.148873 }, //18 June 2025, UT1-UTC= 0.0351268, Accumulated Leap Seconds=37
+  { 2460845.50, 69.148955 }, //19 June 2025, UT1-UTC= 0.0350448, Accumulated Leap Seconds=37
+  { 2460846.50, 69.149096 }, //20 June 2025, UT1-UTC= 0.0349044, Accumulated Leap Seconds=37
+  { 2460847.50, 69.149095 }, //21 June 2025, UT1-UTC= 0.0349050, Accumulated Leap Seconds=37
+  { 2460848.50, 69.148886 }, //22 June 2025, UT1-UTC= 0.0351139, Accumulated Leap Seconds=37
+  { 2460849.50, 69.148178 }, //23 June 2025, UT1-UTC= 0.0358217, Accumulated Leap Seconds=37
+  { 2460850.50, 69.147180 }, //24 June 2025, UT1-UTC= 0.0368204, Accumulated Leap Seconds=37
+  { 2460851.50, 69.146055 }, //25 June 2025, UT1-UTC= 0.0379449, Accumulated Leap Seconds=37
+  { 2460852.50, 69.144842 }, //26 June 2025, UT1-UTC= 0.0391584, Accumulated Leap Seconds=37
+  { 2460853.50, 69.143653 }, //27 June 2025, UT1-UTC= 0.0403467, Accumulated Leap Seconds=37
+  { 2460854.50, 69.142612 }, //28 June 2025, UT1-UTC= 0.0413882, Accumulated Leap Seconds=37
+  { 2460855.50, 69.141794 }, //29 June 2025, UT1-UTC= 0.0422057, Accumulated Leap Seconds=37
+  { 2460856.50, 69.141147 }, //30 June 2025, UT1-UTC= 0.0428531, Accumulated Leap Seconds=37
+  { 2460857.50, 69.140584 }, //01 July 2025, UT1-UTC= 0.0434161, Accumulated Leap Seconds=37
+  { 2460858.50, 69.140118 }, //02 July 2025, UT1-UTC= 0.0438823, Accumulated Leap Seconds=37
+  { 2460859.50, 69.139643 }, //03 July 2025, UT1-UTC= 0.0443565, Accumulated Leap Seconds=37
+  { 2460860.50, 69.139079 }, //04 July 2025, UT1-UTC= 0.0449210, Accumulated Leap Seconds=37
+  { 2460861.50, 69.138363 }, //05 July 2025, UT1-UTC= 0.0456370, Accumulated Leap Seconds=37
+  { 2460862.50, 69.137403 }, //06 July 2025, UT1-UTC= 0.0465965, Accumulated Leap Seconds=37
+  { 2460863.50, 69.136218 }, //07 July 2025, UT1-UTC= 0.0477821, Accumulated Leap Seconds=37
+  { 2460864.50, 69.134921 }, //08 July 2025, UT1-UTC= 0.0490790, Accumulated Leap Seconds=37
+  { 2460865.50, 69.133617 }, //09 July 2025, UT1-UTC= 0.0503832, Accumulated Leap Seconds=37
+  { 2460866.50, 69.132234 }, //10 July 2025, UT1-UTC= 0.0517660, Accumulated Leap Seconds=37
+  { 2460867.50, 69.130927 }, //11 July 2025, UT1-UTC= 0.0530733, Accumulated Leap Seconds=37
+  { 2460868.50, 69.129813 }, //12 July 2025, UT1-UTC= 0.0541865, Accumulated Leap Seconds=37
+  { 2460869.50, 69.128988 }, //13 July 2025, UT1-UTC= 0.0550115, Accumulated Leap Seconds=37
+  { 2460870.50, 69.128424 }, //14 July 2025, UT1-UTC= 0.0555761, Accumulated Leap Seconds=37
+  { 2460871.50, 69.128184 }, //15 July 2025, UT1-UTC= 0.0558158, Accumulated Leap Seconds=37
+  { 2460872.50, 69.128174 }, //16 July 2025, UT1-UTC= 0.0558262, Accumulated Leap Seconds=37
+  { 2460873.50, 69.128086 }, //17 July 2025, UT1-UTC= 0.0559141, Accumulated Leap Seconds=37
+  { 2460874.50, 69.127893 }, //18 July 2025, UT1-UTC= 0.0561069, Accumulated Leap Seconds=37
+  { 2460875.50, 69.127672 }, //19 July 2025, UT1-UTC= 0.0563281, Accumulated Leap Seconds=37
+  { 2460876.50, 69.127198 }, //20 July 2025, UT1-UTC= 0.0568023, Accumulated Leap Seconds=37
+  { 2460877.50, 69.126532 }, //21 July 2025, UT1-UTC= 0.0574677, Accumulated Leap Seconds=37
+  { 2460878.50, 69.125642 }, //22 July 2025, UT1-UTC= 0.0583578, Accumulated Leap Seconds=37
+  { 2460879.50, 69.124810 }, //23 July 2025, UT1-UTC= 0.0591900, Accumulated Leap Seconds=37
+  { 2460880.50, 69.124000 }, //24 July 2025, UT1-UTC= 0.0600000, Accumulated Leap Seconds=37
+  { 2460881.50, 69.123351 }, //25 July 2025, UT1-UTC= 0.0606487, Accumulated Leap Seconds=37
+  { 2460882.50, 69.122945 }, //26 July 2025, UT1-UTC= 0.0610552, Accumulated Leap Seconds=37
+  { 2460883.50, 69.122727 }, //27 July 2025, UT1-UTC= 0.0612726, Accumulated Leap Seconds=37
+  { 2460884.50, 69.122627 }, //28 July 2025, UT1-UTC= 0.0613727, Accumulated Leap Seconds=37
+  { 2460885.50, 69.122557 }, //29 July 2025, UT1-UTC= 0.0614430, Accumulated Leap Seconds=37
+  { 2460886.50, 69.122475 }, //30 July 2025, UT1-UTC= 0.0615251, Accumulated Leap Seconds=37
+  { 2460887.50, 69.122295 }, //31 July 2025, UT1-UTC= 0.0617052, Accumulated Leap Seconds=37
+  { 2460888.50, 69.121865 }, //01 August 2025, UT1-UTC= 0.0621353, Accumulated Leap Seconds=37
+  { 2460889.50, 69.121251 }, //02 August 2025, UT1-UTC= 0.0627491, Accumulated Leap Seconds=37
+  { 2460890.50, 69.120366 }, //03 August 2025, UT1-UTC= 0.0636339, Accumulated Leap Seconds=37
+  { 2460891.50, 69.119227 }, //04 August 2025, UT1-UTC= 0.0647733, Accumulated Leap Seconds=37
+  { 2460892.50, 69.117965 }, //05 August 2025, UT1-UTC= 0.0660351, Accumulated Leap Seconds=37
+  { 2460893.50, 69.116638 }, //06 August 2025, UT1-UTC= 0.0673619, Accumulated Leap Seconds=37
+  { 2460894.50, 69.115348 }, //07 August 2025, UT1-UTC= 0.0686522, Accumulated Leap Seconds=37
+  { 2460895.50, 69.114167 }, //08 August 2025, UT1-UTC= 0.0698331, Accumulated Leap Seconds=37
+  { 2460896.50, 69.113241 }, //09 August 2025, UT1-UTC= 0.0707590, Accumulated Leap Seconds=37
+  { 2460897.50, 69.112571 }, //10 August 2025, UT1-UTC= 0.0714291, Accumulated Leap Seconds=37
+  { 2460898.50, 69.112168 }, //11 August 2025, UT1-UTC= 0.0718324, Accumulated Leap Seconds=37
+  { 2460899.50, 69.112012 }, //12 August 2025, UT1-UTC= 0.0719877, Accumulated Leap Seconds=37
+  { 2460900.50, 69.111963 }, //13 August 2025, UT1-UTC= 0.0720369, Accumulated Leap Seconds=37
+  { 2460901.50, 69.111860 }, //14 August 2025, UT1-UTC= 0.0721403, Accumulated Leap Seconds=37
+  { 2460902.50, 69.111609 }, //15 August 2025, UT1-UTC= 0.0723909, Accumulated Leap Seconds=37
+  { 2460903.50, 69.111167 }, //16 August 2025, UT1-UTC= 0.0728331, Accumulated Leap Seconds=37
+  { 2460904.50, 69.110419 }, //17 August 2025, UT1-UTC= 0.0735807, Accumulated Leap Seconds=37
+  { 2460905.50, 69.109476 }, //18 August 2025, UT1-UTC= 0.0745242, Accumulated Leap Seconds=37
+  { 2460906.50, 69.108375 }, //19 August 2025, UT1-UTC= 0.0756245, Accumulated Leap Seconds=37
+  { 2460907.50, 69.107237 }, //20 August 2025, UT1-UTC= 0.0767629, Accumulated Leap Seconds=37
+  { 2460908.50, 69.106233 }, //21 August 2025, UT1-UTC= 0.0777675, Accumulated Leap Seconds=37
+  { 2460909.50, 69.105380 }, //22 August 2025, UT1-UTC= 0.0786197, Accumulated Leap Seconds=37
+  { 2460910.50, 69.104683 }, //23 August 2025, UT1-UTC= 0.0793169, Accumulated Leap Seconds=37
+  { 2460911.50, 69.104146 }, //24 August 2025, UT1-UTC= 0.0798540, Accumulated Leap Seconds=37
+  { 2460912.50, 69.103710 }, //25 August 2025, UT1-UTC= 0.0802899, Accumulated Leap Seconds=37
+  { 2460913.50, 69.103347 }, //26 August 2025, UT1-UTC= 0.0806535, Accumulated Leap Seconds=37
+  { 2460914.50, 69.102957 }, //27 August 2025, UT1-UTC= 0.0810433, Accumulated Leap Seconds=37
+  { 2460915.50, 69.102551 }, //28 August 2025, UT1-UTC= 0.0814490, Accumulated Leap Seconds=37
+  { 2460916.50, 69.102000 }, //29 August 2025, UT1-UTC= 0.0820002, Accumulated Leap Seconds=37
+  { 2460917.50, 69.101287 }, //30 August 2025, UT1-UTC= 0.0827130, Accumulated Leap Seconds=37
+  { 2460918.50, 69.100404 }, //31 August 2025, UT1-UTC= 0.0835958, Accumulated Leap Seconds=37
+  { 2460919.50, 69.099420 }, //01 September 2025, UT1-UTC= 0.0845797, Accumulated Leap Seconds=37
+  { 2460920.50, 69.098373 }, //02 September 2025, UT1-UTC= 0.0856269, Accumulated Leap Seconds=37
+  { 2460921.50, 69.097345 }, //03 September 2025, UT1-UTC= 0.0866550, Accumulated Leap Seconds=37
+  { 2460922.50, 69.096446 }, //04 September 2025, UT1-UTC= 0.0875544, Accumulated Leap Seconds=37
+  { 2460923.50, 69.095735 }, //05 September 2025, UT1-UTC= 0.0882653, Accumulated Leap Seconds=37
+  { 2460924.50, 69.095336 }, //06 September 2025, UT1-UTC= 0.0886644, Accumulated Leap Seconds=37
+  { 2460925.50, 69.095195 }, //07 September 2025, UT1-UTC= 0.0888046, Accumulated Leap Seconds=37
+  { 2460926.50, 69.095350 }, //08 September 2025, UT1-UTC= 0.0886504, Accumulated Leap Seconds=37
+  { 2460927.50, 69.095731 }, //09 September 2025, UT1-UTC= 0.0882691, Accumulated Leap Seconds=37
+  { 2460928.50, 69.096123 }, //10 September 2025, UT1-UTC= 0.0878766, Accumulated Leap Seconds=37
+  { 2460929.50, 69.096359 }, //11 September 2025, UT1-UTC= 0.0876406, Accumulated Leap Seconds=37
+  { 2460930.50, 69.096369 }, //12 September 2025, UT1-UTC= 0.0876305, Accumulated Leap Seconds=37
+  { 2460931.50, 69.096208 }, //13 September 2025, UT1-UTC= 0.0877921, Accumulated Leap Seconds=37
+  { 2460932.50, 69.095724 }, //14 September 2025, UT1-UTC= 0.0882761, Accumulated Leap Seconds=37
+  { 2460933.50, 69.095094 }, //15 September 2025, UT1-UTC= 0.0889058, Accumulated Leap Seconds=37
+  { 2460934.50, 69.094451 }, //16 September 2025, UT1-UTC= 0.0895494, Accumulated Leap Seconds=37
+  { 2460935.50, 69.093927 }, //17 September 2025, UT1-UTC= 0.0900733, Accumulated Leap Seconds=37
+  { 2460936.50, 69.093577 }, //18 September 2025, UT1-UTC= 0.0904229, Accumulated Leap Seconds=37
+  { 2460937.50, 69.093494 }, //19 September 2025, UT1-UTC= 0.0905056, Accumulated Leap Seconds=37
+  { 2460938.50, 69.093575 }, //20 September 2025, UT1-UTC= 0.0904255, Accumulated Leap Seconds=37
+  { 2460939.50, 69.093830 }, //21 September 2025, UT1-UTC= 0.0901698, Accumulated Leap Seconds=37
+  { 2460940.50, 69.094114 }, //22 September 2025, UT1-UTC= 0.0898864, Accumulated Leap Seconds=37
+  { 2460941.50, 69.094297 }, //23 September 2025, UT1-UTC= 0.0897026, Accumulated Leap Seconds=37
+  { 2460942.50, 69.094354 }, //24 September 2025, UT1-UTC= 0.0896457, Accumulated Leap Seconds=37
+  { 2460943.50, 69.094240 }, //25 September 2025, UT1-UTC= 0.0897601, Accumulated Leap Seconds=37
+  { 2460944.50, 69.093977 }, //26 September 2025, UT1-UTC= 0.0900230, Accumulated Leap Seconds=37
+  { 2460945.50, 69.093626 }, //27 September 2025, UT1-UTC= 0.0903738, Accumulated Leap Seconds=37
+  { 2460946.50, 69.093028 }, //28 September 2025, UT1-UTC= 0.0909724, Accumulated Leap Seconds=37
+  { 2460947.50, 69.092341 }, //29 September 2025, UT1-UTC= 0.0916590, Accumulated Leap Seconds=37
+  { 2460948.50, 69.091605 }, //30 September 2025, UT1-UTC= 0.0923950, Accumulated Leap Seconds=37
+  { 2460949.50, 69.090918 }, //01 October 2025, UT1-UTC= 0.0930825, Accumulated Leap Seconds=37
+  { 2460950.50, 69.090524 }, //02 October 2025, UT1-UTC= 0.0934760, Accumulated Leap Seconds=37
+  { 2460951.50, 69.090348 }, //03 October 2025, UT1-UTC= 0.0936522, Accumulated Leap Seconds=37
+  { 2460952.50, 69.090407 }, //04 October 2025, UT1-UTC= 0.0935932, Accumulated Leap Seconds=37
+  { 2460953.50, 69.090768 }, //05 October 2025, UT1-UTC= 0.0932321, Accumulated Leap Seconds=37
+  { 2460954.50, 69.091285 }, //06 October 2025, UT1-UTC= 0.0927150, Accumulated Leap Seconds=37
+  { 2460955.50, 69.091818 }, //07 October 2025, UT1-UTC= 0.0921824, Accumulated Leap Seconds=37
+  { 2460956.50, 69.092249 }, //08 October 2025, UT1-UTC= 0.0917510, Accumulated Leap Seconds=37
+  { 2460957.50, 69.092493 }, //09 October 2025, UT1-UTC= 0.0915073, Accumulated Leap Seconds=37
+  { 2460958.50, 69.092408 }, //10 October 2025, UT1-UTC= 0.0915915, Accumulated Leap Seconds=37
+  { 2460959.50, 69.091978 }, //11 October 2025, UT1-UTC= 0.0920217, Accumulated Leap Seconds=37
+  { 2460960.50, 69.091352 }, //12 October 2025, UT1-UTC= 0.0926478, Accumulated Leap Seconds=37
+  { 2460961.50, 69.090643 }, //13 October 2025, UT1-UTC= 0.0933573, Accumulated Leap Seconds=37
+  { 2460962.50, 69.090007 }, //14 October 2025, UT1-UTC= 0.0939932, Accumulated Leap Seconds=37
+  { 2460963.50, 69.089508 }, //15 October 2025, UT1-UTC= 0.0944917, Accumulated Leap Seconds=37
+  { 2460964.50, 69.089248 }, //16 October 2025, UT1-UTC= 0.0947518, Accumulated Leap Seconds=37
+  { 2460965.50, 69.089232 }, //17 October 2025, UT1-UTC= 0.0947683, Accumulated Leap Seconds=37
+  { 2460966.50, 69.089415 }, //18 October 2025, UT1-UTC= 0.0945854, Accumulated Leap Seconds=37
+  { 2460967.50, 69.089705 }, //19 October 2025, UT1-UTC= 0.0942946, Accumulated Leap Seconds=37
+  { 2460968.50, 69.090050 }, //20 October 2025, UT1-UTC= 0.0939498, Accumulated Leap Seconds=37
+  { 2460969.50, 69.090338 }, //21 October 2025, UT1-UTC= 0.0936616, Accumulated Leap Seconds=37
+  { 2460970.50, 69.090516 }, //22 October 2025, UT1-UTC= 0.0934837, Accumulated Leap Seconds=37
+  { 2460971.50, 69.090614 }, //23 October 2025, UT1-UTC= 0.0933859, Accumulated Leap Seconds=37
+  { 2460972.50, 69.090676 }, //24 October 2025, UT1-UTC= 0.0933243, Accumulated Leap Seconds=37
+  { 2460973.50, 69.090488 }, //25 October 2025, UT1-UTC= 0.0935123, Accumulated Leap Seconds=37
+  { 2460974.50, 69.090258 }, //26 October 2025, UT1-UTC= 0.0937419, Accumulated Leap Seconds=37
+  { 2460975.50, 69.089942 }, //27 October 2025, UT1-UTC= 0.0940579, Accumulated Leap Seconds=37
+  { 2460976.50, 69.089648 }, //28 October 2025, UT1-UTC= 0.0943521, Accumulated Leap Seconds=37
+  { 2460977.50, 69.089535 }, //29 October 2025, UT1-UTC= 0.0944651, Accumulated Leap Seconds=37
+  { 2460978.50, 69.089697 }, //30 October 2025, UT1-UTC= 0.0943030, Accumulated Leap Seconds=37
+  { 2460979.50, 69.090125 }, //31 October 2025, UT1-UTC= 0.0938752, Accumulated Leap Seconds=37
+  { 2460980.50, 69.090878 }, //01 November 2025, UT1-UTC= 0.0931224, Accumulated Leap Seconds=37
+  { 2460981.50, 69.091829 }, //02 November 2025, UT1-UTC= 0.0921710, Accumulated Leap Seconds=37
+  { 2460982.50, 69.092878 }, //03 November 2025, UT1-UTC= 0.0911221, Accumulated Leap Seconds=37
+  { 2460983.50, 69.093957 }, //04 November 2025, UT1-UTC= 0.0900434, Accumulated Leap Seconds=37
+  { 2460984.50, 69.094886 }, //05 November 2025, UT1-UTC= 0.0891141, Accumulated Leap Seconds=37
+  { 2460985.50, 69.095501 }, //06 November 2025, UT1-UTC= 0.0884985, Accumulated Leap Seconds=37
+  { 2460986.50, 69.095793 }, //07 November 2025, UT1-UTC= 0.0882069, Accumulated Leap Seconds=37
+  { 2460987.50, 69.095881 }, //08 November 2025, UT1-UTC= 0.0881186, Accumulated Leap Seconds=37
+  { 2460988.50, 69.095827 }, //09 November 2025, UT1-UTC= 0.0881734, Accumulated Leap Seconds=37
+  { 2460989.50, 69.095822 }, //10 November 2025, UT1-UTC= 0.0881777, Accumulated Leap Seconds=37
+  { 2460990.50, 69.095996 }, //11 November 2025, UT1-UTC= 0.0880037, Accumulated Leap Seconds=37
+  { 2460991.50, 69.096405 }, //12 November 2025, UT1-UTC= 0.0875947, Accumulated Leap Seconds=37
+  { 2460992.50, 69.096911 }, //13 November 2025, UT1-UTC= 0.0870888, Accumulated Leap Seconds=37
+  { 2460993.50, 69.097563 }, //14 November 2025, UT1-UTC= 0.0864371, Accumulated Leap Seconds=37
+  { 2460994.50, 69.098356 }, //15 November 2025, UT1-UTC= 0.0856435, Accumulated Leap Seconds=37
+  { 2460995.50, 69.099098 }, //16 November 2025, UT1-UTC= 0.0849022, Accumulated Leap Seconds=37
+  { 2460996.50, 69.099697 }, //17 November 2025, UT1-UTC= 0.0843030, Accumulated Leap Seconds=37
+  { 2460997.50, 69.100127 }, //18 November 2025, UT1-UTC= 0.0838727, Accumulated Leap Seconds=37
+  { 2460998.50, 69.100346 }, //19 November 2025, UT1-UTC= 0.0836541, Accumulated Leap Seconds=37
+  { 2460999.50, 69.100448 }, //20 November 2025, UT1-UTC= 0.0835525, Accumulated Leap Seconds=37
+  { 2461000.50, 69.100386 }, //21 November 2025, UT1-UTC= 0.0836135, Accumulated Leap Seconds=37
+  { 2461001.50, 69.100224 }, //22 November 2025, UT1-UTC= 0.0837755, Accumulated Leap Seconds=37
+  { 2461002.50, 69.100005 }, //23 November 2025, UT1-UTC= 0.0839951, Accumulated Leap Seconds=37
+  { 2461003.50, 69.099788 }, //24 November 2025, UT1-UTC= 0.0842123, Accumulated Leap Seconds=37
+  { 2461004.50, 69.099707 }, //25 November 2025, UT1-UTC= 0.0842934, Accumulated Leap Seconds=37
+  { 2461005.50, 69.099828 }, //26 November 2025, UT1-UTC= 0.0841716, Accumulated Leap Seconds=37
+  { 2461006.50, 69.100261 }, //27 November 2025, UT1-UTC= 0.0837387, Accumulated Leap Seconds=37
+  { 2461007.50, 69.100968 }, //28 November 2025, UT1-UTC= 0.0830319, Accumulated Leap Seconds=37
+  { 2461008.50, 69.101931 }, //29 November 2025, UT1-UTC= 0.0820686, Accumulated Leap Seconds=37
+  { 2461009.50, 69.103043 }, //30 November 2025, UT1-UTC= 0.0809570, Accumulated Leap Seconds=37
+  { 2461010.50, 69.104179 }, //01 December 2025, UT1-UTC= 0.0798210, Accumulated Leap Seconds=37
+  { 2461011.50, 69.105225 }, //02 December 2025, UT1-UTC= 0.0787751, Accumulated Leap Seconds=37
+  { 2461012.50, 69.105986 }, //03 December 2025, UT1-UTC= 0.0780140, Accumulated Leap Seconds=37
+  { 2461013.50, 69.106487 }, //04 December 2025, UT1-UTC= 0.0775127, Accumulated Leap Seconds=37
+  { 2461014.50, 69.106635 }, //05 December 2025, UT1-UTC= 0.0773653, Accumulated Leap Seconds=37
+  { 2461015.50, 69.106566 }, //06 December 2025, UT1-UTC= 0.0774339, Accumulated Leap Seconds=37
+  { 2461016.50, 69.106424 }, //07 December 2025, UT1-UTC= 0.0775761, Accumulated Leap Seconds=37
+  { 2461017.50, 69.106393 }, //08 December 2025, UT1-UTC= 0.0776071, Accumulated Leap Seconds=37
+  { 2461018.50, 69.106601 }, //09 December 2025, UT1-UTC= 0.0773985, Accumulated Leap Seconds=37
+  { 2461019.50, 69.107027 }, //10 December 2025, UT1-UTC= 0.0769731, Accumulated Leap Seconds=37
+  { 2461020.50, 69.107530 }, //11 December 2025, UT1-UTC= 0.0764697, Accumulated Leap Seconds=37
+  { 2461021.50, 69.108023 }, //12 December 2025, UT1-UTC= 0.0759770, Accumulated Leap Seconds=37
+  { 2461022.50, 69.108456 }, //13 December 2025, UT1-UTC= 0.0755441, Accumulated Leap Seconds=37
+  { 2461023.50, 69.108832 }, //14 December 2025, UT1-UTC= 0.0751675, Accumulated Leap Seconds=37
+  { 2461024.50, 69.109092 }, //15 December 2025, UT1-UTC= 0.0749083, Accumulated Leap Seconds=37
+  { 2461025.50, 69.109163 }, //16 December 2025, UT1-UTC= 0.0748366, Accumulated Leap Seconds=37
+  { 2461026.50, 69.109071 }, //17 December 2025, UT1-UTC= 0.0749292, Accumulated Leap Seconds=37
+  { 2461027.50, 69.108801 }, //18 December 2025, UT1-UTC= 0.0751986, Accumulated Leap Seconds=37
+  { 2461028.50, 69.108309 }, //19 December 2025, UT1-UTC= 0.0756913, Accumulated Leap Seconds=37
+  { 2461029.50, 69.107787 }, //20 December 2025, UT1-UTC= 0.0762134, Accumulated Leap Seconds=37
+  { 2461030.50, 69.107221 }, //21 December 2025, UT1-UTC= 0.0767787, Accumulated Leap Seconds=37
+  { 2461031.50, 69.106724 }, //22 December 2025, UT1-UTC= 0.0772755, Accumulated Leap Seconds=37
+  { 2461032.50, 69.106445 }, //23 December 2025, UT1-UTC= 0.0775547, Accumulated Leap Seconds=37
+  { 2461033.50, 69.106378 }, //24 December 2025, UT1-UTC= 0.0776216, Accumulated Leap Seconds=37
+  { 2461034.50, 69.106634 }, //25 December 2025, UT1-UTC= 0.0773664, Accumulated Leap Seconds=37
+  { 2461035.50, 69.107097 }, //26 December 2025, UT1-UTC= 0.0769034, Accumulated Leap Seconds=37
+  { 2461036.50, 69.107744 }, //27 December 2025, UT1-UTC= 0.0762559, Accumulated Leap Seconds=37
+  { 2461037.50, 69.108463 }, //28 December 2025, UT1-UTC= 0.0755369, Accumulated Leap Seconds=37
+  { 2461038.50, 69.109090 }, //29 December 2025, UT1-UTC= 0.0749099, Accumulated Leap Seconds=37
+  { 2461039.50, 69.109565 }, //30 December 2025, UT1-UTC= 0.0744353, Accumulated Leap Seconds=37
+  { 2461040.50, 69.109849 }, //31 December 2025, UT1-UTC= 0.0741508, Accumulated Leap Seconds=37
+  { 2461041.50, 69.109932 }, //01 January 2026, UT1-UTC= 0.0740678, Accumulated Leap Seconds=37
+  { 2461042.50, 69.109837 }, //02 January 2026, UT1-UTC= 0.0741634, Accumulated Leap Seconds=37
+  { 2461043.50, 69.109640 }, //03 January 2026, UT1-UTC= 0.0743602, Accumulated Leap Seconds=37
+  { 2461044.50, 69.109519 }, //04 January 2026, UT1-UTC= 0.0744806, Accumulated Leap Seconds=37
+  { 2461045.50, 69.109641 }, //05 January 2026, UT1-UTC= 0.0743586, Accumulated Leap Seconds=37
+  { 2461046.50, 69.109977 }, //06 January 2026, UT1-UTC= 0.0740231, Accumulated Leap Seconds=37
+  { 2461047.50, 69.110531 }, //07 January 2026, UT1-UTC= 0.0734687, Accumulated Leap Seconds=37
+  { 2461048.50, 69.111141 }, //08 January 2026, UT1-UTC= 0.0728588, Accumulated Leap Seconds=37
+  { 2461049.50, 69.111742 }, //09 January 2026, UT1-UTC= 0.0722576, Accumulated Leap Seconds=37
+  { 2461050.50, 69.112229 }, //10 January 2026, UT1-UTC= 0.0717706, Accumulated Leap Seconds=37
+  { 2461051.50, 69.112571 }, //11 January 2026, UT1-UTC= 0.0714294, Accumulated Leap Seconds=37
+  { 2461052.50, 69.112678 }, //12 January 2026, UT1-UTC= 0.0713219, Accumulated Leap Seconds=37
+  { 2461053.50, 69.112581 }, //13 January 2026, UT1-UTC= 0.0714186, Accumulated Leap Seconds=37
+  { 2461054.50, 69.112340 }, //14 January 2026, UT1-UTC= 0.0716599, Accumulated Leap Seconds=37
+  { 2461055.50, 69.111891 }, //15 January 2026, UT1-UTC= 0.0721095, Accumulated Leap Seconds=37
+  { 2461056.50, 69.111341 }, //16 January 2026, UT1-UTC= 0.0726586, Accumulated Leap Seconds=37
+  { 2461057.50, 69.110737 }, //17 January 2026, UT1-UTC= 0.0732633, Accumulated Leap Seconds=37
+  { 2461058.50, 69.110171 }, //18 January 2026, UT1-UTC= 0.0738292, Accumulated Leap Seconds=37
+  { 2461059.50, 69.109793 }, //19 January 2026, UT1-UTC= 0.0742072, Accumulated Leap Seconds=37
+  { 2461060.50, 69.109676 }, //20 January 2026, UT1-UTC= 0.0743244, Accumulated Leap Seconds=37
+  { 2461061.50, 69.109824 }, //21 January 2026, UT1-UTC= 0.0741762, Accumulated Leap Seconds=37
+  { 2461062.50, 69.110269 }, //22 January 2026, UT1-UTC= 0.0737310, Accumulated Leap Seconds=37
+  { 2461063.50, 69.110944 }, //23 January 2026, UT1-UTC= 0.0730556, Accumulated Leap Seconds=37
+  { 2461064.50, 69.111788 }, //24 January 2026, UT1-UTC= 0.0722116, Accumulated Leap Seconds=37
+  { 2461065.50, 69.112533 }, //25 January 2026, UT1-UTC= 0.0714665, Accumulated Leap Seconds=37
+  { 2461066.50, 69.113111 }, //26 January 2026, UT1-UTC= 0.0708888, Accumulated Leap Seconds=37
+  { 2461067.50, 69.113489 }, //27 January 2026, UT1-UTC= 0.0705113, Accumulated Leap Seconds=37
+  { 2461068.50, 69.113629 }, //28 January 2026, UT1-UTC= 0.0703711, Accumulated Leap Seconds=37
+  { 2461069.50, 69.113616 }, //29 January 2026, UT1-UTC= 0.0703843, Accumulated Leap Seconds=37
+  { 2461070.50, 69.113428 }, //30 January 2026, UT1-UTC= 0.0705717, Accumulated Leap Seconds=37
+  { 2461071.50, 69.113334 }, //31 January 2026, UT1-UTC= 0.0706661, Accumulated Leap Seconds=37
+  { 2461072.50, 69.113335 }, //01 February 2026, UT1-UTC= 0.0706646, Accumulated Leap Seconds=37
+  { 2461073.50, 69.113623 }, //02 February 2026, UT1-UTC= 0.0703772, Accumulated Leap Seconds=37
+  { 2461074.50, 69.114091 }, //03 February 2026, UT1-UTC= 0.0699094, Accumulated Leap Seconds=37
+  { 2461075.50, 69.114734 }, //04 February 2026, UT1-UTC= 0.0692658, Accumulated Leap Seconds=37
+  { 2461076.50, 69.115427 }, //05 February 2026, UT1-UTC= 0.0685732, Accumulated Leap Seconds=37
+  { 2461077.50, 69.116038 }, //06 February 2026, UT1-UTC= 0.0679619, Accumulated Leap Seconds=37
+  { 2461078.50, 69.116524 }, //07 February 2026, UT1-UTC= 0.0674764, Accumulated Leap Seconds=37
+  { 2461079.50, 69.116812 }, //08 February 2026, UT1-UTC= 0.0671880, Accumulated Leap Seconds=37
+  { 2461080.50, 69.116857 }, //09 February 2026, UT1-UTC= 0.0671426, Accumulated Leap Seconds=37
+  { 2461081.50, 69.116708 }, //10 February 2026, UT1-UTC= 0.0672917, Accumulated Leap Seconds=37
+  { 2461082.50, 69.116348 }, //11 February 2026, UT1-UTC= 0.0676523, Accumulated Leap Seconds=37
+  { 2461083.50, 69.115893 }, //12 February 2026, UT1-UTC= 0.0681067, Accumulated Leap Seconds=37
+  { 2461084.50, 69.115328 }, //13 February 2026, UT1-UTC= 0.0686716, Accumulated Leap Seconds=37
+  { 2461085.50, 69.114802 }, //14 February 2026, UT1-UTC= 0.0691978, Accumulated Leap Seconds=37
+  { 2461086.50, 69.114353 }, //15 February 2026, UT1-UTC= 0.0696474, Accumulated Leap Seconds=37
+  { 2461087.50, 69.114097 }, //16 February 2026, UT1-UTC= 0.0699033, Accumulated Leap Seconds=37
+  { 2461088.50, 69.114097 }, //17 February 2026, UT1-UTC= 0.0699027, Accumulated Leap Seconds=37
+  { 2461089.50, 69.114433 }, //18 February 2026, UT1-UTC= 0.0695673, Accumulated Leap Seconds=37
+  { 2461090.50, 69.115022 }, //19 February 2026, UT1-UTC= 0.0689776, Accumulated Leap Seconds=37
+  { 2461091.50, 69.115702 }, //20 February 2026, UT1-UTC= 0.0682978, Accumulated Leap Seconds=37
+  { 2461092.50, 69.116417 }, //21 February 2026, UT1-UTC= 0.0675827, Accumulated Leap Seconds=37
+  { 2461093.50, 69.116986 }, //22 February 2026, UT1-UTC= 0.0670138, Accumulated Leap Seconds=37
+  { 2461094.50, 69.117407 }, //23 February 2026, UT1-UTC= 0.0665925, Accumulated Leap Seconds=37
+  { 2461095.50, 69.117618 }, //24 February 2026, UT1-UTC= 0.0663815, Accumulated Leap Seconds=37
+  { 2461096.50, 69.117576 }, //25 February 2026, UT1-UTC= 0.0664245, Accumulated Leap Seconds=37
+  { 2461097.50, 69.117293 }, //26 February 2026, UT1-UTC= 0.0667067, Accumulated Leap Seconds=37
+  { 2461098.50, 69.116959 }, //27 February 2026, UT1-UTC= 0.0670410, Accumulated Leap Seconds=37
+  { 2461099.50, 69.116777 }, //28 February 2026, UT1-UTC= 0.0672228, Accumulated Leap Seconds=37
+  { 2461100.50, 69.116795 }, //01 March 2026, UT1-UTC= 0.0672050, Accumulated Leap Seconds=37
+  { 2461101.50, 69.117089 }, //02 March 2026, UT1-UTC= 0.0669110, Accumulated Leap Seconds=37
+  { 2461102.50, 69.117621 }, //03 March 2026, UT1-UTC= 0.0663788, Accumulated Leap Seconds=37
+  { 2461103.50, 69.118331 }, //04 March 2026, UT1-UTC= 0.0656691, Accumulated Leap Seconds=37
+  { 2461104.50, 69.119149 }, //05 March 2026, UT1-UTC= 0.0648512, Accumulated Leap Seconds=37
+  { 2461105.50, 69.119890 }, //06 March 2026, UT1-UTC= 0.0641098, Accumulated Leap Seconds=37
+  { 2461106.50, 69.120504 }, //07 March 2026, UT1-UTC= 0.0634955, Accumulated Leap Seconds=37
+  { 2461107.50, 69.120900 }, //08 March 2026, UT1-UTC= 0.0631001, Accumulated Leap Seconds=37
+  { 2461108.50, 69.121071 }, //09 March 2026, UT1-UTC= 0.0629285, Accumulated Leap Seconds=37
+  { 2461109.50, 69.121224 }, //10 March 2026, UT1-UTC= 0.0627756, Accumulated Leap Seconds=37
+  { 2461110.50, 69.121319 }, //11 March 2026, UT1-UTC= 0.0626810, Accumulated Leap Seconds=37
+  { 2461111.50, 69.121358 }, //12 March 2026, UT1-UTC= 0.0626420, Accumulated Leap Seconds=37
+  { 2461112.50, 69.121340 }, //13 March 2026, UT1-UTC= 0.0626602, Accumulated Leap Seconds=37
+  { 2461113.50, 69.121474 }, //14 March 2026, UT1-UTC= 0.0625261, Accumulated Leap Seconds=37
+  { 2461114.50, 69.121824 }, //15 March 2026, UT1-UTC= 0.0621762, Accumulated Leap Seconds=37
+  { 2461115.50, 69.122399 }, //16 March 2026, UT1-UTC= 0.0616015, Accumulated Leap Seconds=37
+  { 2461116.50, 69.123176 }, //17 March 2026, UT1-UTC= 0.0608240, Accumulated Leap Seconds=37
+  { 2461117.50, 69.124162 }, //18 March 2026, UT1-UTC= 0.0598381, Accumulated Leap Seconds=37
+  { 2461118.50, 69.125309 }, //19 March 2026, UT1-UTC= 0.0586913, Accumulated Leap Seconds=37
+  { 2461119.50, 69.126493 }, //20 March 2026, UT1-UTC= 0.0575071, Accumulated Leap Seconds=37
+  { 2461120.50, 69.127537 }, //21 March 2026, UT1-UTC= 0.0564633, Accumulated Leap Seconds=37
+  { 2461121.50, 69.128363 }, //22 March 2026, UT1-UTC= 0.0556373, Accumulated Leap Seconds=37
+  { 2461122.50, 69.128837 }, //23 March 2026, UT1-UTC= 0.0551632, Accumulated Leap Seconds=37
+  { 2461123.50, 69.129065 }, //24 March 2026, UT1-UTC= 0.0549352, Accumulated Leap Seconds=37
+  { 2461124.50, 69.129094 }, //25 March 2026, UT1-UTC= 0.0549057, Accumulated Leap Seconds=37
+  { 2461125.50, 69.129160 }, //26 March 2026, UT1-UTC= 0.0548401, Accumulated Leap Seconds=37
+  { 2461126.50, 69.129307 }, //27 March 2026, UT1-UTC= 0.0546933, Accumulated Leap Seconds=37
+  { 2461127.50, 69.129668 }, //28 March 2026, UT1-UTC= 0.0543316, Accumulated Leap Seconds=37
+  { 2461128.50, 69.130312 }, //29 March 2026, UT1-UTC= 0.0536881, Accumulated Leap Seconds=37
+  { 2461129.50, 69.131163 }, //30 March 2026, UT1-UTC= 0.0528371, Accumulated Leap Seconds=37
+  { 2461130.50, 69.132071 }, //31 March 2026, UT1-UTC= 0.0519291, Accumulated Leap Seconds=37
+  { 2461131.50, 69.133031 }, //01 April 2026, UT1-UTC= 0.0509686, Accumulated Leap Seconds=37
+  { 2461132.50, 69.133971 }, //02 April 2026, UT1-UTC= 0.0500292, Accumulated Leap Seconds=37
+  { 2461133.50, 69.134805 }, //03 April 2026, UT1-UTC= 0.0491948, Accumulated Leap Seconds=37
+  { 2461134.50, 69.135435 }, //04 April 2026, UT1-UTC= 0.0485654, Accumulated Leap Seconds=37
+  { 2461135.50, 69.135861 }, //05 April 2026, UT1-UTC= 0.0481392, Accumulated Leap Seconds=37
+  { 2461136.50, 69.136076 }, //06 April 2026, UT1-UTC= 0.0479242, Accumulated Leap Seconds=37
+  { 2461137.50, 69.136197 }, //07 April 2026, UT1-UTC= 0.0478033, Accumulated Leap Seconds=37
+  { 2461138.50, 69.136245 }, //08 April 2026, UT1-UTC= 0.0477547, Accumulated Leap Seconds=37
+  { 2461139.50, 69.136297 }, //09 April 2026, UT1-UTC= 0.0477034, Accumulated Leap Seconds=37
+  { 2461140.50, 69.136417 }, //10 April 2026, UT1-UTC= 0.0475826, Accumulated Leap Seconds=37
+  { 2461141.50, 69.136707 }, //11 April 2026, UT1-UTC= 0.0472928, Accumulated Leap Seconds=37
+  { 2461142.50, 69.137167 }, //12 April 2026, UT1-UTC= 0.0468333, Accumulated Leap Seconds=37
+  { 2461143.50, 69.137877 }, //13 April 2026, UT1-UTC= 0.0461233, Accumulated Leap Seconds=37
+  { 2461144.50, 69.138775 }, //14 April 2026, UT1-UTC= 0.0452245, Accumulated Leap Seconds=37
+  { 2461145.50, 69.139911 }, //15 April 2026, UT1-UTC= 0.0440890, Accumulated Leap Seconds=37
+  { 2461146.50, 69.141155 }, //16 April 2026, UT1-UTC= 0.0428451, Accumulated Leap Seconds=37
+  { 2461147.50, 69.142405 }, //17 April 2026, UT1-UTC= 0.0415948, Accumulated Leap Seconds=37
+  { 2461148.50, 69.143457 }, //18 April 2026, UT1-UTC= 0.0405425, Accumulated Leap Seconds=37
+  { 2461149.50, 69.144227 }, //19 April 2026, UT1-UTC= 0.0397728, Accumulated Leap Seconds=37
+  { 2461150.50, 69.144721 }, //20 April 2026, UT1-UTC= 0.0392793, Accumulated Leap Seconds=37
+  { 2461151.50, 69.145002 }, //21 April 2026, UT1-UTC= 0.0389979, Accumulated Leap Seconds=37
+  { 2461152.50, 69.145162 }, //22 April 2026, UT1-UTC= 0.0388376, Accumulated Leap Seconds=37
+  { 2461153.50, 69.145359 }, //23 April 2026, UT1-UTC= 0.0386405, Accumulated Leap Seconds=37
+  { 2461154.50, 69.145686 }, //24 April 2026, UT1-UTC= 0.0383144, Accumulated Leap Seconds=37
+  { 2461155.50, 69.146214 }, //25 April 2026, UT1-UTC= 0.0377859, Accumulated Leap Seconds=37
+  { 2461156.50, 69.146927 }, //26 April 2026, UT1-UTC= 0.0370732, Accumulated Leap Seconds=37
+  { 2461157.50, 69.147800 }, //27 April 2026, UT1-UTC= 0.0362000, Accumulated Leap Seconds=37
+  { 2461158.50, 69.148759 }, //28 April 2026, UT1-UTC= 0.0352409, Accumulated Leap Seconds=37
+  { 2461159.50, 69.149650 }, //29 April 2026, UT1-UTC= 0.0343501, Accumulated Leap Seconds=37
+  { 2461160.50, 69.150446 }, //30 April 2026, UT1-UTC= 0.0335536, Accumulated Leap Seconds=37
+  { 2461161.50, 69.151078 }, //01 May 2026, UT1-UTC= 0.0329217, Accumulated Leap Seconds=37
+  { 2461162.50, 69.151505 }, //02 May 2026, UT1-UTC= 0.0324955, Accumulated Leap Seconds=37
+  { 2461163.50, 69.151765 }, //03 May 2026, UT1-UTC= 0.0322354, Accumulated Leap Seconds=37
+  { 2461164.50, 69.151940 }, //04 May 2026, UT1-UTC= 0.0320600, Accumulated Leap Seconds=37
+  { 2461165.50, 69.151911 }, //05 May 2026, UT1-UTC= 0.0320893, Accumulated Leap Seconds=37
+  { 2461166.50, 69.151888 }, //06 May 2026, UT1-UTC= 0.0321119, Accumulated Leap Seconds=37
+  { 2461167.50, 69.151830 }, //07 May 2026, UT1-UTC= 0.0321699, Accumulated Leap Seconds=37
+  { 2461168.50, 69.151802 }, //08 May 2026, UT1-UTC= 0.0321980, Accumulated Leap Seconds=37
+  { 2461169.50, 69.151947 }, //09 May 2026, UT1-UTC= 0.0320533, Accumulated Leap Seconds=37
+  { 2461170.50, 69.152305 }, //10 May 2026, UT1-UTC= 0.0316954, Accumulated Leap Seconds=37
+  { 2461171.50, 69.153030 }, //11 May 2026, UT1-UTC= 0.0309698, Accumulated Leap Seconds=37
+  { 2461172.50, 69.153849 }, //12 May 2026, UT1-UTC= 0.0301508, Accumulated Leap Seconds=37
+  { 2461173.50, 69.154825 }, //13 May 2026, UT1-UTC= 0.0291749, Accumulated Leap Seconds=37
+  { 2461174.50, 69.155874 }, //14 May 2026, UT1-UTC= 0.0281261, Accumulated Leap Seconds=37
+  { 2461175.50, 69.156841 }, //15 May 2026, UT1-UTC= 0.0271591, Accumulated Leap Seconds=37
+  { 2461176.50, 69.157615 }, //16 May 2026, UT1-UTC= 0.0263846, Accumulated Leap Seconds=37
+  { 2461177.50, 69.158090 }, //17 May 2026, UT1-UTC= 0.0259098, Accumulated Leap Seconds=37
+  { 2461178.50, 69.158301 }, //18 May 2026, UT1-UTC= 0.0256987, Accumulated Leap Seconds=37
+  { 2461179.50, 69.158390 }, //19 May 2026, UT1-UTC= 0.0256095, Accumulated Leap Seconds=37
+  { 2461180.50, 69.158476 }, //20 May 2026, UT1-UTC= 0.0255244, Accumulated Leap Seconds=37
+  { 2461181.50, 69.158771 }, //21 May 2026, UT1-UTC= 0.0252286, Accumulated Leap Seconds=37
+  { 2461182.50, 69.159357 }, //22 May 2026, UT1-UTC= 0.0246430, Accumulated Leap Seconds=37
+  { 2461183.50, 69.160249 }, //23 May 2026, UT1-UTC= 0.0237509, Accumulated Leap Seconds=37
+  { 2461184.50, 69.161247 }, //24 May 2026, UT1-UTC= 0.0227533, Accumulated Leap Seconds=37
+  { 2461185.50, 69.162314 }, //25 May 2026, UT1-UTC= 0.0216864, Accumulated Leap Seconds=37
+  { 2461186.50, 69.163297 }, //26 May 2026, UT1-UTC= 0.0207030, Accumulated Leap Seconds=37
+  { 2461187.50, 69.164150 }, //27 May 2026, UT1-UTC= 0.0198497, Accumulated Leap Seconds=37
+  { 2461188.50, 69.164943 }, //28 May 2026, UT1-UTC= 0.0190572, Accumulated Leap Seconds=37
+  { 2461189.50, 69.165488 }, //29 May 2026, UT1-UTC= 0.0185124, Accumulated Leap Seconds=37
+  { 2461190.50, 69.165940 }, //30 May 2026, UT1-UTC= 0.0180595, Accumulated Leap Seconds=37
+  { 2461191.50, 69.166187 }, //31 May 2026, UT1-UTC= 0.0178130, Accumulated Leap Seconds=37
+  { 2461192.50, 69.166235 }, //01 June 2026, UT1-UTC= 0.0177655, Accumulated Leap Seconds=37
+  { 2461193.50, 69.166225 }, //02 June 2026, UT1-UTC= 0.0177747, Accumulated Leap Seconds=37
+  { 2461194.50, 69.166190 }, //03 June 2026, UT1-UTC= 0.0178095, Accumulated Leap Seconds=37
+  { 2461195.50, 69.166259 }, //04 June 2026, UT1-UTC= 0.0177406, Accumulated Leap Seconds=37
+  { 2461196.50, 69.166494 }, //05 June 2026, UT1-UTC= 0.0175059, Accumulated Leap Seconds=37
+  { 2461197.50, 69.166955 }, //06 June 2026, UT1-UTC= 0.0170454, Accumulated Leap Seconds=37
+  { 2461198.50, 69.167580 }, //07 June 2026, UT1-UTC= 0.0164197, Accumulated Leap Seconds=37
+  { 2461199.50, 69.168366 }, //08 June 2026, UT1-UTC= 0.0156340, Accumulated Leap Seconds=37
+  { 2461200.50, 69.169248 }, //09 June 2026, UT1-UTC= 0.0147518, Accumulated Leap Seconds=37
+  { 2461201.50, 69.170193 }, //10 June 2026, UT1-UTC= 0.0138067, Accumulated Leap Seconds=37
+  { 2461202.50, 69.171087 }, //11 June 2026, UT1-UTC= 0.0129130, Accumulated Leap Seconds=37
+  { 2461203.50, 69.171760 }, //12 June 2026, UT1-UTC= 0.0122403, Accumulated Leap Seconds=37
+  { 2461204.50, 69.172147 }, //13 June 2026, UT1-UTC= 0.0118528, Accumulated Leap Seconds=37
+  { 2461205.50, 69.172238 }, //14 June 2026, UT1-UTC= 0.0117617, Accumulated Leap Seconds=37
+  { 2461206.50, 69.172084 }, //15 June 2026, UT1-UTC= 0.0119162, Accumulated Leap Seconds=37
+  { 2461207.50, 69.171872 }, //16 June 2026, UT1-UTC= 0.0121282, Accumulated Leap Seconds=37
+  { 2461208.50, 69.171704 }, //17 June 2026, UT1-UTC= 0.0122961, Accumulated Leap Seconds=37
+  { 2461209.50, 69.171668 }, //18 June 2026, UT1-UTC= 0.0123321, Accumulated Leap Seconds=37
+  { 2461210.50, 69.171764 }, //19 June 2026, UT1-UTC= 0.0122359, Accumulated Leap Seconds=37
+  { 2461211.50, 69.171997 }, //20 June 2026, UT1-UTC= 0.0120033, Accumulated Leap Seconds=37
+  { 2461212.50, 69.172350 }, //21 June 2026, UT1-UTC= 0.0116500, Accumulated Leap Seconds=37
+  { 2461213.50, 69.172668 }, //22 June 2026, UT1-UTC= 0.0113318, Accumulated Leap Seconds=37
+  { 2461214.50, 69.172856 }, //23 June 2026, UT1-UTC= 0.0111436, Accumulated Leap Seconds=37
+  { 2461215.50, 69.172851 }, //24 June 2026, UT1-UTC= 0.0111489, Accumulated Leap Seconds=37
+  { 2461216.50, 69.172729 }, //25 June 2026, UT1-UTC= 0.0112706, Accumulated Leap Seconds=37
+  { 2461217.50, 69.172379 }, //26 June 2026, UT1-UTC= 0.0116208, Accumulated Leap Seconds=37
+  { 2461218.50, 69.171911 }, //27 June 2026, UT1-UTC= 0.0120893, Accumulated Leap Seconds=37
+  { 2461219.50, 69.171302 }, //28 June 2026, UT1-UTC= 0.0126976, Accumulated Leap Seconds=37
+  { 2461220.50, 69.170638 }, //29 June 2026, UT1-UTC= 0.0133619, Accumulated Leap Seconds=37
+  { 2461221.50, 69.170023 }, //30 June 2026, UT1-UTC= 0.0139774, Accumulated Leap Seconds=37
+  { 2461222.50, 69.169484 }, //01 July 2026, UT1-UTC= 0.0145164, Accumulated Leap Seconds=37
+  { 2461223.50, 69.169145 }, //02 July 2026, UT1-UTC= 0.0148547, Accumulated Leap Seconds=37
+  { 2461224.50, 69.169106 }, //03 July 2026, UT1-UTC= 0.0148936, Accumulated Leap Seconds=37
+  { 2461225.50, 69.169314 }, //04 July 2026, UT1-UTC= 0.0146857, Accumulated Leap Seconds=37
+  { 2461226.50, 69.169776 }, //05 July 2026, UT1-UTC= 0.0142244, Accumulated Leap Seconds=37
+  { 2461227.50, 69.170371 }, //06 July 2026, UT1-UTC= 0.0136293, Accumulated Leap Seconds=37
+  { 2461228.50, 69.171089 }, //07 July 2026, UT1-UTC= 0.0129108, Accumulated Leap Seconds=37
+  { 2461229.50, 69.171734 }, //08 July 2026, UT1-UTC= 0.0122657, Accumulated Leap Seconds=37
+  { 2461230.50, 69.172360 }, //09 July 2026, UT1-UTC= 0.0116404, Accumulated Leap Seconds=37
+  { 2461231.50, 69.172656 }, //10 July 2026, UT1-UTC= 0.0113443, Accumulated Leap Seconds=37
+  { 2461232.50, 69.172747 }, //11 July 2026, UT1-UTC= 0.0112530, Accumulated Leap Seconds=37
+  { 2461233.50, 69.172586 }, //12 July 2026, UT1-UTC= 0.0114136, Accumulated Leap Seconds=37
+  { 2461234.50, 69.172355 }, //13 July 2026, UT1-UTC= 0.0116452, Accumulated Leap Seconds=37
+  { 2461235.50, 69.172173 }, //14 July 2026, UT1-UTC= 0.0118271, Accumulated Leap Seconds=37
+  { 2461236.50, 69.172189 }, //15 July 2026, UT1-UTC= 0.0118110, Accumulated Leap Seconds=37
+  { 2461237.50, 69.172457 }, //16 July 2026, UT1-UTC= 0.0115425, Accumulated Leap Seconds=37
+  { 2461238.50, 69.172930 }, //17 July 2026, UT1-UTC= 0.0110704, Accumulated Leap Seconds=37
+  { 2461239.50, 69.173544 }, //18 July 2026, UT1-UTC= 0.0104561, Accumulated Leap Seconds=37
+  { 2461240.50, 69.174125 }, //19 July 2026, UT1-UTC= 0.0098748, Accumulated Leap Seconds=37
+  { 2461241.50, 69.174566 }, //20 July 2026, UT1-UTC= 0.0094339, Accumulated Leap Seconds=37
+  { 2461242.50, 69.174795 }, //21 July 2026, UT1-UTC= 0.0092051, Accumulated Leap Seconds=37
+  { 2461243.50, 69.174789 }, //22 July 2026, UT1-UTC= 0.0092111, Accumulated Leap Seconds=37
+  { 2461244.50, 69.174628 }, //23 July 2026, UT1-UTC= 0.0093719, Accumulated Leap Seconds=37
+  { 2461245.50, 69.174254 }, //24 July 2026, UT1-UTC= 0.0097464, Accumulated Leap Seconds=37
+  { 2461246.50, 69.173720 }, //25 July 2026, UT1-UTC= 0.0102798, Accumulated Leap Seconds=37
+  { 2461247.50, 69.173111 }, //26 July 2026, UT1-UTC= 0.0108890, Accumulated Leap Seconds=37
+  { 2461248.50, 69.172426 }, //27 July 2026, UT1-UTC= 0.0115744, Accumulated Leap Seconds=37
+  { 2461249.50, 69.171820 }, //28 July 2026, UT1-UTC= 0.0121804, Accumulated Leap Seconds=37
+  { 2461250.50, 69.171318 }, //29 July 2026, UT1-UTC= 0.0126821, Accumulated Leap Seconds=37
+  { 2461251.50, 69.171038 }, //30 July 2026, UT1-UTC= 0.0129624, Accumulated Leap Seconds=37
+  { 2461252.50, 69.171060 }, //31 July 2026, UT1-UTC= 0.0129404, Accumulated Leap Seconds=37
+  { 2461253.50, 69.171291 }, //01 August 2026, UT1-UTC= 0.0127092, Accumulated Leap Seconds=37
+  { 2461254.50, 69.171737 }, //02 August 2026, UT1-UTC= 0.0122626, Accumulated Leap Seconds=37
+  { 2461255.50, 69.172243 }, //03 August 2026, UT1-UTC= 0.0117565, Accumulated Leap Seconds=37
+  { 2461256.50, 69.172738 }, //04 August 2026, UT1-UTC= 0.0112621, Accumulated Leap Seconds=37
+  { 2461257.50, 69.173178 }, //05 August 2026, UT1-UTC= 0.0108218, Accumulated Leap Seconds=37
+  { 2461258.50, 69.173406 }, //06 August 2026, UT1-UTC= 0.0105942, Accumulated Leap Seconds=37
+  { 2461259.50, 69.173442 }, //07 August 2026, UT1-UTC= 0.0105575, Accumulated Leap Seconds=37
+  { 2461260.50, 69.173261 }, //08 August 2026, UT1-UTC= 0.0107391, Accumulated Leap Seconds=37
+  { 2461261.50, 69.172915 }, //09 August 2026, UT1-UTC= 0.0110847, Accumulated Leap Seconds=37
+  { 2461262.50, 69.172534 }, //10 August 2026, UT1-UTC= 0.0114655, Accumulated Leap Seconds=37
+  { 2461263.50, 69.172287 }, //11 August 2026, UT1-UTC= 0.0117129, Accumulated Leap Seconds=37
+  { 2461264.50, 69.172381 }, //12 August 2026, UT1-UTC= 0.0116189, Accumulated Leap Seconds=37
+  { 2461265.50, 69.172851 }, //13 August 2026, UT1-UTC= 0.0111490, Accumulated Leap Seconds=37
+  { 2461266.50, 69.173613 }, //14 August 2026, UT1-UTC= 0.0103869, Accumulated Leap Seconds=37
+  { 2461267.50, 69.174552 }, //15 August 2026, UT1-UTC= 0.0094480, Accumulated Leap Seconds=37
+  { 2461268.50, 69.175500 }, //16 August 2026, UT1-UTC= 0.0085003, Accumulated Leap Seconds=37
+  { 2461269.50, 69.176275 }, //17 August 2026, UT1-UTC= 0.0077252, Accumulated Leap Seconds=37
+  { 2461270.50, 69.176807 }, //18 August 2026, UT1-UTC= 0.0071925, Accumulated Leap Seconds=37
+  { 2461271.50, 69.177111 }, //19 August 2026, UT1-UTC= 0.0068890, Accumulated Leap Seconds=37
+  { 2461272.50, 69.177265 }, //20 August 2026, UT1-UTC= 0.0067350, Accumulated Leap Seconds=37
+  { 2461273.50, 69.177214 }, //21 August 2026, UT1-UTC= 0.0067855, Accumulated Leap Seconds=37
+  { 2461274.50, 69.177144 }, //22 August 2026, UT1-UTC= 0.0068564, Accumulated Leap Seconds=37
+  { 2461275.50, 69.177013 }, //23 August 2026, UT1-UTC= 0.0069869, Accumulated Leap Seconds=37
+  { 2461276.50, 69.176909 }, //24 August 2026, UT1-UTC= 0.0070905, Accumulated Leap Seconds=37
+  { 2461277.50, 69.176921 }, //25 August 2026, UT1-UTC= 0.0070785, Accumulated Leap Seconds=37
+  { 2461278.50, 69.177110 }, //26 August 2026, UT1-UTC= 0.0068904, Accumulated Leap Seconds=37
+  { 2461279.50, 69.177513 }, //27 August 2026, UT1-UTC= 0.0064872, Accumulated Leap Seconds=37
+  { 2461280.50, 69.178095 }, //28 August 2026, UT1-UTC= 0.0059053, Accumulated Leap Seconds=37
+  { 2461281.50, 69.178924 }, //29 August 2026, UT1-UTC= 0.0050763, Accumulated Leap Seconds=37
+  { 2461282.50, 69.179835 }, //30 August 2026, UT1-UTC= 0.0041647, Accumulated Leap Seconds=37
+  { 2461283.50, 69.180729 }, //31 August 2026, UT1-UTC= 0.0032714, Accumulated Leap Seconds=37
+  { 2461284.50, 69.181582 }, //01 September 2026, UT1-UTC= 0.0024183, Accumulated Leap Seconds=37
+  { 2461285.50, 69.182279 }, //02 September 2026, UT1-UTC= 0.0017209, Accumulated Leap Seconds=37
+  { 2461286.50, 69.182766 }, //03 September 2026, UT1-UTC= 0.0012337, Accumulated Leap Seconds=37
+  { 2461287.50, 69.183136 }, //04 September 2026, UT1-UTC= 0.0008643, Accumulated Leap Seconds=37, Predicted value
+  { 2461288.50, 69.183356 }, //05 September 2026, UT1-UTC= 0.0006443, Accumulated Leap Seconds=37, Predicted value
+  { 2461289.50, 69.183546 }, //06 September 2026, UT1-UTC= 0.0004539, Accumulated Leap Seconds=37, Predicted value
+  { 2461290.50, 69.183869 }, //07 September 2026, UT1-UTC= 0.0001306, Accumulated Leap Seconds=37, Predicted value
+  { 2461291.50, 69.184434 }, //08 September 2026, UT1-UTC=-0.0004337, Accumulated Leap Seconds=37, Predicted value
+  { 2461292.50, 69.185283 }, //09 September 2026, UT1-UTC=-0.0012829, Accumulated Leap Seconds=37, Predicted value
+  { 2461293.50, 69.186399 }, //10 September 2026, UT1-UTC=-0.0023990, Accumulated Leap Seconds=37, Predicted value
+  { 2461294.50, 69.187699 }, //11 September 2026, UT1-UTC=-0.0036989, Accumulated Leap Seconds=37, Predicted value
+  { 2461295.50, 69.189061 }, //12 September 2026, UT1-UTC=-0.0050606, Accumulated Leap Seconds=37, Predicted value
+  { 2461296.50, 69.190357 }, //13 September 2026, UT1-UTC=-0.0063572, Accumulated Leap Seconds=37, Predicted value
+  { 2461297.50, 69.191481 }, //14 September 2026, UT1-UTC=-0.0074809, Accumulated Leap Seconds=37, Predicted value
+  { 2461298.50, 69.192384 }, //15 September 2026, UT1-UTC=-0.0083842, Accumulated Leap Seconds=37, Predicted value
+  { 2461299.50, 69.193046 }, //16 September 2026, UT1-UTC=-0.0090464, Accumulated Leap Seconds=37, Predicted value
+  { 2461300.50, 69.193496 }, //17 September 2026, UT1-UTC=-0.0094961, Accumulated Leap Seconds=37, Predicted value
+  { 2461301.50, 69.193808 }, //18 September 2026, UT1-UTC=-0.0098080, Accumulated Leap Seconds=37, Predicted value
+  { 2461302.50, 69.194067 }, //19 September 2026, UT1-UTC=-0.0100668, Accumulated Leap Seconds=37, Predicted value
+  { 2461303.50, 69.194359 }, //20 September 2026, UT1-UTC=-0.0103594, Accumulated Leap Seconds=37, Predicted value
+  { 2461304.50, 69.194763 }, //21 September 2026, UT1-UTC=-0.0107632, Accumulated Leap Seconds=37, Predicted value
+  { 2461305.50, 69.195346 }, //22 September 2026, UT1-UTC=-0.0113462, Accumulated Leap Seconds=37, Predicted value
+  { 2461306.50, 69.196152 }, //23 September 2026, UT1-UTC=-0.0121522, Accumulated Leap Seconds=37, Predicted value
+  { 2461307.50, 69.197207 }, //24 September 2026, UT1-UTC=-0.0132068, Accumulated Leap Seconds=37, Predicted value
+  { 2461308.50, 69.198510 }, //25 September 2026, UT1-UTC=-0.0145104, Accumulated Leap Seconds=37, Predicted value
+  { 2461309.50, 69.200001 }, //26 September 2026, UT1-UTC=-0.0160005, Accumulated Leap Seconds=37, Predicted value
+  { 2461310.50, 69.201564 }, //27 September 2026, UT1-UTC=-0.0175636, Accumulated Leap Seconds=37, Predicted value
+  { 2461311.50, 69.203074 }, //28 September 2026, UT1-UTC=-0.0190737, Accumulated Leap Seconds=37, Predicted value
+  { 2461312.50, 69.204425 }, //29 September 2026, UT1-UTC=-0.0204245, Accumulated Leap Seconds=37, Predicted value
+  { 2461313.50, 69.205541 }, //30 September 2026, UT1-UTC=-0.0215410, Accumulated Leap Seconds=37, Predicted value
+  { 2461314.50, 69.206413 }, //01 October 2026, UT1-UTC=-0.0224128, Accumulated Leap Seconds=37, Predicted value
+  { 2461315.50, 69.207104 }, //02 October 2026, UT1-UTC=-0.0231041, Accumulated Leap Seconds=37, Predicted value
+  { 2461316.50, 69.207726 }, //03 October 2026, UT1-UTC=-0.0237256, Accumulated Leap Seconds=37, Predicted value
+  { 2461317.50, 69.208403 }, //04 October 2026, UT1-UTC=-0.0244028, Accumulated Leap Seconds=37, Predicted value
+  { 2461318.50, 69.209251 }, //05 October 2026, UT1-UTC=-0.0252513, Accumulated Leap Seconds=37, Predicted value
+  { 2461319.50, 69.210340 }, //06 October 2026, UT1-UTC=-0.0263402, Accumulated Leap Seconds=37, Predicted value
+  { 2461320.50, 69.211675 }, //07 October 2026, UT1-UTC=-0.0276753, Accumulated Leap Seconds=37, Predicted value
+  { 2461321.50, 69.213202 }, //08 October 2026, UT1-UTC=-0.0292021, Accumulated Leap Seconds=37, Predicted value
+  { 2461322.50, 69.214830 }, //09 October 2026, UT1-UTC=-0.0308300, Accumulated Leap Seconds=37, Predicted value
+  { 2461323.50, 69.216449 }, //10 October 2026, UT1-UTC=-0.0324488, Accumulated Leap Seconds=37, Predicted value
+  { 2461324.50, 69.217956 }, //11 October 2026, UT1-UTC=-0.0339555, Accumulated Leap Seconds=37, Predicted value
+  { 2461325.50, 69.219277 }, //12 October 2026, UT1-UTC=-0.0352772, Accumulated Leap Seconds=37, Predicted value
+  { 2461326.50, 69.220385 }, //13 October 2026, UT1-UTC=-0.0363855, Accumulated Leap Seconds=37, Predicted value
+  { 2461327.50, 69.221296 }, //14 October 2026, UT1-UTC=-0.0372962, Accumulated Leap Seconds=37, Predicted value
+  { 2461328.50, 69.222053 }, //15 October 2026, UT1-UTC=-0.0380529, Accumulated Leap Seconds=37, Predicted value
+  { 2461329.50, 69.222720 }, //16 October 2026, UT1-UTC=-0.0387198, Accumulated Leap Seconds=37, Predicted value
+  { 2461330.50, 69.223366 }, //17 October 2026, UT1-UTC=-0.0393662, Accumulated Leap Seconds=37, Predicted value
+  { 2461331.50, 69.224061 }, //18 October 2026, UT1-UTC=-0.0400608, Accumulated Leap Seconds=37, Predicted value
+  { 2461332.50, 69.224870 }, //19 October 2026, UT1-UTC=-0.0408704, Accumulated Leap Seconds=37, Predicted value
+  { 2461333.50, 69.225849 }, //20 October 2026, UT1-UTC=-0.0418490, Accumulated Leap Seconds=37, Predicted value
+  { 2461334.50, 69.227030 }, //21 October 2026, UT1-UTC=-0.0430304, Accumulated Leap Seconds=37, Predicted value
+  { 2461335.50, 69.228422 }, //22 October 2026, UT1-UTC=-0.0444218, Accumulated Leap Seconds=37, Predicted value
+  { 2461336.50, 69.229996 }, //23 October 2026, UT1-UTC=-0.0459965, Accumulated Leap Seconds=37, Predicted value
+  { 2461337.50, 69.231686 }, //24 October 2026, UT1-UTC=-0.0476858, Accumulated Leap Seconds=37, Predicted value
+  { 2461338.50, 69.233388 }, //25 October 2026, UT1-UTC=-0.0493876, Accumulated Leap Seconds=37, Predicted value
+  { 2461339.50, 69.234978 }, //26 October 2026, UT1-UTC=-0.0509785, Accumulated Leap Seconds=37, Predicted value
+  { 2461340.50, 69.236355 }, //27 October 2026, UT1-UTC=-0.0523553, Accumulated Leap Seconds=37, Predicted value
+  { 2461341.50, 69.237474 }, //28 October 2026, UT1-UTC=-0.0534740, Accumulated Leap Seconds=37, Predicted value
+  { 2461342.50, 69.238368 }, //29 October 2026, UT1-UTC=-0.0543685, Accumulated Leap Seconds=37, Predicted value
+  { 2461343.50, 69.239146 }, //30 October 2026, UT1-UTC=-0.0551457, Accumulated Leap Seconds=37, Predicted value
+  { 2461344.50, 69.239943 }, //31 October 2026, UT1-UTC=-0.0559429, Accumulated Leap Seconds=37, Predicted value
+  { 2461345.50, 69.240883 }, //01 November 2026, UT1-UTC=-0.0568829, Accumulated Leap Seconds=37, Predicted value
+  { 2461346.50, 69.242042 }, //02 November 2026, UT1-UTC=-0.0580416, Accumulated Leap Seconds=37, Predicted value
+  { 2461347.50, 69.243431 }, //03 November 2026, UT1-UTC=-0.0594306, Accumulated Leap Seconds=37, Predicted value
+  { 2461348.50, 69.244999 }, //04 November 2026, UT1-UTC=-0.0609988, Accumulated Leap Seconds=37, Predicted value
+  { 2461349.50, 69.246658 }, //05 November 2026, UT1-UTC=-0.0626578, Accumulated Leap Seconds=37, Predicted value
+  { 2461350.50, 69.248307 }, //06 November 2026, UT1-UTC=-0.0643071, Accumulated Leap Seconds=37, Predicted value
+  { 2461351.50, 69.249848 }, //07 November 2026, UT1-UTC=-0.0658479, Accumulated Leap Seconds=37, Predicted value
+  { 2461352.50, 69.251202 }, //08 November 2026, UT1-UTC=-0.0672022, Accumulated Leap Seconds=37, Predicted value
+  { 2461353.50, 69.252330 }, //09 November 2026, UT1-UTC=-0.0683295, Accumulated Leap Seconds=37, Predicted value
+  { 2461354.50, 69.253228 }, //10 November 2026, UT1-UTC=-0.0692278, Accumulated Leap Seconds=37, Predicted value
+  { 2461355.50, 69.253927 }, //11 November 2026, UT1-UTC=-0.0699274, Accumulated Leap Seconds=37, Predicted value
+  { 2461356.50, 69.254486 }, //12 November 2026, UT1-UTC=-0.0704858, Accumulated Leap Seconds=37, Predicted value
+  { 2461357.50, 69.254975 }, //13 November 2026, UT1-UTC=-0.0709751, Accumulated Leap Seconds=37, Predicted value
+  { 2461358.50, 69.255471 }, //14 November 2026, UT1-UTC=-0.0714705, Accumulated Leap Seconds=37, Predicted value
+  { 2461359.50, 69.256045 }, //15 November 2026, UT1-UTC=-0.0720451, Accumulated Leap Seconds=37, Predicted value
+  { 2461360.50, 69.256757 }, //16 November 2026, UT1-UTC=-0.0727567, Accumulated Leap Seconds=37, Predicted value
+  { 2461361.50, 69.257642 }, //17 November 2026, UT1-UTC=-0.0736417, Accumulated Leap Seconds=37, Predicted value
+  { 2461362.50, 69.258715 }, //18 November 2026, UT1-UTC=-0.0747150, Accumulated Leap Seconds=37, Predicted value
+  { 2461363.50, 69.259964 }, //19 November 2026, UT1-UTC=-0.0759645, Accumulated Leap Seconds=37, Predicted value
+  { 2461364.50, 69.261343 }, //20 November 2026, UT1-UTC=-0.0773434, Accumulated Leap Seconds=37, Predicted value
+  { 2461365.50, 69.262769 }, //21 November 2026, UT1-UTC=-0.0787690, Accumulated Leap Seconds=37, Predicted value
+  { 2461366.50, 69.264131 }, //22 November 2026, UT1-UTC=-0.0801312, Accumulated Leap Seconds=37, Predicted value
+  { 2461367.50, 69.265317 }, //23 November 2026, UT1-UTC=-0.0813169, Accumulated Leap Seconds=37, Predicted value
+  { 2461368.50, 69.266248 }, //24 November 2026, UT1-UTC=-0.0822481, Accumulated Leap Seconds=37, Predicted value
+  { 2461369.50, 69.266918 }, //25 November 2026, UT1-UTC=-0.0829181, Accumulated Leap Seconds=37, Predicted value
+  { 2461370.50, 69.267402 }, //26 November 2026, UT1-UTC=-0.0834024, Accumulated Leap Seconds=37, Predicted value
+  { 2461371.50, 69.267837 }, //27 November 2026, UT1-UTC=-0.0838369, Accumulated Leap Seconds=37, Predicted value
+  { 2461372.50, 69.268365 }, //28 November 2026, UT1-UTC=-0.0843652, Accumulated Leap Seconds=37, Predicted value
+  { 2461373.50, 69.269088 }, //29 November 2026, UT1-UTC=-0.0850877, Accumulated Leap Seconds=37, Predicted value
+  { 2461374.50, 69.270030 }, //30 November 2026, UT1-UTC=-0.0860298, Accumulated Leap Seconds=37, Predicted value
+  { 2461375.50, 69.271146 }, //01 December 2026, UT1-UTC=-0.0871459, Accumulated Leap Seconds=37, Predicted value
+  { 2461376.50, 69.272343 }, //02 December 2026, UT1-UTC=-0.0883427, Accumulated Leap Seconds=37, Predicted value
+  { 2461377.50, 69.273514 }, //03 December 2026, UT1-UTC=-0.0895137, Accumulated Leap Seconds=37, Predicted value
+  { 2461378.50, 69.274567 }, //04 December 2026, UT1-UTC=-0.0905668, Accumulated Leap Seconds=37, Predicted value
+  { 2461379.50, 69.275434 }, //05 December 2026, UT1-UTC=-0.0914336, Accumulated Leap Seconds=37, Predicted value
+  { 2461380.50, 69.276077 }, //06 December 2026, UT1-UTC=-0.0920773, Accumulated Leap Seconds=37, Predicted value
+  { 2461381.50, 69.276494 }, //07 December 2026, UT1-UTC=-0.0924937, Accumulated Leap Seconds=37, Predicted value
+  { 2461382.50, 69.276708 }, //08 December 2026, UT1-UTC=-0.0927085, Accumulated Leap Seconds=37, Predicted value
+  { 2461383.50, 69.276772 }, //09 December 2026, UT1-UTC=-0.0927722, Accumulated Leap Seconds=37, Predicted value
+  { 2461384.50, 69.276753 }, //10 December 2026, UT1-UTC=-0.0927535, Accumulated Leap Seconds=37, Predicted value
+  { 2461385.50, 69.276729 }, //11 December 2026, UT1-UTC=-0.0927286, Accumulated Leap Seconds=37, Predicted value
+  { 2461386.50, 69.276768 }, //12 December 2026, UT1-UTC=-0.0927683, Accumulated Leap Seconds=37, Predicted value
+  { 2461387.50, 69.276932 }, //13 December 2026, UT1-UTC=-0.0929322, Accumulated Leap Seconds=37, Predicted value
+  { 2461388.50, 69.277256 }, //14 December 2026, UT1-UTC=-0.0932562, Accumulated Leap Seconds=37, Predicted value
+  { 2461389.50, 69.277757 }, //15 December 2026, UT1-UTC=-0.0937569, Accumulated Leap Seconds=37, Predicted value
+  { 2461390.50, 69.278425 }, //16 December 2026, UT1-UTC=-0.0944251, Accumulated Leap Seconds=37, Predicted value
+  { 2461391.50, 69.279224 }, //17 December 2026, UT1-UTC=-0.0952237, Accumulated Leap Seconds=37, Predicted value
+  { 2461392.50, 69.280089 }, //18 December 2026, UT1-UTC=-0.0960894, Accumulated Leap Seconds=37, Predicted value
+  { 2461393.50, 69.280935 }, //19 December 2026, UT1-UTC=-0.0969348, Accumulated Leap Seconds=37, Predicted value
+  { 2461394.50, 69.281662 }, //20 December 2026, UT1-UTC=-0.0976622, Accumulated Leap Seconds=37, Predicted value
+  { 2461395.50, 69.282398 }, //21 December 2026, UT1-UTC=-0.0983984, Accumulated Leap Seconds=37, Predicted value
+  { 2461396.50, 69.282896 }, //22 December 2026, UT1-UTC=-0.0988960, Accumulated Leap Seconds=37, Predicted value
+  { 2461397.50, 69.283192 }, //23 December 2026, UT1-UTC=-0.0991924, Accumulated Leap Seconds=37, Predicted value
+  { 2461398.50, 69.283398 }, //24 December 2026, UT1-UTC=-0.0993976, Accumulated Leap Seconds=37, Predicted value
+  { 2461399.50, 69.283661 }, //25 December 2026, UT1-UTC=-0.0996610, Accumulated Leap Seconds=37, Predicted value
+  { 2461400.50, 69.284115 }, //26 December 2026, UT1-UTC=-0.1001145, Accumulated Leap Seconds=37, Predicted value
+  { 2461401.50, 69.284822 }, //27 December 2026, UT1-UTC=-0.1008217, Accumulated Leap Seconds=37, Predicted value
+  { 2461402.50, 69.285758 }, //28 December 2026, UT1-UTC=-0.1017579, Accumulated Leap Seconds=37, Predicted value
+  { 2461403.50, 69.286827 }, //29 December 2026, UT1-UTC=-0.1028269, Accumulated Leap Seconds=37, Predicted value
+  { 2461404.50, 69.287902 }, //30 December 2026, UT1-UTC=-0.1039022, Accumulated Leap Seconds=37, Predicted value
+  { 2461405.50, 69.288868 }, //31 December 2026, UT1-UTC=-0.1048681, Accumulated Leap Seconds=37, Predicted value
+  { 2461406.50, 69.289646 }, //01 January 2027, UT1-UTC=-0.1056462, Accumulated Leap Seconds=37, Predicted value
+  { 2461407.50, 69.290200 }, //02 January 2027, UT1-UTC=-0.1062004, Accumulated Leap Seconds=37, Predicted value
+  { 2461408.50, 69.290530 }, //03 January 2027, UT1-UTC=-0.1065297, Accumulated Leap Seconds=37, Predicted value
+  { 2461409.50, 69.290660 }, //04 January 2027, UT1-UTC=-0.1066599, Accumulated Leap Seconds=37, Predicted value
+  { 2461410.50, 69.290638 }, //05 January 2027, UT1-UTC=-0.1066379, Accumulated Leap Seconds=37, Predicted value
+  { 2461411.50, 69.290526 }, //06 January 2027, UT1-UTC=-0.1065265, Accumulated Leap Seconds=37, Predicted value
+  { 2461412.50, 69.290398 }, //07 January 2027, UT1-UTC=-0.1063985, Accumulated Leap Seconds=37, Predicted value
+  { 2461413.50, 69.290328 }, //08 January 2027, UT1-UTC=-0.1063277, Accumulated Leap Seconds=37, Predicted value
+  { 2461414.50, 69.290378 }, //09 January 2027, UT1-UTC=-0.1063781, Accumulated Leap Seconds=37, Predicted value
+  { 2461415.50, 69.290594 }, //10 January 2027, UT1-UTC=-0.1065937, Accumulated Leap Seconds=37, Predicted value
+  { 2461416.50, 69.290994 }, //11 January 2027, UT1-UTC=-0.1069939, Accumulated Leap Seconds=37, Predicted value
+  { 2461417.50, 69.291570 }, //12 January 2027, UT1-UTC=-0.1075701, Accumulated Leap Seconds=37, Predicted value
+  { 2461418.50, 69.292288 }, //13 January 2027, UT1-UTC=-0.1082877, Accumulated Leap Seconds=37, Predicted value
+  { 2461419.50, 69.293088 }, //14 January 2027, UT1-UTC=-0.1090881, Accumulated Leap Seconds=37, Predicted value
+  { 2461420.50, 69.293895 }, //15 January 2027, UT1-UTC=-0.1098950, Accumulated Leap Seconds=37, Predicted value
+  { 2461421.50, 69.294622 }, //16 January 2027, UT1-UTC=-0.1106218, Accumulated Leap Seconds=37, Predicted value
+  { 2461422.50, 69.295189 }, //17 January 2027, UT1-UTC=-0.1111895, Accumulated Leap Seconds=37, Predicted value
+  { 2461423.50, 69.295551 }, //18 January 2027, UT1-UTC=-0.1115514, Accumulated Leap Seconds=37, Predicted value
+  { 2461424.50, 69.295717 }, //19 January 2027, UT1-UTC=-0.1117175, Accumulated Leap Seconds=37, Predicted value
+  { 2461425.50, 69.295767 }, //20 January 2027, UT1-UTC=-0.1117672, Accumulated Leap Seconds=37, Predicted value
+  { 2461426.50, 69.295834 }, //21 January 2027, UT1-UTC=-0.1118343, Accumulated Leap Seconds=37, Predicted value
+  { 2461427.50, 69.296065 }, //22 January 2027, UT1-UTC=-0.1120651, Accumulated Leap Seconds=37, Predicted value
+  { 2461428.50, 69.296564 }, //23 January 2027, UT1-UTC=-0.1125637, Accumulated Leap Seconds=37, Predicted value
+  { 2461429.50, 69.297350 }, //24 January 2027, UT1-UTC=-0.1133504, Accumulated Leap Seconds=37, Predicted value
+  { 2461430.50, 69.298354 }, //25 January 2027, UT1-UTC=-0.1143539, Accumulated Leap Seconds=37, Predicted value
+  { 2461431.50, 69.299441 }, //26 January 2027, UT1-UTC=-0.1154413, Accumulated Leap Seconds=37, Predicted value
+  { 2461432.50, 69.300468 }, //27 January 2027, UT1-UTC=-0.1164682, Accumulated Leap Seconds=37, Predicted value
+  { 2461433.50, 69.301322 }, //28 January 2027, UT1-UTC=-0.1173221, Accumulated Leap Seconds=37, Predicted value
+  { 2461434.50, 69.301944 }, //29 January 2027, UT1-UTC=-0.1179437, Accumulated Leap Seconds=37, Predicted value
+  { 2461435.50, 69.302325 }, //30 January 2027, UT1-UTC=-0.1183247, Accumulated Leap Seconds=37, Predicted value
+  { 2461436.50, 69.302492 }, //31 January 2027, UT1-UTC=-0.1184924, Accumulated Leap Seconds=37, Predicted value
+  { 2461437.50, 69.302497 }, //01 February 2027, UT1-UTC=-0.1184968, Accumulated Leap Seconds=37, Predicted value
+  { 2461438.50, 69.302402 }, //02 February 2027, UT1-UTC=-0.1184016, Accumulated Leap Seconds=37, Predicted value
+  { 2461439.50, 69.302279 }, //03 February 2027, UT1-UTC=-0.1182795, Accumulated Leap Seconds=37, Predicted value
+  { 2461440.50, 69.302206 }, //04 February 2027, UT1-UTC=-0.1182058, Accumulated Leap Seconds=37, Predicted value
+  { 2461441.50, 69.302249 }, //05 February 2027, UT1-UTC=-0.1182492, Accumulated Leap Seconds=37, Predicted value
+  { 2461442.50, 69.302462 }, //06 February 2027, UT1-UTC=-0.1184623, Accumulated Leap Seconds=37, Predicted value
+  { 2461443.50, 69.302872 }, //07 February 2027, UT1-UTC=-0.1188722, Accumulated Leap Seconds=37, Predicted value
+  { 2461444.50, 69.303476 }, //08 February 2027, UT1-UTC=-0.1194764, Accumulated Leap Seconds=37, Predicted value
+  { 2461445.50, 69.304242 }, //09 February 2027, UT1-UTC=-0.1202417, Accumulated Leap Seconds=37, Predicted value
+  { 2461446.50, 69.305107 }, //10 February 2027, UT1-UTC=-0.1211075, Accumulated Leap Seconds=37, Predicted value
+  { 2461447.50, 69.305995 }, //11 February 2027, UT1-UTC=-0.1219952, Accumulated Leap Seconds=37, Predicted value
+  { 2461448.50, 69.306818 }, //12 February 2027, UT1-UTC=-0.1228185, Accumulated Leap Seconds=37, Predicted value
+  { 2461449.50, 69.307501 }, //13 February 2027, UT1-UTC=-0.1235005, Accumulated Leap Seconds=37, Predicted value
+  { 2461450.50, 69.307993 }, //14 February 2027, UT1-UTC=-0.1239928, Accumulated Leap Seconds=37, Predicted value
+  { 2461451.50, 69.308294 }, //15 February 2027, UT1-UTC=-0.1242936, Accumulated Leap Seconds=37, Predicted value
+  { 2461452.50, 69.308460 }, //16 February 2027, UT1-UTC=-0.1244598, Accumulated Leap Seconds=37, Predicted value
+  { 2461453.50, 69.308602 }, //17 February 2027, UT1-UTC=-0.1246016, Accumulated Leap Seconds=37, Predicted value
+  { 2461454.50, 69.308858 }, //18 February 2027, UT1-UTC=-0.1248583, Accumulated Leap Seconds=37, Predicted value
+  { 2461455.50, 69.309355 }, //19 February 2027, UT1-UTC=-0.1253550, Accumulated Leap Seconds=37, Predicted value
+  { 2461456.50, 69.310157 }, //20 February 2027, UT1-UTC=-0.1261567, Accumulated Leap Seconds=37, Predicted value
+  { 2461457.50, 69.311241 }, //21 February 2027, UT1-UTC=-0.1272412, Accumulated Leap Seconds=37, Predicted value
+  { 2461458.50, 69.312504 }, //22 February 2027, UT1-UTC=-0.1285041, Accumulated Leap Seconds=37, Predicted value
+  { 2461459.50, 69.313797 }, //23 February 2027, UT1-UTC=-0.1297970, Accumulated Leap Seconds=37, Predicted value
+  { 2461460.50, 69.314977 }, //24 February 2027, UT1-UTC=-0.1309766, Accumulated Leap Seconds=37, Predicted value
+  { 2461461.50, 69.315946 }, //25 February 2027, UT1-UTC=-0.1319458, Accumulated Leap Seconds=37, Predicted value
+  { 2461462.50, 69.316668 }, //26 February 2027, UT1-UTC=-0.1326683, Accumulated Leap Seconds=37, Predicted value
+  { 2461463.50, 69.317160 }, //27 February 2027, UT1-UTC=-0.1331605, Accumulated Leap Seconds=37, Predicted value
+  { 2461464.50, 69.317473 }, //28 February 2027, UT1-UTC=-0.1334726, Accumulated Leap Seconds=37, Predicted value
+  { 2461465.50, 69.317673 }, //01 March 2027, UT1-UTC=-0.1336727, Accumulated Leap Seconds=37, Predicted value
+  { 2461466.50, 69.317837 }, //02 March 2027, UT1-UTC=-0.1338366, Accumulated Leap Seconds=37, Predicted value
+  { 2461467.50, 69.318043 }, //03 March 2027, UT1-UTC=-0.1340426, Accumulated Leap Seconds=37, Predicted value
+  { 2461468.50, 69.318365 }, //04 March 2027, UT1-UTC=-0.1343649, Accumulated Leap Seconds=37, Predicted value
+  { 2461469.50, 69.318865 }, //05 March 2027, UT1-UTC=-0.1348647, Accumulated Leap Seconds=37, Predicted value
+  { 2461470.50, 69.319581 }, //06 March 2027, UT1-UTC=-0.1355810, Accumulated Leap Seconds=37, Predicted value
+  { 2461471.50, 69.320522 }, //07 March 2027, UT1-UTC=-0.1365219, Accumulated Leap Seconds=37, Predicted value
+  { 2461472.50, 69.321660 }, //08 March 2027, UT1-UTC=-0.1376605, Accumulated Leap Seconds=37, Predicted value
+  { 2461473.50, 69.322934 }, //09 March 2027, UT1-UTC=-0.1389340, Accumulated Leap Seconds=37, Predicted value
+  { 2461474.50, 69.324249 }, //10 March 2027, UT1-UTC=-0.1402490, Accumulated Leap Seconds=37, Predicted value
+  { 2461475.50, 69.325495 }, //11 March 2027, UT1-UTC=-0.1414946, Accumulated Leap Seconds=37, Predicted value
+  { 2461476.50, 69.326565 }, //12 March 2027, UT1-UTC=-0.1425652, Accumulated Leap Seconds=37, Predicted value
+  { 2461477.50, 69.327387 }, //13 March 2027, UT1-UTC=-0.1433865, Accumulated Leap Seconds=37, Predicted value
+  { 2461478.50, 69.327939 }, //14 March 2027, UT1-UTC=-0.1439394, Accumulated Leap Seconds=37, Predicted value
+  { 2461479.50, 69.328271 }, //15 March 2027, UT1-UTC=-0.1442709, Accumulated Leap Seconds=37, Predicted value
+  { 2461480.50, 69.328487 }, //16 March 2027, UT1-UTC=-0.1444867, Accumulated Leap Seconds=37, Predicted value
+  { 2461481.50, 69.328726 }, //17 March 2027, UT1-UTC=-0.1447259, Accumulated Leap Seconds=37, Predicted value
+  { 2461482.50, 69.329124 }, //18 March 2027, UT1-UTC=-0.1451240, Accumulated Leap Seconds=37, Predicted value
+  { 2461483.50, 69.329774 }, //19 March 2027, UT1-UTC=-0.1457745, Accumulated Leap Seconds=37, Predicted value
+  { 2461484.50, 69.330700 }, //20 March 2027, UT1-UTC=-0.1466998, Accumulated Leap Seconds=37, Predicted value
+  { 2461485.50, 69.331842 }, //21 March 2027, UT1-UTC=-0.1478416, Accumulated Leap Seconds=37, Predicted value
+  { 2461486.50, 69.333077 }, //22 March 2027, UT1-UTC=-0.1490774, Accumulated Leap Seconds=37, Predicted value
+  { 2461487.50, 69.334258 }, //23 March 2027, UT1-UTC=-0.1502578, Accumulated Leap Seconds=37, Predicted value
+  { 2461488.50, 69.335251 }, //24 March 2027, UT1-UTC=-0.1512511, Accumulated Leap Seconds=37, Predicted value
+  { 2461489.50, 69.335975 }, //25 March 2027, UT1-UTC=-0.1519752, Accumulated Leap Seconds=37, Predicted value
+  { 2461490.50, 69.336409 }, //26 March 2027, UT1-UTC=-0.1524091, Accumulated Leap Seconds=37, Predicted value
+  { 2461491.50, 69.336585 }, //27 March 2027, UT1-UTC=-0.1525854, Accumulated Leap Seconds=37, Predicted value
+  { 2461492.50, 69.336571 }, //28 March 2027, UT1-UTC=-0.1525715, Accumulated Leap Seconds=37, Predicted value
+  { 2461493.50, 69.336452 }, //29 March 2027, UT1-UTC=-0.1524525, Accumulated Leap Seconds=37, Predicted value
+  { 2461494.50, 69.336317 }, //30 March 2027, UT1-UTC=-0.1523173, Accumulated Leap Seconds=37, Predicted value
+  { 2461495.50, 69.336248 }, //31 March 2027, UT1-UTC=-0.1522483, Accumulated Leap Seconds=37, Predicted value
+  { 2461496.50, 69.336312 }, //01 April 2027, UT1-UTC=-0.1523123, Accumulated Leap Seconds=37, Predicted value
+  { 2461497.50, 69.336550 }, //02 April 2027, UT1-UTC=-0.1525499, Accumulated Leap Seconds=37, Predicted value
+  { 2461498.50, 69.336972 }, //03 April 2027, UT1-UTC=-0.1529720, Accumulated Leap Seconds=37, Predicted value
+  { 2461499.50, 69.337563 }, //04 April 2027, UT1-UTC=-0.1535633, Accumulated Leap Seconds=37, Predicted value
+  { 2461500.50, 69.338283 }, //05 April 2027, UT1-UTC=-0.1542827, Accumulated Leap Seconds=37, Predicted value
+  { 2461501.50, 69.339059 }, //06 April 2027, UT1-UTC=-0.1550593, Accumulated Leap Seconds=37, Predicted value
+  { 2461502.50, 69.339802 }, //07 April 2027, UT1-UTC=-0.1558019, Accumulated Leap Seconds=37, Predicted value
+  { 2461503.50, 69.340427 }, //08 April 2027, UT1-UTC=-0.1564273, Accumulated Leap Seconds=37, Predicted value
+  { 2461504.50, 69.340879 }, //09 April 2027, UT1-UTC=-0.1568791, Accumulated Leap Seconds=37, Predicted value
+  { 2461505.50, 69.341136 }, //10 April 2027, UT1-UTC=-0.1571360, Accumulated Leap Seconds=37, Predicted value
+  { 2461506.50, 69.341230 }, //11 April 2027, UT1-UTC=-0.1572305, Accumulated Leap Seconds=37, Predicted value
+  { 2461507.50, 69.341237 }, //12 April 2027, UT1-UTC=-0.1572367, Accumulated Leap Seconds=37, Predicted value
+  { 2461508.50, 69.341280 }, //13 April 2027, UT1-UTC=-0.1572801, Accumulated Leap Seconds=37, Predicted value
+  { 2461509.50, 69.341475 }, //14 April 2027, UT1-UTC=-0.1574746, Accumulated Leap Seconds=37, Predicted value
+  { 2461510.50, 69.341929 }, //15 April 2027, UT1-UTC=-0.1579294, Accumulated Leap Seconds=37, Predicted value
+  { 2461511.50, 69.342667 }, //16 April 2027, UT1-UTC=-0.1586667, Accumulated Leap Seconds=37, Predicted value
+  { 2461512.50, 69.343636 }, //17 April 2027, UT1-UTC=-0.1596364, Accumulated Leap Seconds=37, Predicted value
+  { 2461513.50, 69.344787 }, //18 April 2027, UT1-UTC=-0.1607868, Accumulated Leap Seconds=37, Predicted value
+  { 2461514.50, 69.345971 }, //19 April 2027, UT1-UTC=-0.1619711, Accumulated Leap Seconds=37, Predicted value
+  { 2461515.50, 69.347040 }, //20 April 2027, UT1-UTC=-0.1630403, Accumulated Leap Seconds=37, Predicted value
+  { 2461516.50, 69.347961 }, //21 April 2027, UT1-UTC=-0.1639613, Accumulated Leap Seconds=37, Predicted value
+  { 2461517.50, 69.348584 }, //22 April 2027, UT1-UTC=-0.1645839, Accumulated Leap Seconds=37, Predicted value
+  { 2461518.50, 69.349032 }, //23 April 2027, UT1-UTC=-0.1650316, Accumulated Leap Seconds=37, Predicted value
+  { 2461519.50, 69.349228 }, //24 April 2027, UT1-UTC=-0.1652282, Accumulated Leap Seconds=37, Predicted value
+  { 2461520.50, 69.349373 }, //25 April 2027, UT1-UTC=-0.1653730, Accumulated Leap Seconds=37, Predicted value
+  { 2461521.50, 69.349417 }, //26 April 2027, UT1-UTC=-0.1654169, Accumulated Leap Seconds=37, Predicted value
+  { 2461522.50, 69.349475 }, //27 April 2027, UT1-UTC=-0.1654754, Accumulated Leap Seconds=37, Predicted value
+  { 2461523.50, 69.349603 }, //28 April 2027, UT1-UTC=-0.1656025, Accumulated Leap Seconds=37, Predicted value
+  { 2461524.50, 69.349898 }, //29 April 2027, UT1-UTC=-0.1658977, Accumulated Leap Seconds=37, Predicted value
+  { 2461525.50, 69.350435 }, //30 April 2027, UT1-UTC=-0.1664349, Accumulated Leap Seconds=37, Predicted value
+  { 2461526.50, 69.351066 }, //01 May 2027, UT1-UTC=-0.1670663, Accumulated Leap Seconds=37, Predicted value
+  { 2461527.50, 69.351799 }, //02 May 2027, UT1-UTC=-0.1677994, Accumulated Leap Seconds=37, Predicted value
+  { 2461528.50, 69.352567 }, //03 May 2027, UT1-UTC=-0.1685667, Accumulated Leap Seconds=37, Predicted value
+  { 2461529.50, 69.353326 }, //04 May 2027, UT1-UTC=-0.1693260, Accumulated Leap Seconds=37, Predicted value
+  { 2461530.50, 69.353950 }, //05 May 2027, UT1-UTC=-0.1699501, Accumulated Leap Seconds=37, Predicted value
+  { 2461531.50, 69.354355 }, //06 May 2027, UT1-UTC=-0.1703551, Accumulated Leap Seconds=37, Predicted value
+  { 2461532.50, 69.354553 }, //07 May 2027, UT1-UTC=-0.1705530, Accumulated Leap Seconds=37, Predicted value
+  { 2461533.50, 69.354559 }, //08 May 2027, UT1-UTC=-0.1705592, Accumulated Leap Seconds=37, Predicted value
+  { 2461534.50, 69.354415 }, //09 May 2027, UT1-UTC=-0.1704151, Accumulated Leap Seconds=37, Predicted value
+  { 2461535.50, 69.354293 }, //10 May 2027, UT1-UTC=-0.1702929, Accumulated Leap Seconds=37, Predicted value
+  { 2461536.50, 69.354225 }, //11 May 2027, UT1-UTC=-0.1702254, Accumulated Leap Seconds=37, Predicted value
+  { 2461537.50, 69.354361 }, //12 May 2027, UT1-UTC=-0.1703609, Accumulated Leap Seconds=37, Predicted value
+  { 2461538.50, 69.354782 }, //13 May 2027, UT1-UTC=-0.1707822, Accumulated Leap Seconds=37, Predicted value
+  { 2461539.50, 69.355412 }, //14 May 2027, UT1-UTC=-0.1714125, Accumulated Leap Seconds=37, Predicted value
+  { 2461540.50, 69.356204 }, //15 May 2027, UT1-UTC=-0.1722041, Accumulated Leap Seconds=37, Predicted value
+  { 2461541.50, 69.357031 }, //16 May 2027, UT1-UTC=-0.1730308, Accumulated Leap Seconds=37, Predicted value
+  { 2461542.50, 69.357817 }, //17 May 2027, UT1-UTC=-0.1738170, Accumulated Leap Seconds=37, Predicted value
+  { 2461543.50, 69.358394 }, //18 May 2027, UT1-UTC=-0.1743936, Accumulated Leap Seconds=37, Predicted value
+  { 2461544.50, 69.358747 }, //19 May 2027, UT1-UTC=-0.1747474, Accumulated Leap Seconds=37, Predicted value
+  { 2461545.50, 69.358800 }, //20 May 2027, UT1-UTC=-0.1748003, Accumulated Leap Seconds=37, Predicted value
+  { 2461546.50, 69.358638 }, //21 May 2027, UT1-UTC=-0.1746384, Accumulated Leap Seconds=37, Predicted value
+  { 2461547.50, 69.358352 }, //22 May 2027, UT1-UTC=-0.1743525, Accumulated Leap Seconds=37, Predicted value
+  { 2461548.50, 69.357965 }, //23 May 2027, UT1-UTC=-0.1739653, Accumulated Leap Seconds=37, Predicted value
+  { 2461549.50, 69.357510 }, //24 May 2027, UT1-UTC=-0.1735100, Accumulated Leap Seconds=37, Predicted value
+  { 2461550.50, 69.357060 }, //25 May 2027, UT1-UTC=-0.1730599, Accumulated Leap Seconds=37, Predicted value
+  { 2461551.50, 69.356715 }, //26 May 2027, UT1-UTC=-0.1727155, Accumulated Leap Seconds=37, Predicted value
+  { 2461552.50, 69.356570 }, //27 May 2027, UT1-UTC=-0.1725701, Accumulated Leap Seconds=37, Predicted value
+  { 2461553.50, 69.356589 }, //28 May 2027, UT1-UTC=-0.1725895, Accumulated Leap Seconds=37, Predicted value
+  { 2461554.50, 69.356737 }, //29 May 2027, UT1-UTC=-0.1727371, Accumulated Leap Seconds=37, Predicted value
+  { 2461555.50, 69.357001 }, //30 May 2027, UT1-UTC=-0.1730007, Accumulated Leap Seconds=37, Predicted value
+  { 2461556.50, 69.357211 }, //31 May 2027, UT1-UTC=-0.1732113, Accumulated Leap Seconds=37, Predicted value
+  { 2461557.50, 69.357367 }, //01 June 2027, UT1-UTC=-0.1733673, Accumulated Leap Seconds=37, Predicted value
+  { 2461558.50, 69.357318 }, //02 June 2027, UT1-UTC=-0.1733176, Accumulated Leap Seconds=37, Predicted value
+  { 2461559.50, 69.357066 }, //03 June 2027, UT1-UTC=-0.1730656, Accumulated Leap Seconds=37, Predicted value
+  { 2461560.50, 69.356618 }, //04 June 2027, UT1-UTC=-0.1726181, Accumulated Leap Seconds=37, Predicted value
+  { 2461561.50, 69.355929 }, //05 June 2027, UT1-UTC=-0.1719293, Accumulated Leap Seconds=37, Predicted value
+  { 2461562.50, 69.355240 }, //06 June 2027, UT1-UTC=-0.1712405, Accumulated Leap Seconds=37, Predicted value
+  { 2461563.50, 69.354607 }, //07 June 2027, UT1-UTC=-0.1706066, Accumulated Leap Seconds=37, Predicted value
+  { 2461564.50, 69.354125 }, //08 June 2027, UT1-UTC=-0.1701249, Accumulated Leap Seconds=37, Predicted value
+  { 2461565.50, 69.353892 }, //09 June 2027, UT1-UTC=-0.1698921, Accumulated Leap Seconds=37, Predicted value
+  { 2461566.50, 69.353854 }, //10 June 2027, UT1-UTC=-0.1698539, Accumulated Leap Seconds=37, Predicted value
+  { 2461567.50, 69.353918 }, //11 June 2027, UT1-UTC=-0.1699179, Accumulated Leap Seconds=37, Predicted value
+  { 2461568.50, 69.354040 }, //12 June 2027, UT1-UTC=-0.1700405, Accumulated Leap Seconds=37, Predicted value
+  { 2461569.50, 69.354141 }, //13 June 2027, UT1-UTC=-0.1701412, Accumulated Leap Seconds=37, Predicted value
+  { 2461570.50, 69.354126 }, //14 June 2027, UT1-UTC=-0.1701259, Accumulated Leap Seconds=37, Predicted value
+  { 2461571.50, 69.353860 }, //15 June 2027, UT1-UTC=-0.1698599, Accumulated Leap Seconds=37, Predicted value
+  { 2461572.50, 69.353306 }, //16 June 2027, UT1-UTC=-0.1693056, Accumulated Leap Seconds=37, Predicted value
+  { 2461573.50, 69.352537 }, //17 June 2027, UT1-UTC=-0.1685366, Accumulated Leap Seconds=37, Predicted value
+  { 2461574.50, 69.351652 }, //18 June 2027, UT1-UTC=-0.1676516, Accumulated Leap Seconds=37, Predicted value
+  { 2461575.50, 69.350712 }, //19 June 2027, UT1-UTC=-0.1667122, Accumulated Leap Seconds=37, Predicted value
+  { 2461576.50, 69.349828 }, //20 June 2027, UT1-UTC=-0.1658276, Accumulated Leap Seconds=37, Predicted value
+  { 2461577.50, 69.348958 }, //21 June 2027, UT1-UTC=-0.1649578, Accumulated Leap Seconds=37, Predicted value
+  { 2461578.50, 69.348260 }, //22 June 2027, UT1-UTC=-0.1642599, Accumulated Leap Seconds=37, Predicted value
+  { 2461579.50, 69.347711 }, //23 June 2027, UT1-UTC=-0.1637108, Accumulated Leap Seconds=37, Predicted value
+  { 2461580.50, 69.347355 }, //24 June 2027, UT1-UTC=-0.1633549, Accumulated Leap Seconds=37, Predicted value
+  { 2461581.50, 69.347171 }, //25 June 2027, UT1-UTC=-0.1631710, Accumulated Leap Seconds=37, Predicted value
+  { 2461582.50, 69.347079 }, //26 June 2027, UT1-UTC=-0.1630787, Accumulated Leap Seconds=37, Predicted value
+  { 2461583.50, 69.347016 }, //27 June 2027, UT1-UTC=-0.1630161, Accumulated Leap Seconds=37, Predicted value
+  { 2461584.50, 69.346846 }, //28 June 2027, UT1-UTC=-0.1628455, Accumulated Leap Seconds=37, Predicted value
+  { 2461585.50, 69.346540 }, //29 June 2027, UT1-UTC=-0.1625396, Accumulated Leap Seconds=37, Predicted value
+  { 2461586.50, 69.346021 }, //30 June 2027, UT1-UTC=-0.1620212, Accumulated Leap Seconds=37, Predicted value
+  { 2461587.50, 69.345304 }, //01 July 2027, UT1-UTC=-0.1613037, Accumulated Leap Seconds=37, Predicted value
+  { 2461588.50, 69.344385 }, //02 July 2027, UT1-UTC=-0.1603848, Accumulated Leap Seconds=37, Predicted value
+  { 2461589.50, 69.343324 }, //03 July 2027, UT1-UTC=-0.1593244, Accumulated Leap Seconds=37, Predicted value
+  { 2461590.50, 69.342273 }, //04 July 2027, UT1-UTC=-0.1582734, Accumulated Leap Seconds=37, Predicted value
+  { 2461591.50, 69.341311 }, //05 July 2027, UT1-UTC=-0.1573113, Accumulated Leap Seconds=37, Predicted value
+  { 2461592.50, 69.340642 }, //06 July 2027, UT1-UTC=-0.1566420, Accumulated Leap Seconds=37, Predicted value
+  { 2461593.50, 69.340273 }, //07 July 2027, UT1-UTC=-0.1562730, Accumulated Leap Seconds=37, Predicted value
+  { 2461594.50, 69.340159 }, //08 July 2027, UT1-UTC=-0.1561591, Accumulated Leap Seconds=37, Predicted value
+  { 2461595.50, 69.340147 }, //09 July 2027, UT1-UTC=-0.1561469, Accumulated Leap Seconds=37, Predicted value
+  { 2461596.50, 69.339975 }, //10 July 2027, UT1-UTC=-0.1559755, Accumulated Leap Seconds=37, Predicted value
+  { 2461597.50, 69.339604 }, //11 July 2027, UT1-UTC=-0.1556040, Accumulated Leap Seconds=37, Predicted value
+  { 2461598.50, 69.339077 }, //12 July 2027, UT1-UTC=-0.1550771, Accumulated Leap Seconds=37, Predicted value
+  { 2461599.50, 69.338262 }, //13 July 2027, UT1-UTC=-0.1542617, Accumulated Leap Seconds=37, Predicted value
+  { 2461600.50, 69.337195 }, //14 July 2027, UT1-UTC=-0.1531954, Accumulated Leap Seconds=37, Predicted value
+  { 2461601.50, 69.335947 }, //15 July 2027, UT1-UTC=-0.1519467, Accumulated Leap Seconds=37, Predicted value
+  { 2461602.50, 69.334626 }, //16 July 2027, UT1-UTC=-0.1506265, Accumulated Leap Seconds=37, Predicted value
+  { 2461603.50, 69.333233 }, //17 July 2027, UT1-UTC=-0.1492331, Accumulated Leap Seconds=37, Predicted value
+  { 2461604.50, 69.331893 }, //18 July 2027, UT1-UTC=-0.1478928, Accumulated Leap Seconds=37, Predicted value
+  { 2461605.50, 69.330690 }, //19 July 2027, UT1-UTC=-0.1466900, Accumulated Leap Seconds=37, Predicted value
+  { 2461606.50, 69.329625 }, //20 July 2027, UT1-UTC=-0.1456254, Accumulated Leap Seconds=37, Predicted value
+  { 2461607.50, 69.328704 }, //21 July 2027, UT1-UTC=-0.1447042, Accumulated Leap Seconds=37, Predicted value
+  { 2461608.50, 69.328004 }, //22 July 2027, UT1-UTC=-0.1440038, Accumulated Leap Seconds=37, Predicted value
+  { 2461609.50, 69.327489 }, //23 July 2027, UT1-UTC=-0.1434890, Accumulated Leap Seconds=37, Predicted value
+  { 2461610.50, 69.327012 }, //24 July 2027, UT1-UTC=-0.1430121, Accumulated Leap Seconds=37, Predicted value
+  { 2461611.50, 69.326540 }, //25 July 2027, UT1-UTC=-0.1425405, Accumulated Leap Seconds=37, Predicted value
+  { 2461612.50, 69.325932 }, //26 July 2027, UT1-UTC=-0.1419323, Accumulated Leap Seconds=37, Predicted value
+  { 2461613.50, 69.325138 }, //27 July 2027, UT1-UTC=-0.1411376, Accumulated Leap Seconds=37, Predicted value
+  { 2461614.50, 69.324189 }, //28 July 2027, UT1-UTC=-0.1401887, Accumulated Leap Seconds=37, Predicted value
+  { 2461615.50, 69.323111 }, //29 July 2027, UT1-UTC=-0.1391109, Accumulated Leap Seconds=37, Predicted value
+  { 2461616.50, 69.321844 }, //30 July 2027, UT1-UTC=-0.1378438, Accumulated Leap Seconds=37, Predicted value
+  { 2461617.50, 69.320655 }, //31 July 2027, UT1-UTC=-0.1366551, Accumulated Leap Seconds=37, Predicted value
+  { 2461618.50, 69.319448 }, //01 August 2027, UT1-UTC=-0.1354480, Accumulated Leap Seconds=37, Predicted value
+  { 2461619.50, 69.318398 }, //02 August 2027, UT1-UTC=-0.1343975, Accumulated Leap Seconds=37, Predicted value
+  { 2461620.50, 69.317628 }, //03 August 2027, UT1-UTC=-0.1336285, Accumulated Leap Seconds=37, Predicted value
+  { 2461621.50, 69.317112 }, //04 August 2027, UT1-UTC=-0.1331116, Accumulated Leap Seconds=37, Predicted value
+  { 2461622.50, 69.316691 }, //05 August 2027, UT1-UTC=-0.1326914, Accumulated Leap Seconds=37, Predicted value
+  { 2461623.50, 69.316232 }, //06 August 2027, UT1-UTC=-0.1322324, Accumulated Leap Seconds=37, Predicted value
+  { 2461624.50, 69.315568 }, //07 August 2027, UT1-UTC=-0.1315681, Accumulated Leap Seconds=37, Predicted value
+  { 2461625.50, 69.314613 }, //08 August 2027, UT1-UTC=-0.1306131, Accumulated Leap Seconds=37, Predicted value
+  { 2461626.50, 69.313363 }, //09 August 2027, UT1-UTC=-0.1293632, Accumulated Leap Seconds=37, Predicted value
+  { 2461627.50, 69.311915 }, //10 August 2027, UT1-UTC=-0.1279146, Accumulated Leap Seconds=37, Predicted value
+  { 2461628.50, 69.310303 }, //11 August 2027, UT1-UTC=-0.1263026, Accumulated Leap Seconds=37, Predicted value
+  { 2461629.50, 69.308625 }, //12 August 2027, UT1-UTC=-0.1246248, Accumulated Leap Seconds=37, Predicted value
+  { 2461630.50, 69.306927 }, //13 August 2027, UT1-UTC=-0.1229274, Accumulated Leap Seconds=37, Predicted value
+  { 2461631.50, 69.305330 }, //14 August 2027, UT1-UTC=-0.1213299, Accumulated Leap Seconds=37, Predicted value
+  { 2461632.50, 69.303858 }, //15 August 2027, UT1-UTC=-0.1198577, Accumulated Leap Seconds=37, Predicted value
+  { 2461633.50, 69.302496 }, //16 August 2027, UT1-UTC=-0.1184963, Accumulated Leap Seconds=37, Predicted value
+  { 2461634.50, 69.301336 }, //17 August 2027, UT1-UTC=-0.1173365, Accumulated Leap Seconds=37, Predicted value
+  { 2461635.50, 69.300435 }, //18 August 2027, UT1-UTC=-0.1164347, Accumulated Leap Seconds=37, Predicted value
+  { 2461636.50, 69.299763 }, //19 August 2027, UT1-UTC=-0.1157633, Accumulated Leap Seconds=37, Predicted value
+  { 2461637.50, 69.299198 }, //20 August 2027, UT1-UTC=-0.1151978, Accumulated Leap Seconds=37, Predicted value
+  { 2461638.50, 69.298738 }, //21 August 2027, UT1-UTC=-0.1147381, Accumulated Leap Seconds=37, Predicted value
+  { 2461639.50, 69.298275 }, //22 August 2027, UT1-UTC=-0.1142748, Accumulated Leap Seconds=37, Predicted value
+  { 2461640.50, 69.297582 }, //23 August 2027, UT1-UTC=-0.1135824, Accumulated Leap Seconds=37, Predicted value
+  { 2461641.50, 69.296770 }, //24 August 2027, UT1-UTC=-0.1127702, Accumulated Leap Seconds=37, Predicted value
+  { 2461642.50, 69.295840 }, //25 August 2027, UT1-UTC=-0.1118400, Accumulated Leap Seconds=37, Predicted value
+  { 2461643.50, 69.294792 }, //26 August 2027, UT1-UTC=-0.1107923, Accumulated Leap Seconds=37, Predicted value
+  { 2461644.50, 69.293817 }, //27 August 2027, UT1-UTC=-0.1098166, Accumulated Leap Seconds=37, Predicted value
+  { 2461645.50, 69.292844 }, //28 August 2027, UT1-UTC=-0.1088443, Accumulated Leap Seconds=37, Predicted value
+  { 2461646.50, 69.292062 }, //29 August 2027, UT1-UTC=-0.1080617, Accumulated Leap Seconds=37, Predicted value
+  { 2461647.50, 69.291610 }, //30 August 2027, UT1-UTC=-0.1076096, Accumulated Leap Seconds=37, Predicted value
+  { 2461648.50, 69.291512 }, //31 August 2027, UT1-UTC=-0.1075124, Accumulated Leap Seconds=37, Predicted value
+  { 2461649.50, 69.291742 }, //01 September 2027, UT1-UTC=-0.1077419, Accumulated Leap Seconds=37, Predicted value
+  { 2461650.50, 69.292110 }, //02 September 2027, UT1-UTC=-0.1081104, Accumulated Leap Seconds=37, Predicted value
+  { 2461651.50, 69.292385 }, //03 September 2027, UT1-UTC=-0.1083847, Accumulated Leap Seconds=37, Predicted value
+  { 2461652.50, 69.292503 }, //04 September 2027, UT1-UTC=-0.1085028, Accumulated Leap Seconds=37, Predicted value
+  { 2461653.50, 69.292315 }, //05 September 2027, UT1-UTC=-0.1083152, Accumulated Leap Seconds=37, Predicted value
+  { 2461654.50, 69.291892 }, //06 September 2027, UT1-UTC=-0.1078918, Accumulated Leap Seconds=37, Predicted value
+  { 2461655.50, 69.291265 }, //07 September 2027, UT1-UTC=-0.1072651, Accumulated Leap Seconds=37, Predicted value
+  { 2461656.50, 69.290531 }, //08 September 2027, UT1-UTC=-0.1065308, Accumulated Leap Seconds=37, Predicted value
+  { 2461657.50, 69.289771 }, //09 September 2027, UT1-UTC=-0.1057712, Accumulated Leap Seconds=37, Predicted value
+  { 2461658.50, 69.289127 }, //10 September 2027, UT1-UTC=-0.1051270, Accumulated Leap Seconds=37, Predicted value
+  { 2461659.50, 69.288460 }, //11 September 2027, UT1-UTC=-0.1044597, Accumulated Leap Seconds=37, Predicted value
 
 //Values from https://cddis.nasa.gov/archive/products/iers/deltat.preds
-  { 2459671.50, 71.060    }, //2022.25, Predicted value
-  { 2459762.50, 71.180    }, //2022.50, Predicted value
-  { 2459853.50, 71.250    }, //2022.75, Predicted value
-  { 2459945.50, 71.400    }, //2023.00, Predicted value
-  { 2460036.50, 71.540    }, //2023.25, Predicted value
-  { 2460127.50, 71.670    }, //2023.50, Predicted value
-  { 2460219.50, 71.740    }, //2023.75, Predicted value
-  { 2460310.50, 71.880    }, //2024.00, Predicted value
-  { 2460401.50, 72.030    }, //2024.25, Predicted value
-  { 2460493.50, 72.150    }, //2024.50, Predicted value
-  { 2460584.50, 72.220    }, //2024.75, Predicted value
-  { 2460675.50, 72.360    }, //2025.00, Predicted value
-  { 2460767.50, 72.500    }, //2025.25, Predicted value
-  { 2460858.50, 72.620    }, //2025.50, Predicted value
-  { 2460949.50, 72.690    }, //2025.75, Predicted value
-  { 2461041.50, 72.830    }, //2026.00, Predicted value
-  { 2461132.50, 72.980    }, //2026.25, Predicted value
-  { 2461223.50, 73.100    }, //2026.50, Predicted value
-  { 2461314.50, 73.170    }, //2026.75, Predicted value
-  { 2461406.50, 73.320    }, //2027.00, Predicted value
-  { 2461497.50, 73.460    }, //2027.25, Predicted value
-  { 2461588.50, 73.580    }, //2027.50, Predicted value
-  { 2461680.50, 73.660    }, //2027.75, Predicted value
+  { 2461680.25, 69.26    }, //2027.75, Predicted value
+  { 2461771.50, 69.34    }, //2028.00, Predicted value
+  { 2461863.00, 69.44    }, //2028.25, Predicted value
+  { 2461954.50, 69.51    }, //2028.50, Predicted value
+  { 2462046.00, 69.54    }, //2028.75, Predicted value
+  { 2462137.50, 69.63    }, //2029.00, Predicted value
+  { 2462228.75, 69.75    }, //2029.25, Predicted value
+  { 2462320.00, 69.83    }, //2029.50, Predicted value
+  { 2462411.25, 69.87    }, //2029.75, Predicted value
+  { 2462502.50, 69.97    }, //2030.00, Predicted value
+  { 2462593.75, 70.08    }, //2030.25, Predicted value
+  { 2462685.00, 70.17    }, //2030.50, Predicted value
+  { 2462776.25, 70.21    }, //2030.75, Predicted value
+  { 2462867.50, 70.32    }, //2031.00, Predicted value
+  { 2462958.75, 70.42    }, //2031.25, Predicted value
+  { 2463050.00, 70.51    }, //2031.50, Predicted value
+  { 2463141.25, 70.53    }, //2031.75, Predicted value
+  { 2463232.50, 70.62    }, //2032.00, Predicted value
+  { 2463324.00, 70.72    }, //2032.25, Predicted value
+  { 2463415.50, 70.82    }, //2032.50, Predicted value
+  { 2463507.00, 70.86    }, //2032.75, Predicted value
+  { 2463598.50, 70.98    }, //2033.00, Predicted value
+  { 2463689.75, 71.10    }, //2033.25, Predicted value
+  { 2463781.00, 71.20    }, //2033.50, Predicted value
+  { 2463872.25, 71.25    }  //2033.75, Predicted value
 } };
+#endif //#ifndef AAPLUS_DELTAT_NO_HIGH_PRECISION
 
 struct LeapSecondCoefficient
 {
@@ -18812,7 +20893,7 @@ struct LeapSecondCoefficient
   double Coefficient;
 };
 
-constexpr array<LeapSecondCoefficient, 41> g_LeapSecondCoefficients //Cumulative leap second values as taken from https://cddis.nasa.gov/archive/products/iers/tai-utc.dat
+constexpr std::array<LeapSecondCoefficient, 41> g_LeapSecondCoefficients //Cumulative leap second values as taken from https://cddis.nasa.gov/archive/products/iers/tai-utc.dat
 { {
   { 2437300.5, 1.4228180, 37300, 0.001296  }, //1 Jan 1961
   { 2437512.5, 1.3728180, 37300, 0.001296  },
@@ -18854,17 +20935,17 @@ constexpr array<LeapSecondCoefficient, 41> g_LeapSecondCoefficients //Cumulative
   { 2454832.5, 34.0,      41317, 0.0       },
   { 2456109.5, 35.0,      41317, 0.0       },
   { 2457204.5, 36.0,      41317, 0.0       },
-  { 2457754.5, 37.0,      41317, 0.0       }  //1 January 2017
+  { 2457754.5, 37.0,      41317, 0.0       } //1 January 2017
 } };
 
 
-////////////////////////////////// Implementation /////////////////////////////
+//////////////////// Implementation ///////////////////////////////////////////
 
-CAADynamicalTime::DELTAT_PROC CAADynamicalTime::sm_pDeltaTProc = nullptr;
+CAADynamicalTime::DELTAT_PROC CAADynamicalTime::sm_pDeltaTProc{nullptr};
 
 CAADynamicalTime::DELTAT_PROC CAADynamicalTime::SetUserDefinedDeltaT(DELTAT_PROC pProc) noexcept
 {
-  DELTAT_PROC pOld = sm_pDeltaTProc;
+  DELTAT_PROC pOld{sm_pDeltaTProc};
   sm_pDeltaTProc = pProc;
   return pOld;
 }
@@ -18876,21 +20957,22 @@ double CAADynamicalTime::DeltaT(double JD)
     return sm_pDeltaTProc(JD);
 
   //What will be the return value from the method
-  double Delta = 0;
+  double Delta{0};
 
   //Determine if we can use the lookup table
-  constexpr size_t nLookupElements = g_DeltaTValues.size();
+#ifndef AAPLUS_DELTAT_NO_HIGH_PRECISION
+  constexpr auto nLookupElements{g_DeltaTValues.size()};
   assert(nLookupElements >= 2);
   if ((JD >= g_DeltaTValues[0].JD) && (JD < g_DeltaTValues[nLookupElements - 1].JD))
   {
     //Find the index in the lookup table which contains the JD value closest to the JD input parameter
-    DeltaTValue toFind{JD, 0};
-    const auto iter = std::upper_bound(g_DeltaTValues.cbegin(), g_DeltaTValues.cend(), toFind, [](const DeltaTValue& element1, const DeltaTValue& element2) noexcept -> bool
+    const DeltaTValue toFind{JD, 0};
+    const auto iter{std::upper_bound(g_DeltaTValues.cbegin(), g_DeltaTValues.cend(), toFind, [](const DeltaTValue& element1, const DeltaTValue& element2) noexcept -> bool
       {
         return element1.JD < element2.JD;
-      });
+      })};
     assert(iter != g_DeltaTValues.cend());
-    const size_t nFoundIndex = std::distance(g_DeltaTValues.cbegin(), iter);
+    const auto nFoundIndex{iter - g_DeltaTValues.cbegin()};
 
     //Now do a simple linear interpolation of the DeltaT values from the lookup table
   #ifdef _MSC_VER
@@ -18899,126 +20981,127 @@ double CAADynamicalTime::DeltaT(double JD)
     Delta = (JD - g_DeltaTValues[nFoundIndex - 1].JD) / (g_DeltaTValues[nFoundIndex].JD - g_DeltaTValues[nFoundIndex - 1].JD) * (g_DeltaTValues[nFoundIndex].DeltaT - g_DeltaTValues[nFoundIndex - 1].DeltaT) + g_DeltaTValues[nFoundIndex - 1].DeltaT;
   }
   else
+#endif //#ifndef AAPLUS_DELTAT_NO_HIGH_PRECISION
   {
-    const CAADate date(JD, CAADate::AfterPapalReform(JD));
-    const double y = date.FractionalYear();
+    const CAADate date{JD, CAADate::AfterPapalReform(JD)};
+    const double y{date.FractionalYear()};
 
     //Use the polynomial expressions from Espenak & Meeus 2006. References: http://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html and
     //http://www.staff.science.uu.nl/~gent0113/deltat/deltat_old.htm (Espenak & Meeus 2006 section)
     if (y < -500)
     {
-      const double u = (y - 1820)/100.0;
-      const double u2 = u*u;
+      const double u{(y - 1820)/100.0};
+      const double u2{u*u};
       Delta = -20 + (32*u2);
     }
     else if (y < 500)
     {
-      const double u = y/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
-      const double u4 = u3*u;
-      const double u5 = u4*u;
-      const double u6 = u5*u;
+      const double u{y/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
+      const double u4{u3*u};
+      const double u5{u4*u};
+      const double u6{u5*u};
       Delta = 10583.6 + (-1014.41*u) + (33.78311*u2) + (-5.952053*u3) + (-0.1798452*u4) + (0.022174192*u5) + (0.0090316521*u6);
     }
     else if (y < 1600)
     {
-      const double u = (y - 1000)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
-      const double u4 = u3*u;
-      const double u5 = u4*u;
-      const double u6 = u5*u;
+      const double u{(y - 1000)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
+      const double u4{u3*u};
+      const double u5{u4*u};
+      const double u6{u5*u};
       Delta = 1574.2 + (-556.01*u) + (71.23472*u2) + (0.319781*u3) + (-0.8503463*u4) + (-0.005050998*u5) + (0.0083572073*u6);
     }
     else if (y < 1700)
     {
-      const double u = (y - 1600)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
+      const double u{(y - 1600)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
       Delta = 120 + (-98.08*u) + (-153.2*u2) + (u3/0.007129);
     }
     else if (y < 1800)
     {
-      const double u = (y - 1700)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
-      const double u4 = u3*u;
+      const double u{(y - 1700)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
+      const double u4{u3*u};
       Delta = 8.83 + (16.03*u) + (-59.285*u2) + (133.36*u3) + (-u4/0.01174);
     }
     else if (y < 1860)
     {
-      const double u = (y - 1800)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
-      const double u4 = u3*u;
-      const double u5 = u4*u;
-      const double u6 = u5*u;
-      const double u7 = u6*u;
+      const double u{(y - 1800)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
+      const double u4{u3*u};
+      const double u5{u4*u};
+      const double u6{u5*u};
+      const double u7{u6*u};
       Delta = 13.72 + (-33.2447*u) + (68.612*u2) + (4111.6*u3) + (-37436*u4) + (121272*u5) + (-169900*u6) + (87500*u7);
     }
     else if (y < 1900)
     {
-      const double u = (y - 1860)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
-      const double u4 = u3*u;
-      const double u5 = u4*u;
+      const double u{(y - 1860)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
+      const double u4{u3*u};
+      const double u5{u4*u};
       Delta = 7.62 + (57.37*u) + (-2517.54*u2) + (16806.68*u3) + (-44736.24*u4) + (u5/0.0000233174);
     }
     else if (y < 1920)
     {
-      const double u = (y - 1900)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
-      const double u4 = u3*u;
+      const double u{(y - 1900)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
+      const double u4{u3*u};
       Delta = -2.79 + (149.4119*u) + (-598.939*u2) + (6196.6*u3) + (-19700*u4);
     }
     else if (y < 1941)
     {
-      const double u = (y - 1920)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
+      const double u{(y - 1920)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
       Delta = 21.20 + (84.493*u) + (-761.00*u2) + (2093.6*u3);
     }
     else if (y < 1961)
     {
-      const double u = (y - 1950)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
+      const double u{(y - 1950)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
       Delta = 29.07 + (40.7*u) + (-u2/0.0233) + (u3/0.002547);
     }
     else if (y < 1986)
     {
-      const double u = (y - 1975)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
+      const double u{(y - 1975)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
       Delta = 45.45 + 106.7*u - u2/0.026 - u3/0.000718;
     }
     else if (y < 2005)
     {
-      const double u = (y - 2000)/100.0;
-      const double u2 = u*u;
-      const double u3 = u2*u;
-      const double u4 = u3*u;
-      const double u5 = u4*u;
+      const double u{(y - 2000)/100.0};
+      const double u2{u*u};
+      const double u3{u2*u};
+      const double u4{u3*u};
+      const double u5{u4*u};
       Delta = 63.86 + (33.45*u) + (-603.74*u2) + (1727.5*u3) + (65181.4*u4) + (237359.9*u5);
     }
     else if (y < 2050)
     {
-      const double u = (y - 2000)/100.0;
-      const double u2 = u*u;
+      const double u{(y - 2000)/100.0};
+      const double u2{u*u};
       Delta = 62.92 + (32.217*u) + (55.89*u2);
     }
     else if (y < 2150)
     {
-      const double u = (y - 1820)/100.0;
-      const double u2 = u*u;
+      const double u{(y - 1820)/100.0};
+      const double u2{u*u};
       Delta = -205.72 + (56.28*u) + (32*u2);
     }
     else
     {
-      const double u = (y - 1820)/100.0;
+      const double u{(y - 1820)/100.0};
       const double u2 = u*u;
       Delta = -20 + (32*u2);
     }
@@ -19030,23 +21113,23 @@ double CAADynamicalTime::DeltaT(double JD)
 double CAADynamicalTime::CumulativeLeapSeconds(double JD)
 {
   //What will be the return value from the method
-  double LeapSeconds = 0;
+  double LeapSeconds{0};
 
   if (JD >= g_LeapSecondCoefficients[0].JD)
   {
-    constexpr size_t nLookupElements = g_LeapSecondCoefficients.size();
+    constexpr auto nLookupElements{g_LeapSecondCoefficients.size()};
     assert(nLookupElements >= 2);
     if (JD < g_LeapSecondCoefficients[nLookupElements - 1].JD)
     {
       //Find the index in the lookup table which contains the JD value closest to the JD input parameter
-      LeapSecondCoefficient toFind{JD, 0, 0, 0};
-      const auto iter = std::upper_bound(g_LeapSecondCoefficients.cbegin(), g_LeapSecondCoefficients.cend(), toFind, [](const LeapSecondCoefficient& element1, const LeapSecondCoefficient& element2) noexcept -> bool
+      const LeapSecondCoefficient toFind{JD, 0, 0, 0};
+      const auto iter{std::upper_bound(g_LeapSecondCoefficients.cbegin(), g_LeapSecondCoefficients.cend(), toFind, [](const LeapSecondCoefficient& element1, const LeapSecondCoefficient& element2) noexcept -> bool
         {
           return element1.JD < element2.JD;
-        });
+        })};
 
       assert(iter != g_LeapSecondCoefficients.cend());
-      const size_t nFoundIndex = std::distance(g_LeapSecondCoefficients.cbegin(), iter);
+      const auto nFoundIndex{iter - g_LeapSecondCoefficients.cbegin()};
       LeapSeconds = g_LeapSecondCoefficients[nFoundIndex - 1].LeapSeconds + (JD - 2400000.5 - g_LeapSecondCoefficients[nFoundIndex - 1].BaseMJD) * g_LeapSecondCoefficients[nFoundIndex - 1].Coefficient;
     }
     else
@@ -19060,14 +21143,14 @@ double CAADynamicalTime::TT2UTC(double JD)
 {
   //Outside of the range 1 January 1961 (first entry in g_LeapSecondCoefficients) to 500 days after the last leap second (last entry in g_LeapSecondCoefficients),
   //we implement TT2UTC as TT2UT1
-  constexpr size_t nLookupElements = g_LeapSecondCoefficients.size();
+  constexpr auto nLookupElements{g_LeapSecondCoefficients.size()};
   assert(nLookupElements >= 2);
   if ((JD < g_LeapSecondCoefficients[0].JD) || (JD > (g_LeapSecondCoefficients[nLookupElements - 1].JD + 500)))
     return TT2UT1(JD);
 
-  const double DT = DeltaT(JD);
-  const double UT1 = JD - (DT / 86400.0);
-  const double LeapSeconds = CumulativeLeapSeconds(JD);
+  const double DT{DeltaT(JD)};
+  const double UT1{JD - (DT / 86400.0)};
+  const double LeapSeconds{CumulativeLeapSeconds(JD)};
   return ((DT - LeapSeconds - 32.184) / 86400.0) + UT1;
 }
 
@@ -19075,14 +21158,14 @@ double CAADynamicalTime::UTC2TT(double JD)
 {
   //Outside of the range 1 January 1961 (first entry in g_LeapSecondCoefficients) to 500 days after the last leap second (last entry in g_LeapSecondCoefficients),
   //we implement TT2UTC as TT2UT1
-  constexpr size_t nLookupElements = g_LeapSecondCoefficients.size();
+  constexpr auto nLookupElements{g_LeapSecondCoefficients.size()};
   assert(nLookupElements >= 2);
   if ((JD < g_LeapSecondCoefficients[0].JD) || (JD >(g_LeapSecondCoefficients[nLookupElements - 1].JD + 500)))
     return UT12TT(JD);
 
-  const double DT = DeltaT(JD);
-  const double LeapSeconds = CumulativeLeapSeconds(JD);
-  const double UT1 = JD - ((DT - LeapSeconds - 32.184) / 86400.0);
+  const double DT{DeltaT(JD)};
+  const double LeapSeconds{CumulativeLeapSeconds(JD)};
+  const double UT1{JD - ((DT - LeapSeconds - 32.184) / 86400.0)};
   return UT1 + (DT / 86400.0);
 }
 
@@ -19098,6 +21181,6 @@ double CAADynamicalTime::UT12TT(double JD)
 
 double CAADynamicalTime::UT1MinusUTC(double JD)
 {
-  const double JDUTC = JD + ((CAADynamicalTime::DeltaT(JD) - CumulativeLeapSeconds(JD) - 32.184) / 86400);
+  const double JDUTC{JD + ((CAADynamicalTime::DeltaT(JD) - CumulativeLeapSeconds(JD) - 32.184) / 86400)};
   return (JD - JDUTC) * 86400;
 }

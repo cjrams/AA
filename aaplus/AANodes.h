@@ -3,7 +3,7 @@ Module : AANodes.h
 Purpose: Implementation for the algorithms which calculate passage through the nodes
 Created: PJN / 29-12-2003
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -18,7 +18,7 @@ to maintain a single distribution point for the source code.
 */
 
 
-/////////////////////// Macros / Defines //////////////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
@@ -32,43 +32,30 @@ to maintain a single distribution point for the source code.
 #endif //#ifndef AAPLUS_EXT_CLASS
 
 
-//////////////////////// Includes /////////////////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include "AAElliptical.h"
 #include "AAParabolic.h"
 
 
-//////////////////////// Classes //////////////////////////////////////////////
+//////////////////// Classes //////////////////////////////////////////////////
 
 class AAPLUS_EXT_CLASS CAANodeObjectDetails
 {
 public:
-//Constructors / Destructors
-  CAANodeObjectDetails() noexcept : t(0),
-                                    radius(0)
-  {
-  };
-  CAANodeObjectDetails(const CAANodeObjectDetails&) = default;
-  CAANodeObjectDetails(CAANodeObjectDetails&&) = default;
-  ~CAANodeObjectDetails() = default;
-
-//Methods
-  CAANodeObjectDetails& operator=(const CAANodeObjectDetails&) = default;
-  CAANodeObjectDetails& operator=(CAANodeObjectDetails&&) = default;
-
 //Member variables
-  double t;
-  double radius;
+  double t{0};
+  double radius{0};
 };
 
 class AAPLUS_EXT_CLASS CAANodes
 {
 public:
 //Static methods
-  static CAANodeObjectDetails PassageThroAscendingNode(const CAAEllipticalObjectElements& elements) noexcept;
-  static CAANodeObjectDetails PassageThroDescendingNode(const CAAEllipticalObjectElements& elements) noexcept;
-  static CAANodeObjectDetails PassageThroAscendingNode(const CAAParabolicObjectElements& elements) noexcept;
-  static CAANodeObjectDetails PassageThroDescendingNode(const CAAParabolicObjectElements& elements) noexcept;
+  [[nodiscard]] static CAANodeObjectDetails PassageThroAscendingNode(const CAAEllipticalObjectElements& elements) noexcept;
+  [[nodiscard]] static CAANodeObjectDetails PassageThroDescendingNode(const CAAEllipticalObjectElements& elements) noexcept;
+  [[nodiscard]] static CAANodeObjectDetails PassageThroAscendingNode(const CAAParabolicObjectElements& elements) noexcept;
+  [[nodiscard]] static CAANodeObjectDetails PassageThroDescendingNode(const CAAParabolicObjectElements& elements) noexcept;
 };
 
 

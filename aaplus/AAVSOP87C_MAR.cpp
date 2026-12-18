@@ -5,7 +5,7 @@ Created: PJN / 13-09-2015
 History: PJN / 13-09-2015 1. Initial public release.
          PJN / 22-04-2020 1. Reworked C arrays to use std::array.
 
-Copyright (c) 2015 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2015 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -20,23 +20,21 @@ to maintain a single distribution point for the source code.
 */
 
 
-/////////////////////////////// Includes //////////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include "stdafx.h"
 #include "AAVSOP87.h"
 #include "AAVSOP87C_MAR.h"
-#include <cmath>
 #include <array>
-using namespace std;
 
 
-////////////////////////////// Macros / Defines ///////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #ifdef _MSC_VER
 #pragma warning(disable : 26485)
 #endif //#ifdef _MSC_VER
 
-constexpr array<VSOP87Coefficient, 1907> g_VSOP87C_X0_MARS
+constexpr std::array<VSOP87Coefficient, 1907> g_VSOP87C_X0_MARS
 { {
   {        1.51664432758,        6.20347631684,     3340.85624418330 },
   {        0.21337343470,        2.72390342700,        0.24381748350 },
@@ -1947,7 +1945,7 @@ constexpr array<VSOP87Coefficient, 1907> g_VSOP87C_X0_MARS
   {        0.00000000067,        5.86396730577,    13366.28395293450 }
 } };
 
-constexpr array<VSOP87Coefficient, 1023> g_VSOP87C_X1_MARS
+constexpr std::array<VSOP87Coefficient, 1023> g_VSOP87C_X1_MARS
 { {
   {        0.01668487239,        4.16976892466,        0.24381748350 },
   {        0.00551520815,        5.09364818449,     6681.46867088311 },
@@ -2974,7 +2972,7 @@ constexpr array<VSOP87Coefficient, 1023> g_VSOP87C_X1_MARS
   {        0.00000000045,        1.15223938219,     3966.52643649571 }
 } };
 
-constexpr array<VSOP87Coefficient, 511> g_VSOP87C_X2_MARS
+constexpr std::array<VSOP87Coefficient, 511> g_VSOP87C_X2_MARS
 { {
   {        0.00068999338,        5.55726456394,        0.24381748350 },
   {        0.00082190105,        1.49108837587,     3340.85624418330 },
@@ -3489,7 +3487,7 @@ constexpr array<VSOP87Coefficient, 511> g_VSOP87C_X2_MARS
   {        0.00000000020,        5.73090127884,    20043.43074271529 }
 } };
 
-constexpr array<VSOP87Coefficient, 192> g_VSOP87C_X3_MARS
+constexpr std::array<VSOP87Coefficient, 192> g_VSOP87C_X3_MARS
 { {
   {        0.00001905181,        0.55093544444,        0.24381748350 },
   {        0.00000638154,        1.43815993842,     6681.46867088311 },
@@ -3685,7 +3683,7 @@ constexpr array<VSOP87Coefficient, 192> g_VSOP87C_X3_MARS
   {        0.00000000008,        5.21609653228,     2273.87313202630 }
 } };
 
-constexpr array<VSOP87Coefficient, 81> g_VSOP87C_X4_MARS
+constexpr std::array<VSOP87Coefficient, 81> g_VSOP87C_X4_MARS
 { {
   {        0.00000174339,        4.50461485471,     3340.85624418330 },
   {        0.00000065332,        1.45277537677,        0.24381748350 },
@@ -3770,7 +3768,7 @@ constexpr array<VSOP87Coefficient, 81> g_VSOP87C_X4_MARS
   {        0.00000000003,        5.81270604686,     7633.18707713370 }
 } };
 
-constexpr array<VSOP87Coefficient, 26> g_VSOP87C_X5_MARS
+constexpr std::array<VSOP87Coefficient, 26> g_VSOP87C_X5_MARS
 { {
   {        0.00000002822,        2.53736821761,        0.24381748350 },
   {        0.00000001310,        4.62457430290,     3340.85624418330 },
@@ -3800,7 +3798,7 @@ constexpr array<VSOP87Coefficient, 26> g_VSOP87C_X5_MARS
   {        0.00000000004,        1.85425114024,     6438.74006690910 }
 } };
 
-constexpr array<VSOP87Coefficient, 1907> g_VSOP87C_Y0_MARS
+constexpr std::array<VSOP87Coefficient, 1907> g_VSOP87C_Y0_MARS
 { {
   {        1.51664432758,        4.63267999004,     3340.85624418330 },
   {        0.21337343470,        1.15310710021,        0.24381748350 },
@@ -5711,7 +5709,7 @@ constexpr array<VSOP87Coefficient, 1907> g_VSOP87C_Y0_MARS
   {        0.00000000067,        4.29317097897,    13366.28395293450 }
 } };
 
-constexpr array<VSOP87Coefficient, 1023> g_VSOP87C_Y1_MARS
+constexpr std::array<VSOP87Coefficient, 1023> g_VSOP87C_Y1_MARS
 { {
   {        0.01668487239,        2.59897259786,        0.24381748350 },
   {        0.00551520815,        3.52285185770,     6681.46867088311 },
@@ -6738,7 +6736,7 @@ constexpr array<VSOP87Coefficient, 1023> g_VSOP87C_Y1_MARS
   {        0.00000000045,        5.86462836257,     3966.52643649571 }
 } };
 
-constexpr array<VSOP87Coefficient, 511> g_VSOP87C_Y2_MARS
+constexpr std::array<VSOP87Coefficient, 511> g_VSOP87C_Y2_MARS
 { {
   {        0.00068999338,        3.98646823714,        0.24381748350 },
   {        0.00082190105,        6.20347735626,     3340.85624418330 },
@@ -7253,7 +7251,7 @@ constexpr array<VSOP87Coefficient, 511> g_VSOP87C_Y2_MARS
   {        0.00000000020,        1.01851229845,    20043.43074271529 }
 } };
 
-constexpr array<VSOP87Coefficient, 192> g_VSOP87C_Y3_MARS
+constexpr std::array<VSOP87Coefficient, 192> g_VSOP87C_Y3_MARS
 { {
   {        0.00001905181,        5.26332442482,        0.24381748350 },
   {        0.00000638154,        6.15054891881,     6681.46867088311 },
@@ -7449,7 +7447,7 @@ constexpr array<VSOP87Coefficient, 192> g_VSOP87C_Y3_MARS
   {        0.00000000008,        0.50370755190,     2273.87313202630 }
 } };
 
-constexpr array<VSOP87Coefficient, 81> g_VSOP87C_Y4_MARS
+constexpr std::array<VSOP87Coefficient, 81> g_VSOP87C_Y4_MARS
 { {
   {        0.00000174339,        2.93381852792,     3340.85624418330 },
   {        0.00000065332,        6.16516435716,        0.24381748350 },
@@ -7534,7 +7532,7 @@ constexpr array<VSOP87Coefficient, 81> g_VSOP87C_Y4_MARS
   {        0.00000000003,        4.24190972006,     7633.18707713370 }
 } };
 
-constexpr array<VSOP87Coefficient, 26> g_VSOP87C_Y5_MARS
+constexpr std::array<VSOP87Coefficient, 26> g_VSOP87C_Y5_MARS
 { {
   {        0.00000002822,        0.96657189081,        0.24381748350 },
   {        0.00000001310,        3.05377797611,     3340.85624418330 },
@@ -7564,7 +7562,7 @@ constexpr array<VSOP87Coefficient, 26> g_VSOP87C_Y5_MARS
   {        0.00000000004,        0.28345481344,     6438.74006690910 }
 } };
 
-constexpr array<VSOP87Coefficient, 355> g_VSOP87C_Z0_MARS
+constexpr std::array<VSOP87Coefficient, 355> g_VSOP87C_Z0_MARS
 { {
   {        0.04901207220,        3.76712324286,     3340.61242669980 },
   {        0.00660669541,        0.00000000000,        0.00000000000 },
@@ -7923,7 +7921,7 @@ constexpr array<VSOP87Coefficient, 355> g_VSOP87C_Z0_MARS
   {        0.00000000105,        3.97375976080,     9380.95967271720 }
 } };
 
-constexpr array<VSOP87Coefficient, 252> g_VSOP87C_Z1_MARS
+constexpr std::array<VSOP87Coefficient, 252> g_VSOP87C_Z1_MARS
 { {
   {        0.00533220761,        5.37045188878,     3340.61242669980 },
   {        0.00032258788,        3.14159265359,        0.00000000000 },
@@ -8179,7 +8177,7 @@ constexpr array<VSOP87Coefficient, 252> g_VSOP87C_Z1_MARS
   {        0.00000000028,        3.07347183013,     3281.23856478620 }
 } };
 
-constexpr array<VSOP87Coefficient, 133> g_VSOP87C_Z2_MARS
+constexpr std::array<VSOP87Coefficient, 133> g_VSOP87C_Z2_MARS
 { {
   {        0.00025937973,        0.59444055009,     3340.61242669980 },
   {        0.00011396105,        3.14159265359,        0.00000000000 },
@@ -8316,7 +8314,7 @@ constexpr array<VSOP87Coefficient, 133> g_VSOP87C_Z2_MARS
   {        0.00000000014,        2.10530552076,     3364.49086444760 }
 } };
 
-constexpr array<VSOP87Coefficient, 56> g_VSOP87C_Z3_MARS
+constexpr std::array<VSOP87Coefficient, 56> g_VSOP87C_Z3_MARS
 { {
   {        0.00000897035,        1.98437168368,     3340.61242669980 },
   {        0.00000097387,        0.00000000000,        0.00000000000 },
@@ -8376,7 +8374,7 @@ constexpr array<VSOP87Coefficient, 56> g_VSOP87C_Z3_MARS
   {        0.00000000009,        3.04008808528,        7.11354700080 }
 } };
 
-constexpr array<VSOP87Coefficient, 20> g_VSOP87C_Z4_MARS
+constexpr std::array<VSOP87Coefficient, 20> g_VSOP87C_Z4_MARS
 { {
   {        0.00000030554,        0.00000000000,        0.00000000000 },
   {        0.00000019442,        3.44959674542,     3340.61242669980 },
@@ -8400,7 +8398,7 @@ constexpr array<VSOP87Coefficient, 20> g_VSOP87C_Z4_MARS
   {        0.00000000005,        2.79859082923,    13362.44970679920 }
 } };
 
-constexpr array<VSOP87Coefficient, 7> g_VSOP87C_Z5_MARS
+constexpr std::array<VSOP87Coefficient, 7> g_VSOP87C_Z5_MARS
 { {
   {        0.00000000597,        4.83347154755,     3340.61242669980 },
   {        0.00000000028,        5.25340658633,     6681.22485339960 },
@@ -8411,7 +8409,7 @@ constexpr array<VSOP87Coefficient, 7> g_VSOP87C_Z5_MARS
   {        0.00000000003,        0.40135650339,     3185.19202726560 }
 } };
 
-constexpr array<VSOP87Coefficient2, 6> g_VSOP87C_X_MARS
+constexpr std::array<VSOP87Coefficient2, 6> g_VSOP87C_X_MARS
 { {
   { g_VSOP87C_X0_MARS.data(), g_VSOP87C_X0_MARS.size() },
   { g_VSOP87C_X1_MARS.data(), g_VSOP87C_X1_MARS.size() },
@@ -8421,7 +8419,7 @@ constexpr array<VSOP87Coefficient2, 6> g_VSOP87C_X_MARS
   { g_VSOP87C_X5_MARS.data(), g_VSOP87C_X5_MARS.size() }
 } };
 
-constexpr array<VSOP87Coefficient2, 6> g_VSOP87C_Y_MARS
+constexpr std::array<VSOP87Coefficient2, 6> g_VSOP87C_Y_MARS
 { {
   { g_VSOP87C_Y0_MARS.data(), g_VSOP87C_Y0_MARS.size() },
   { g_VSOP87C_Y1_MARS.data(), g_VSOP87C_Y1_MARS.size() },
@@ -8431,7 +8429,7 @@ constexpr array<VSOP87Coefficient2, 6> g_VSOP87C_Y_MARS
   { g_VSOP87C_Y5_MARS.data(), g_VSOP87C_Y5_MARS.size() }
 } };
 
-constexpr array<VSOP87Coefficient2, 6> g_VSOP87C_Z_MARS
+constexpr std::array<VSOP87Coefficient2, 6> g_VSOP87C_Z_MARS
 { {
   { g_VSOP87C_Z0_MARS.data(), g_VSOP87C_Z0_MARS.size() },
   { g_VSOP87C_Z1_MARS.data(), g_VSOP87C_Z1_MARS.size() },
@@ -8442,34 +8440,34 @@ constexpr array<VSOP87Coefficient2, 6> g_VSOP87C_Z_MARS
 } };
 
 
-////////////////////////////// Implementation /////////////////////////////////
+//////////////////// Implementation ///////////////////////////////////////////
 
 double CAAVSOP87C_Mars::X(double JD) noexcept
 {
-  return CVSOP87::Calculate(JD, g_VSOP87C_X_MARS.data(), g_VSOP87C_X_MARS.size(), false);
+  return CAAVSOP87::Calculate(JD, g_VSOP87C_X_MARS.data(), g_VSOP87C_X_MARS.size(), false);
 }
 
 double CAAVSOP87C_Mars::X_DASH(double JD) noexcept
 {
-  return CVSOP87::Calculate_Dash(JD, g_VSOP87C_X_MARS.data(), g_VSOP87C_X_MARS.size());
+  return CAAVSOP87::Calculate_Dash(JD, g_VSOP87C_X_MARS.data(), g_VSOP87C_X_MARS.size());
 }
 
 double CAAVSOP87C_Mars::Y(double JD) noexcept
 {
-  return CVSOP87::Calculate(JD, g_VSOP87C_Y_MARS.data(), g_VSOP87C_Y_MARS.size(), false);
+  return CAAVSOP87::Calculate(JD, g_VSOP87C_Y_MARS.data(), g_VSOP87C_Y_MARS.size(), false);
 }
 
 double CAAVSOP87C_Mars::Y_DASH(double JD) noexcept
 {
-  return CVSOP87::Calculate_Dash(JD, g_VSOP87C_Y_MARS.data(), g_VSOP87C_Y_MARS.size());
+  return CAAVSOP87::Calculate_Dash(JD, g_VSOP87C_Y_MARS.data(), g_VSOP87C_Y_MARS.size());
 }
 
 double CAAVSOP87C_Mars::Z(double JD) noexcept
 {
-  return CVSOP87::Calculate(JD, g_VSOP87C_Z_MARS.data(), g_VSOP87C_Z_MARS.size(), false);
+  return CAAVSOP87::Calculate(JD, g_VSOP87C_Z_MARS.data(), g_VSOP87C_Z_MARS.size(), false);
 }
 
 double CAAVSOP87C_Mars::Z_DASH(double JD) noexcept
 {
-  return CVSOP87::Calculate_Dash(JD, g_VSOP87C_Z_MARS.data(), g_VSOP87C_Z_MARS.size());
+  return CAAVSOP87::Calculate_Dash(JD, g_VSOP87C_Z_MARS.data(), g_VSOP87C_Z_MARS.size());
 }

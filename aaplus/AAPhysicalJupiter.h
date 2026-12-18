@@ -3,7 +3,7 @@ Module : AAPhysicalJupiter.h
 Purpose: Implementation for the algorithms which obtain the physical parameters of Jupiter
 Created: PJN / 05-01-2004
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -13,12 +13,12 @@ You are allowed to include the source code in any product (commercial, shareware
 when your product is released in binary form. You are allowed to modify the source code in any way you want 
 except you cannot modify the copyright details at the top of each module. If you want to distribute source 
 code with your application, then you are only allowed to distribute versions released by the author. This is 
-to maintain a single distribution point for the source code. 
+to maintain a single distribution point for the source code.
 
 */
 
 
-/////////////////////// Macros / Defines //////////////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
@@ -32,44 +32,26 @@ to maintain a single distribution point for the source code.
 #endif //#ifndef AAPLUS_EXT_CLASS
 
 
-/////////////////////// Classes ///////////////////////////////////////////////
+//////////////////// Classes //////////////////////////////////////////////////
 
 class AAPLUS_EXT_CLASS CAAPhysicalJupiterDetails
 {
 public:
-//Constructors / Destructors
-  CAAPhysicalJupiterDetails() noexcept : DE(0),
-                                         DS(0),
-                                         Geometricw1(0),
-                                         Geometricw2(0),
-                                         Apparentw1(0),
-                                         Apparentw2(0),
-                                         P(0)
-  {
-  };
-  CAAPhysicalJupiterDetails(const CAAPhysicalJupiterDetails&) = default;
-  CAAPhysicalJupiterDetails(CAAPhysicalJupiterDetails&&) = default;
-  ~CAAPhysicalJupiterDetails() = default;
-
-//Methods
-  CAAPhysicalJupiterDetails& operator=(const CAAPhysicalJupiterDetails&) = default;
-  CAAPhysicalJupiterDetails& operator=(CAAPhysicalJupiterDetails&&) = default;
-
 //Member variables
-  double DE;
-  double DS;
-  double Geometricw1;
-  double Geometricw2;
-  double Apparentw1;
-  double Apparentw2;
-  double P;
+  double DE{0};
+  double DS{0};
+  double Geometricw1{0};
+  double Geometricw2{0};
+  double Apparentw1{0};
+  double Apparentw2{0};
+  double P{0};
 };
 
 class AAPLUS_EXT_CLASS CAAPhysicalJupiter
 {
 public:
 //Static methods
-  static CAAPhysicalJupiterDetails Calculate(double JD, bool bHighPrecision) noexcept;
+  [[nodiscard]] static CAAPhysicalJupiterDetails Calculate(double JD, bool bHighPrecision) noexcept;
 };
 
 #endif //#ifndef __AAPHYSICALJUPITER_H__

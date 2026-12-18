@@ -3,7 +3,7 @@ Module : AARefraction.h
 Purpose: Implementation for the algorithms which model Atmospheric refraction
 Created: PJN / 29-12-2003
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -13,12 +13,12 @@ You are allowed to include the source code in any product (commercial, shareware
 when your product is released in binary form. You are allowed to modify the source code in any way you want 
 except you cannot modify the copyright details at the top of each module. If you want to distribute source 
 code with your application, then you are only allowed to distribute versions released by the author. This is 
-to maintain a single distribution point for the source code. 
+to maintain a single distribution point for the source code.
 
 */
 
 
-/////////////////////// Macros / Defines //////////////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
@@ -32,14 +32,14 @@ to maintain a single distribution point for the source code.
 #endif //#ifndef AAPLUS_EXT_CLASS
 
 
-////////////////////// Classes ////////////////////////////////////////////////
+//////////////////// Classes //////////////////////////////////////////////////
 
 class AAPLUS_EXT_CLASS CAARefraction
 {
 public:
 //Static methods
-  static double RefractionFromApparent(double Altitude, double Pressure = 1010, double Temperature = 10) noexcept;
-  static double RefractionFromTrue(double Altitude, double Pressure = 1010, double Temperature = 10) noexcept;
+  [[nodiscard]] static double RefractionFromApparent(double Altitude, double Pressure = 1010, double Temperature = 10) noexcept;
+  [[nodiscard]] static double RefractionFromTrue(double Altitude, double Pressure = 1010, double Temperature = 10) noexcept;
 };
 
 

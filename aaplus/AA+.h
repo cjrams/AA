@@ -3,7 +3,7 @@ Module : AA+.h
 Purpose: Main include file for AA+ framework
 Created: PJN / 30-1-2005
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -18,11 +18,17 @@ to maintain a single distribution point for the source code.
 */
 
 
-/////////////////////////////// Macros / Defines //////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
 #endif //#if _MSC_VER > 1000
+
+#ifdef _MSC_VER
+#if _MSVC_LANG < 201703
+#error AA++ requires a minimum C++ language standard of /std:c++17
+#endif //#if _MSVC_LANG < 201703
+#endif //#ifdef _MSC_VER
 
 #ifndef __AAPLUS_H__
 #define __AAPLUS_H__
@@ -31,8 +37,17 @@ to maintain a single distribution point for the source code.
 #define AAPLUS_EXT_CLASS
 #endif //#ifndef AAPLUS_EXT_CLASS
 
+//The [AAPLUS_VERSION] C preprocessor macro evaluates to a string
+//literal that is the AA+ version in the format "X.Y" where X is
+//the major version number and Y is the minor version number.
+//The [AAPLUS_VERSION_NUMBER] C preprocessor macro resolves to
+//an integer with the value (X * 1000 + Y) where X and Y are the
+//same numbers used in [AAPLLUS_VERSION].
+#define AAPLUS_VERSION        "2.75"
+#define AAPLUS_VERSION_NUMBER 2075 //NOLINT(modernize-macro-to-enum)
 
-/////////////////////////////// Includes //////////////////////////////////////
+
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include "AA2DCoordinate.h"
 #include "AA3DCoordinate.h"
@@ -49,9 +64,9 @@ to maintain a single distribution point for the source code.
 #include "AAEclipticalElements.h"
 #include "AAElementsPlanetaryOrbit.h"
 #include "AAElliptical.h"
-#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#ifndef AAPLUS_NO_ELP2000
 #include "AAELP2000.h"
-#endif //#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#endif //#ifndef AAPLUS_NO_ELP2000
 #ifndef AAPLUS_NO_ELPMPP02
 #include "AAELPMPP02.h"
 #endif //#ifndef AAPLUS_NO_ELPMPP02
@@ -61,6 +76,7 @@ to maintain a single distribution point for the source code.
 #include "AAFK5.h"
 #include "AAGalileanMoons.h"
 #include "AAGlobe.h"
+#include "AAHyperbolic.h"
 #include "AAIlluminatedFraction.h"
 #include "AAInterpolate.h"
 #include "AAJewishCalendar.h"
@@ -107,7 +123,10 @@ to maintain a single distribution point for the source code.
 #include "AASun.h"
 #include "AAUranus.h"
 #include "AAVenus.h"
-#ifndef AAPLUS_VSOP87_NO_HIGH_PRECISION
+#ifndef AAPLUS_NO_VSOP2013
+#include "AAVSOP2013.h"
+#endif //#ifndef AAPLUS_NO_VSOP2013
+#ifndef AAPLUS_NO_VSOP87
 #include "AAVSOP87.h"
 #include "AAVSOP87_EMB.h"
 #include "AAVSOP87_JUP.h"
@@ -159,6 +178,21 @@ to maintain a single distribution point for the source code.
 #include "AAVSOP87E_SUN.h"
 #include "AAVSOP87E_URA.h"
 #include "AAVSOP87E_VEN.h"
-#endif //#ifndef AAPLUS_VSOP87_NO_HIGH_PRECISION
+#endif //#ifndef AAPLUS_NO_VSOP87
+
+
+//////////////////// Classes //////////////////////////////////////////////////
+
+class AAPLUS_EXT_CLASS CAAPlus
+{
+public:
+//Methods
+//These methods provide the same information as the [AAPLUS_VERSION]
+//and [AAPLUS_VERSION_NUMBER] C preprocessor macros but are associated
+//with the library instead of the header file.
+  [[nodiscard]] static const char* Version() noexcept;
+  [[nodiscard]] static int VersionNumber() noexcept;
+};
+
 
 #endif //#ifndef __AAPLUS_H__

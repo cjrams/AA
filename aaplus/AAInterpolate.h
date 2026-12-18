@@ -3,7 +3,7 @@ Module : AAInterpolate.h
 Purpose: Implementation for the algorithms for Interpolation
 Created: PJN / 29-12-2003
 
-Copyright (c) 2003 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2003 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -18,7 +18,7 @@ to maintain a single distribution point for the source code.
 */
 
 
-/////////////////////// Macros / Defines //////////////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
@@ -32,7 +32,7 @@ to maintain a single distribution point for the source code.
 #endif //#ifndef AAPLUS_EXT_CLASS
 
 
-/////////////////////// Classes ///////////////////////////////////////////////
+//////////////////// Classes //////////////////////////////////////////////////
 
 class AAPLUS_EXT_CLASS CAAInterpolate
 {
@@ -42,50 +42,49 @@ public:
 #ifdef _MSC_VER
   #pragma warning(suppress : 26497)
 #endif //#ifdef _MSC_VER
-  static double Interpolate(double n, double Y1, double Y2, double Y3) noexcept
+  [[nodiscard]] static double Interpolate(double n, double Y1, double Y2, double Y3) noexcept
   {
-    const double a = Y2 - Y1;
-    const double b = Y3 - Y2;
-    const double c = Y1 + Y3 - 2 * Y2;
+    const double a{Y2 - Y1};
+    const double b{Y3 - Y2};
+    const double c{Y1 + Y3 - (2*Y2)};
 
-    return Y2 + n / 2 * (a + b + n * c);
+    return Y2 + (n/2*(a + b + (n*c)));
   }
 
 #ifdef _MSC_VER
   #pragma warning(suppress : 26497)
 #endif //#ifdef _MSC_VER
-  static double Interpolate(double n, double Y1, double Y2, double Y3, double Y4, double Y5) noexcept
+  [[nodiscard]] static double Interpolate(double n, double Y1, double Y2, double Y3, double Y4, double Y5) noexcept
   {
-    const double A = Y2 - Y1;
-    const double B = Y3 - Y2;
-    const double C = Y4 - Y3;
-    const double D = Y5 - Y4;
-    const double E = B - A;
-    const double F = C - B;
-    const double G = D - C;
-    const double H = F - E;
-    const double J = G - F;
-    const double K = J - H;
+    const double A{Y2 - Y1};
+    const double B{Y3 - Y2};
+    const double C{Y4 - Y3};
+    const double D{Y5 - Y4};
+    const double E{B - A};
+    const double F{C - B};
+    const double G{D - C};
+    const double H{F - E};
+    const double J{G - F};
+    const double K{J - H};
+    const double N2{n*n};
+    const double N3{N2*n};
+    const double N4{N3*n};
 
-    const double N2 = n * n;
-    const double N3 = N2 * n;
-    const double N4 = N3 * n;
-
-    return Y3 + n * ((B + C) / 2 - (H + J) / 12) + N2 * (F / 2 - K / 24) + N3 * ((H + J) / 12) + N4 * (K / 24);
+    return Y3 + (n*(((B + C)/2) - ((H + J)/12))) + (N2*((F/2) - (K/24))) + (N3*((H + J)/12)) + (N4*(K/24));
   }
 
-  constexpr static double InterpolateToHalves(double Y1, double Y2, double Y3, double Y4)
+  [[nodiscard]] constexpr static double InterpolateToHalves(double Y1, double Y2, double Y3, double Y4)
   {
-    return (9 * (Y2 + Y3) - Y1 - Y4) / 16;
+    return ((9*(Y2 + Y3)) - Y1 - Y4)/16;
   }
 
-  static double LagrangeInterpolate(double X, int n, const double* pX, const double* pY) noexcept;
+  [[nodiscard]] static double LagrangeInterpolate(double X, int n, const double* pX, const double* pY) noexcept;
   static double Extremum(double Y1, double Y2, double Y3, double& nm) noexcept;
-  static double Extremum(double Y1, double Y2, double Y3, double Y4, double Y5, double& nm) noexcept;
-  static double Zero(double Y1, double Y2, double Y3) noexcept;
-  static double Zero(double Y1, double Y2, double Y3, double Y4, double Y5) noexcept;
-  static double Zero2(double Y1, double Y2, double Y3) noexcept;
-  static double Zero2(double Y1, double Y2, double Y3, double Y4, double Y5) noexcept;
+  static double Extremum(double Y1, double Y2, double Y3, double Y4, double Y5, double& nm, double epsilon = 1e-12) noexcept;
+  [[nodiscard]] static double Zero(double Y1, double Y2, double Y3, double epsilon = 1e-12) noexcept;
+  [[nodiscard]] static double Zero(double Y1, double Y2, double Y3, double Y4, double Y5, double epsilon = 1e-12) noexcept;
+  [[nodiscard]] static double Zero2(double Y1, double Y2, double Y3, double epsilon = 1e-12) noexcept;
+  [[nodiscard]] static double Zero2(double Y1, double Y2, double Y3, double Y4, double Y5, double epsilon = 1e-12) noexcept;
 };
 
 

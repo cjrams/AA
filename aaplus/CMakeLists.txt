@@ -1,29 +1,25 @@
+cmake_minimum_required(VERSION 3.10)
+
 PROJECT (AstronomicalAlgorithms)
 
-cmake_minimum_required(VERSION 3.8)
-
+SET(AAPLUS_VERSION "2.75")
+SET(AAPLUS_VERSION_NUMBER 2075)
 SET(CMAKE_CXX_STANDARD 17)
 SET(CMAKE_CXX_STANDARD_REQUIRED ON)
+SET(EXECUTABLE_OUTPUT_PATH ${PROJECT_BINARY_DIR}/bin CACHE PATH "Single output directory for building all executables.")
+SET(LIBRARY_OUTPUT_PATH ${PROJECT_BINARY_DIR}/lib CACHE PATH "Single output directory for building all libraries.")
 
-#-----------------------------------------------------------------------------
-# Output directories.
-SET(EXECUTABLE_OUTPUT_PATH ${PROJECT_BINARY_DIR}/bin CACHE PATH
-  "Single output directory for building all executables.")
-SET(LIBRARY_OUTPUT_PATH ${PROJECT_BINARY_DIR}/lib CACHE PATH
-  "Single output directory for building all libraries.")
+configure_file(AA+.h.in AA+.h)
 
-
-#-----------------------------------------------------------------------------
 SET ( SRCS_LIB
+  AA+.cpp
   AAAberration.cpp
   AAAngularSeparation.cpp
   AABinaryStar.cpp
   AACoordinateTransformation.cpp
-  AADate.cpp
   AADiameters.cpp
   AADynamicalTime.cpp
   AAEarth.cpp
-  AAEaster.cpp
   AAEclipses.cpp
   AAEclipticalElements.cpp
   AAElementsPlanetaryOrbit.cpp
@@ -36,9 +32,9 @@ SET ( SRCS_LIB
   AAFK5.cpp
   AAGalileanMoons.cpp
   AAGlobe.cpp
+  AAHyperbolic.cpp
   AAIlluminatedFraction.cpp
   AAInterpolate.cpp
-  AAJewishCalendar.cpp
   AAJupiter.cpp
   AAKepler.cpp
   AAMars.cpp
@@ -53,7 +49,6 @@ SET ( SRCS_LIB
   AAMoonPerigeeApogee2.cpp
   AAMoonPhases.cpp
   AAMoonPhases2.cpp
-  AAMoslemCalendar.cpp
   AANearParabolic.cpp
   AANeptune.cpp
   AANodes.cpp
@@ -82,6 +77,7 @@ SET ( SRCS_LIB
   AASun.cpp
   AAUranus.cpp
   AAVenus.cpp
+  AAVSOP2013.cpp
   AAVSOP87.cpp
   AAVSOP87A_EAR.cpp
   AAVSOP87A_EMB.cpp
@@ -136,9 +132,8 @@ SET ( SRCS_LIB
   stdafx.cpp
 )
 
-#-----------------------------------------------------------------------------
 SET ( INCS
-#  AA+.h
+  AA+.h
   AA2DCoordinate.h
   AA3DCoordinate.h
   AAAberration.h
@@ -160,6 +155,7 @@ SET ( INCS
   AAFK5.h
   AAGalileanMoons.h
   AAGlobe.h
+  AAHyperbolic.h
   AAIlluminatedFraction.h
   AAInterpolate.h
   AAJewishCalendar.h
@@ -200,6 +196,7 @@ SET ( INCS
   AASun.h
   AAUranus.h
   AAVenus.h
+  AAVSOP2013.h
   AAVSOP87.h
   AAVSOP87A_EAR.h
   AAVSOP87A_EMB.h
@@ -258,21 +255,25 @@ SET ( SRCS
   AATest.cpp
 )
 
-#-----------------------------------------------------------------------------
-# Executables.
-#-----------------------------------------------------------------------------
 ADD_EXECUTABLE(AATest ${SRCS} )
 
-#-----------------------------------------------------------------------------
-# Libraries.
 ADD_LIBRARY(aaplus-static STATIC ${SRCS_LIB} ${INCS})
 SET_TARGET_PROPERTIES(aaplus-static PROPERTIES OUTPUT_NAME "aaplus")
 
 ADD_LIBRARY(aaplus-shared SHARED ${SRCS_LIB} ${INCS})
 SET_TARGET_PROPERTIES(aaplus-shared PROPERTIES OUTPUT_NAME "aaplus")
 
-install(TARGETS aaplus-shared aaplus-static 
-		DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" )
+include_directories(${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_SOURCE_DIR})
+
+install(TARGETS aaplus-shared aaplus-static DESTINATION "${CMAKE_INSTALL_PREFIX}/lib")
 
 TARGET_LINK_LIBRARIES(AATest aaplus-static)
 
+set(CPACK_PACKAGE_NAME "aaplus")
+set(CPACK_PACKAGE_VENDOR "Naughter Software")
+set(CPACK_PACKAGE_VERSION "${AAPLUS_VERSION}")
+set(CPACK_PACKAGE_DESCRIPTION "AA+ is a C++ implementation for the algorithms as presented in the book 'Astronomical Algorithms' by Jean Meeus")
+set(CPACK_SOURCE_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}")
+set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-bin")
+set(CPACK_SOURCE_GENERATOR "ZIP")
+include(CPack)

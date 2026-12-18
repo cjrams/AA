@@ -3,7 +3,7 @@ Module : AASaturnMoons.h
 Purpose: Implementation for the algorithms which obtain the positions of the moons of Saturn
 Created: PJN / 09-01-2004
 
-Copyright (c) 2004 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2004 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -13,12 +13,12 @@ You are allowed to include the source code in any product (commercial, shareware
 when your product is released in binary form. You are allowed to modify the source code in any way you want 
 except you cannot modify the copyright details at the top of each module. If you want to distribute source 
 code with your application, then you are only allowed to distribute versions released by the author. This is 
-to maintain a single distribution point for the source code. 
+to maintain a single distribution point for the source code.
 
 */
 
 
-/////////////////////// Macros / Defines //////////////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
@@ -32,38 +32,22 @@ to maintain a single distribution point for the source code.
 #endif //#ifndef AAPLUS_EXT_CLASS
 
 
-////////////////////// Includes ///////////////////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
 #include "AA3DCoordinate.h"
 
 
-////////////////////// Classes ////////////////////////////////////////////////
+//////////////////// Classes //////////////////////////////////////////////////
 
 class AAPLUS_EXT_CLASS CAASaturnMoonDetail
 {
 public:
-//Constructors / Destructors
-  CAASaturnMoonDetail() noexcept : bInTransit(false),
-                                   bInOccultation(false),
-                                   bInEclipse(false),
-                                   bInShadowTransit(false)
-  {
-  };
-  CAASaturnMoonDetail(const CAASaturnMoonDetail&) = default;
-  CAASaturnMoonDetail(CAASaturnMoonDetail&&) = default;
-  ~CAASaturnMoonDetail() = default;
-
-//Methods
-  CAASaturnMoonDetail& operator=(const CAASaturnMoonDetail&) = default;
-  CAASaturnMoonDetail& operator=(CAASaturnMoonDetail&&) = default;
-
-//Member variables
   CAA3DCoordinate TrueRectangularCoordinates;
   CAA3DCoordinate ApparentRectangularCoordinates;
-  bool bInTransit;
-  bool bInOccultation;
-  bool bInEclipse;
-  bool bInShadowTransit;
+  bool bInTransit{false};
+  bool bInOccultation{false};
+  bool bInEclipse{false};
+  bool bInShadowTransit{false};
 };
 
 class AAPLUS_EXT_CLASS CAASaturnMoonsDetails
@@ -84,10 +68,10 @@ class AAPLUS_EXT_CLASS CAASaturnMoons
 {
 public:
 //Static methods
-  static CAASaturnMoonsDetails Calculate(double JD, bool bHighPrecision) noexcept;
+  [[nodiscard]] static CAASaturnMoonsDetails Calculate(double JD, bool bHighPrecision) noexcept;
 
 protected:
-  static CAASaturnMoonsDetails CalculateHelper(double JD, double sunlongrad, double betarad, double R, bool bHighPrecision) noexcept;
+  [[nodiscard]] static CAASaturnMoonsDetails CalculateHelper(double JD, double sunlongrad, double betarad, double R, bool bHighPrecision) noexcept;
   static void HelperSubroutine(double e, double lambdadash, double p, double a, double omega, double i, double c1, double s1, double& r, double& lambda, double& gamma, double& w) noexcept;
   static void Rotations(double X, double Y, double Z, double c1, double s1, double c2, double s2, double lambda0, double beta0, double& A4, double& B4, double& C4) noexcept;
   static void FillInPhenomenaDetails(CAASaturnMoonDetail& detail) noexcept;

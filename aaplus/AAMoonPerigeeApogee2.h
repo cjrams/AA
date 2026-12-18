@@ -3,7 +3,7 @@ Module : AAMoonPerigeeApogee2.h
 Purpose: Implementation for the algorithms to calculate the dates and values for Lunar Apogee and Perigee (revised version)
 Created: PJN / 02-11-2019
 
-Copyright (c) 2019 - 2021 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
+Copyright (c) 2019 - 2026 by PJ Naughter (Web: www.naughter.com, Email: pjna@naughter.com)
 
 All rights reserved.
 
@@ -18,7 +18,7 @@ to maintain a single distribution point for the source code.
 */
 
 
-/////////////////////// Macros / Defines //////////////////////////////////////
+//////////////////// Macros / Defines /////////////////////////////////////////
 
 #if _MSC_VER > 1000
 #pragma once
@@ -32,13 +32,12 @@ to maintain a single distribution point for the source code.
 #endif //#ifndef AAPLUS_EXT_CLASS
 
 
-/////////////////////// Includes //////////////////////////////////////////////
+//////////////////// Includes /////////////////////////////////////////////////
 
-#include "AA2DCoordinate.h"
 #include <vector>
 
 
-/////////////////////// Classes ///////////////////////////////////////////////
+//////////////////// Classes //////////////////////////////////////////////////
 
 class AAPLUS_EXT_CLASS CAAMoonPerigeeApogeeDetails2
 {
@@ -51,24 +50,10 @@ public:
     Apogee = 2,
   };
 
-//Constructors / Destructors
-  CAAMoonPerigeeApogeeDetails2() noexcept : type(Type::NotDefined),
-                                            JD(0),
-                                            Value(0)
-  {
-  };
-  CAAMoonPerigeeApogeeDetails2(const CAAMoonPerigeeApogeeDetails2&) = default;
-  CAAMoonPerigeeApogeeDetails2(CAAMoonPerigeeApogeeDetails2&&) = default;
-  ~CAAMoonPerigeeApogeeDetails2() = default;
-
-//Methods
-  CAAMoonPerigeeApogeeDetails2& operator=(const CAAMoonPerigeeApogeeDetails2&) = default;
-  CAAMoonPerigeeApogeeDetails2& operator=(CAAMoonPerigeeApogeeDetails2&&) = default;
-
 //Member variables
-  Type type; //The type of the event which has occurred
-  double JD; //When the event occurred in TT
-  double Value; //The actual distance in KM
+  Type type{Type::NotDefined}; //The type of the event which has occurred
+  double JD{0}; //When the event occurred in TT
+  double Value{0}; //The actual distance in KM
 };
 
 class AAPLUS_EXT_CLASS CAAMoonPerigeeApogee2
@@ -78,21 +63,21 @@ public:
   enum class Algorithm
   {
     MeeusTruncated = 0
-#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#ifndef AAPLUS_NO_ELP2000
     ,
     ELP2000 = 1
-#endif //#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
-#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#endif //#ifndef AAPLUS_NO_ELP2000
+#ifndef AAPLUS_NO_ELPMPP02
     ,
     ELPMPP02Nominal = 2,
     ELPMPP02LLR = 3,
     ELPMPP02DE405 = 4,
     ELPMPP02DE406 = 5
-#endif //#ifndef AAPLUS_ELP2000_NO_HIGH_PRECISION
+#endif //#ifndef AAPLUS_NO_ELPMPP02
   };
 
 //Static methods
-  static std::vector<CAAMoonPerigeeApogeeDetails2> Calculate(double StartJD, double EndJD, double StepInterval = 0.007, Algorithm algorithm = Algorithm::MeeusTruncated);
+  [[nodiscard]] static std::vector<CAAMoonPerigeeApogeeDetails2> Calculate(double StartJD, double EndJD, double StepInterval = 0.007, Algorithm algorithm = Algorithm::MeeusTruncated);
 };
 
 
