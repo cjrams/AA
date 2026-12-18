@@ -7,5 +7,24 @@ Copyright (Extracted form  PJ Naughter page)
 * You are allowed to modify the source code in any way you want except you cannot modify the copyright details at the top of each module.
 * If you want to distribute source code with your application, then you are only allowed to distribute versions released by the author. This is to maintain a single distribution point for the source code.
 
+## Update AA+ locally
 
+From the repository root, run `python3 update_aaplus.py` to preview changes
+from the official AA+ release ZIP. Add `--apply` to replace `aaplus/`, including
+removing files no longer shipped upstream. The script refuses to replace
+`aaplus/` if it contains local changes, including untracked or ignored files.
+It leaves the top-level build and packaging files alone and does not stage or
+commit anything.
 
+If upstream's HTTPS certificate cannot be verified, preview a trusted local
+copy of the ZIP with `python3 update_aaplus.py --archive /path/to/aaplus.zip`.
+To explicitly accept an unauthenticated HTTP download instead:
+
+```sh
+python3 update_aaplus.py --allow-http
+python3 update_aaplus.py --allow-http --apply
+```
+
+The updater requires Python 3 and Git, plus curl for downloads. Review the
+result with `git status` and check the source distribution terms above before
+publishing any update.
